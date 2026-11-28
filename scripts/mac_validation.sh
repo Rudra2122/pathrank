@@ -40,7 +40,7 @@ fi
 if has chaos; then
   phase "local failure injection (Spark local, file source)"
   run $PY -m pytest -q -p no:warnings tests/chaos --junitxml "$OUT/tests/chaos_local.xml"
-  run $PY benchmarks/run_observability_proof.py --events "$HEAD5" --chunk 250000 --slow-ms 2000
+  run $PY benchmarks/run_observability_proof.py --events "$HEAD5" --chunk 250000 --slow-ms 2000 --overwrite
 fi
 
 if has v1 && git rev-parse -q --verify v1.0-baseline >/dev/null; then

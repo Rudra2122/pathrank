@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.770" timestamp="2026-11-27T23:33:11.943367-06:00" hostname="Mac"><testcase classname="tests.test_producer_parity" name="test_java_and_python_envelopes_match" time="0.760" /></testsuite></testsuites>

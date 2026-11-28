@@ -96,8 +96,15 @@ def before_after() -> str:
                      + (" (container smoke: inconclusive by design, too few runs on a noisy machine)" if "smoke" in src else ""))
     else:
         lines.append(NM)
-    obs = load(R / "observability_proof" / "report.json")
-    lines += ["", "## 6. Observability proof (real runs with injected causes)", ""]
+    for obs_dir, title in (("observability_proof", "6. Observability proof (real runs with injected causes)"),
+                           ("observability_proof_container_smoke", "Observability proof, container smoke run (NOT the laptop)")):
+        lines += _obs(R / obs_dir, title)
+    return _rest(lines)
+
+
+def _obs(d: Path, title: str) -> list[str]:
+    obs = load(d / "report.json")
+    lines = ["", f"## {title}", ""]
     if obs:
         lines += ["| Injected cause | Investigator answer | Correct | Key evidence |", "|---|---|---|---|"]
         for n, v in obs["incidents"].items():
@@ -105,10 +112,14 @@ def before_after() -> str:
             key = "; ".join(f"{m} {ev[m]['before']:.2f}→{ev[m]['after']:.2f}" for m in
                             ("batch_write_s", "storage_write_s", "compute_s", "external_cpu_pct") if m in ev)
             lines.append(f"| {v['injected']} | {v['got']} | {'yes' if v['correct'] else '**no**'} | {key} |")
-        lines.append(f"\nEnvironment: {environment(R / 'observability_proof')}; warm-up batches excluded: "
-                     f"{obs.get('warmup_batches_excluded')}. Source: {where(R / 'observability_proof' / 'report.json')}")
+        lines.append(f"\nEnvironment: {environment(d)}; warm-up batches excluded: "
+                     f"{obs.get('warmup_batches_excluded')}. Source: {where(d / 'report.json')}")
     else:
         lines.append(NM)
+    return lines
+
+
+def _rest(lines: list[str]) -> str:
     cs = sorted(ROOT.glob("artifacts*/**/cold_start.json")) + sorted(R.glob("ml_*/cold_start.json"))
     lines += ["", "## 10. Cold start (retrieval only)", ""]
     if cs:

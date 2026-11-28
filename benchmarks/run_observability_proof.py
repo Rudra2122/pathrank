@@ -48,9 +48,12 @@ def one(events, name, out: Path, chunk, cfg, env=None, burn=False):
         procs = [mp.Process(target=_burn, args=(time.time() + 3600,)) for _ in range(os.cpu_count() or 2)]
         [p.start() for p in procs]
     try:
-        m = run_measured(cmd, env=env, log=d / "stream.log")
+            m = run_measured(cmd, env=env, log=d / "stream.log")
     finally:
         [p.terminate() for p in procs]
+    if m["rc"] != 0:
+        # never analyze whatever files happen to be on disk: a failed run is a failed proof
+        raise SystemExit(f"scenario {name} stream exited with rc={m['rc']}; see {d / 'stream.log'}")
     return m
 
 
@@ -61,8 +64,15 @@ def main():
     ap.add_argument("--slow-ms", type=int, default=2000)
     ap.add_argument("--config", default="configs/streaming_smoke.yaml")
     ap.add_argument("--out", default="benchmarks/results/observability_proof")
+    ap.add_argument("--overwrite", action="store_true", help="delete an existing --out first")
     a = ap.parse_args()
     out = ROOT / a.out
+    if out.exists():
+        if not a.overwrite:
+            raise SystemExit(f"{out} exists: results from another run must not be mixed in. "
+                             "Use --overwrite to delete it, or a different --out.")
+        import shutil
+        shutil.rmtree(out)
     runs = {"baseline": one(a.events, "baseline", out, a.chunk, a.config),
             "storage_slowdown": one(a.events, "storage_slowdown", out, a.chunk, a.config,
                                     env={"PATHRANK_SLOW_WRITE_MS": str(a.slow_ms)}),

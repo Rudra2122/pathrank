@@ -54,45 +54,18 @@ Batch write time, on vs off: -1.0% (CI95 -38.2% to +46.3%, n=3/3), significant: 
 
 ## 6. Observability proof (real runs with injected causes)
 
+not measured yet
+
+## Observability proof, container smoke run (NOT the laptop)
+
 | Injected cause | Investigator answer | Correct | Key evidence |
 |---|---|---|---|
 | storage_slowdown | storage_slowdown | yes | batch_write_s 2.69→4.85; storage_write_s 1.12→3.15; compute_s 1.61→1.74; external_cpu_pct 1.90→1.10 |
 | cpu_contention | cpu_contention | yes | batch_write_s 2.69→4.86; storage_write_s 1.12→1.71; compute_s 1.61→3.01; external_cpu_pct 1.90→50.70 |
 
-Environment: x86_64, 2 CPUs, Linux-6.18.44-fc-v880-x86_64-with-glibc2; warm-up batches excluded: 1. Source: `benchmarks/results/observability_proof/report.json`
+Environment: x86_64, 2 CPUs, Linux-6.18.44-fc-v880-x86_64-with-glibc2; warm-up batches excluded: 1. Source: `benchmarks/results/observability_proof_container_smoke/report.json`
 
 ## 10. Cold start (retrieval only)
-
-`artifacts_ci/synthetic/v1/cold_start.json` (configs/ci.yaml, cutoff 2012-06-25 00:00:00, 296 cold / 290 warm users)
-
-| Retriever | K | cold cand. recall@K | cold NDCG@10 | warm cand. recall@K |
-|---|---|---|---|---|
-| popularity (baseline) | 100 | 0.1988 | 0.0265 | 0.1738 |
-| popularity (baseline) | 200 | 0.2938 | 0.0265 | 0.2623 |
-| popularity (baseline) | 500 | 0.5584 | 0.0265 | 0.5193 |
-| popularity (baseline) | 1000 | 0.7762 | 0.0265 | 0.7601 |
-| decayed hl=1d | 100 | 0.1668 | 0.0198 | 0.1596 |
-| decayed hl=1d | 200 | 0.2624 | 0.0198 | 0.2564 |
-| decayed hl=1d | 500 | 0.5139 | 0.0198 | 0.4653 |
-| decayed hl=1d | 1000 | 0.7644 | 0.0198 | 0.7371 |
-| decayed hl=3d | 100 | 0.1929 | 0.0223 | 0.1787 |
-| decayed hl=3d | 200 | 0.3011 | 0.0223 | 0.2812 |
-| decayed hl=3d | 500 | 0.5496 | 0.0223 | 0.5043 |
-| decayed hl=3d | 1000 | 0.7757 | 0.0223 | 0.7436 |
-| decayed hl=7d | 100 | 0.1891 | 0.0219 | 0.1703 |
-| decayed hl=7d | 200 | 0.3016 | 0.0219 | 0.2799 |
-| decayed hl=7d | 500 | 0.5663 | 0.0219 | 0.5125 |
-| decayed hl=7d | 1000 | 0.7820 | 0.0219 | 0.7504 |
-| trending 1d/7d | 100 | 0.1293 | 0.0205 | 0.1187 |
-| trending 1d/7d | 200 | 0.2079 | 0.0205 | 0.1878 |
-| trending 1d/7d | 500 | 0.4513 | 0.0205 | 0.4198 |
-| trending 1d/7d | 1000 | 0.6630 | 0.0205 | 0.6354 |
-| blend 70% decayed3d + 30% trending | 100 | 0.1734 | 0.0284 | 0.1738 |
-| blend 70% decayed3d + 30% trending | 200 | 0.2931 | 0.0223 | 0.2719 |
-| blend 70% decayed3d + 30% trending | 500 | 0.5282 | 0.0223 | 0.4963 |
-| blend 70% decayed3d + 30% trending | 1000 | 0.7493 | 0.0223 | 0.7258 |
-
-Synthetic CI data: no real popularity dynamics, so this only shows the experiment runs. Use the OLX run.
 
 `benchmarks/results/ml_ci_smoke/cold_start.json` (configs/ci.yaml, cutoff 2012-06-25 00:00:00, 296 cold / 290 warm users)
 
@@ -127,5 +100,4 @@ Synthetic CI data: no real popularity dynamics, so this only shows the experimen
 
 ## Rolling temporal evaluation
 
-`artifacts_ci/synthetic/rolling_eval.json`: ranker_v2_ndcg10 mean 0.2241 ± 0.0182 over 2 windows, popularity_ndcg10 mean 0.0268 ± 0.0012 over 2 windows, cold_ndcg10 mean 0.2278 ± 0.0427 over 2 windows, warm_ndcg10 mean 0.2241 ± 0.0124 over 2 windows
 `benchmarks/results/ml_ci_smoke/rolling_eval.json`: ranker_v2_ndcg10 mean 0.2241 ± 0.0182 over 2 windows, popularity_ndcg10 mean 0.0268 ± 0.0012 over 2 windows, cold_ndcg10 mean 0.2278 ± 0.0427 over 2 windows, warm_ndcg10 mean 0.2241 ± 0.0124 over 2 windows
