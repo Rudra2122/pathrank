@@ -54,7 +54,12 @@ Batch write time, on vs off: -1.0% (CI95 -38.2% to +46.3%, n=3/3), significant: 
 
 ## 6. Observability proof (real runs with injected causes)
 
-not measured yet
+| Injected cause | Investigator answer | Correct | Key evidence |
+|---|---|---|---|
+| storage_slowdown | storage_slowdown | yes | batch_write_s 3.65→6.02; storage_write_s 0.50→2.73; compute_s 3.10→3.20; external_cpu_pct 26.00→27.10 |
+| cpu_contention | cpu_contention | yes | batch_write_s 3.65→8.09; storage_write_s 0.50→1.18; compute_s 3.10→6.84; external_cpu_pct 26.00→82.40 |
+
+Environment: Apple M3, 8 CPUs, macOS-27.2.1-arm64-arm-64bit; warm-up batches excluded: 1. Source: `benchmarks/results/observability_proof/report.json`
 
 ## Observability proof, container smoke run (NOT the laptop)
 
@@ -63,7 +68,7 @@ not measured yet
 | storage_slowdown | storage_slowdown | yes | batch_write_s 2.69→4.85; storage_write_s 1.12→3.15; compute_s 1.61→1.74; external_cpu_pct 1.90→1.10 |
 | cpu_contention | cpu_contention | yes | batch_write_s 2.69→4.86; storage_write_s 1.12→1.71; compute_s 1.61→3.01; external_cpu_pct 1.90→50.70 |
 
-Environment: x86_64, 2 CPUs, Linux-6.18.44-fc-v880-x86_64-with-glibc2; warm-up batches excluded: 1. Source: `benchmarks/results/observability_proof_container_smoke/report.json`
+Environment: Apple M3, 8 CPUs, macOS-27.2.1-arm64-arm-64bit; warm-up batches excluded: 1. Source: `benchmarks/results/observability_proof_container_smoke/report.json`
 
 ## 10. Cold start (retrieval only)
 

@@ -1,0 +1,31 @@
+{
+ "experiment": "observability_proof",
+ "repetition": 0,
+ "started_at": "2026-11-27T23:46:23-0600",
+ "git_commit": "74887ac4611726fe3bd0e9dc710eceebe9774192",
+ "git_dirty": true,
+ "dataset": "data/raw/olx/events_head5000000.parquet",
+ "dataset_sha256": "5f20aff644a9b925968ac75ca9c05b3fd4de87934126b3817376084112ed8de2",
+ "hardware": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpus": 8,
+  "python": "3.12.7",
+  "machdep.cpu.brand_string": "Apple M3",
+  "hw.memsize": "17179869184",
+  "hw.perflevel0.physicalcpu": "4",
+  "hw.perflevel1.physicalcpu": "4",
+  "java": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)",
+  "docker": "Docker version 29.8.2, build 7fc2dff",
+  "pyspark": "4.0.1"
+ },
+ "config": {
+  "scenario": "storage_slowdown",
+  "env": {
+   "PATHRANK_SLOW_WRITE_MS": "2000"
+  },
+  "cpu_burners": 0
+ },
+ "command": "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python scripts/streaming.py stream --config configs/streaming_smoke.yaml --source files --files-dir /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/benchmarks/results/observability_proof/storage_slowdown/kafka --mode benchmark --expect-offsets /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/benchmarks/results/observability_proof/storage_slowdown/kafka_expected_offsets.json --settle 3 --set streaming.local_lake=/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/benchmarks/results/observability_proof/storage_slowdown/lake streaming.results_dir=/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/benchmarks/results/observability_proof/results streaming.checkpoint_dir=/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/benchmarks/results/observability_proof/storage_slowdown/ck streaming.sink=local streaming.run_id=storage_slowdown streaming.topology=single_read"
+}

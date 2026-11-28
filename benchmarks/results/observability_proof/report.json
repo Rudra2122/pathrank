@@ -1,0 +1,247 @@
+{
+ "runs": {
+  "baseline": {
+   "rc": 0,
+   "wall_s": 91.80820758402115,
+   "cpu_s": 196.73179524,
+   "peak_rss_bytes": 2448113664,
+   "cpu_sampling": "psutil process tree every 0.5s (CPU after a process's last sample is not counted)"
+  },
+  "storage_slowdown": {
+   "rc": 0,
+   "wall_s": 137.5242930839886,
+   "cpu_s": 234.391676846,
+   "peak_rss_bytes": 2619392000,
+   "cpu_sampling": "psutil process tree every 0.5s (CPU after a process's last sample is not counted)"
+  },
+  "cpu_contention": {
+   "rc": 0,
+   "wall_s": 200.4393512919778,
+   "cpu_s": 278.366312204,
+   "peak_rss_bytes": 2588082176,
+   "cpu_sampling": "psutil process tree every 0.5s (CPU after a process's last sample is not counted)"
+  }
+ },
+ "warmup_batches_excluded": 1,
+ "incidents": {
+  "storage_slowdown": {
+   "injected": "storage_slowdown",
+   "got": "storage_slowdown",
+   "correct": true,
+   "confidence": "medium",
+   "answer": "batch_write_s regressed: batch_write_s 3.65 -> 6.02 s (+65.2%). Most likely contributor: storage slowdown (storage write time regressed while the CPU was not contended). This is a hypothesis supported by correlated metrics, not a proven root cause. Not checked (no data): consumer_lag, cpu_util_pct, gc_time_s, state_memory_mb.",
+   "evidence": [
+    {
+     "metric": "p95_latency_ms",
+     "unit": "ms",
+     "before": 62811.0,
+     "after": 88044.0,
+     "pct_change": 40.17289965133496,
+     "significant": false,
+     "regression": false,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "storage_write_s",
+     "unit": "s",
+     "before": 0.502,
+     "after": 2.726,
+     "pct_change": 443.0278884462152,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "compute_s",
+     "unit": "s",
+     "before": 3.095,
+     "after": 3.199,
+     "pct_change": 3.3602584814216367,
+     "significant": false,
+     "regression": false,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "batch_write_s",
+     "unit": "s",
+     "before": 3.645,
+     "after": 6.023,
+     "pct_change": 65.2400548696845,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "external_cpu_pct",
+     "unit": "%",
+     "before": 26.0,
+     "after": 27.1,
+     "pct_change": 4.230769230769236,
+     "significant": false,
+     "regression": false,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "pipeline_cpu_pct",
+     "unit": "%",
+     "before": 26.5,
+     "after": 19.9,
+     "pct_change": -24.905660377358497,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "processed_rps",
+     "unit": "rows/s",
+     "before": 64986.335470038546,
+     "after": 39977.89085508384,
+     "pct_change": -38.48262012940345,
+     "significant": true,
+     "regression": true,
+     "n_before": 20,
+     "n_after": 20
+    },
+    {
+     "metric": "input_rps",
+     "unit": "rows/s",
+     "before": 64986.335470038546,
+     "after": 39971.498905709515,
+     "pct_change": -38.49245596539588,
+     "significant": true,
+     "regression": false,
+     "n_before": 20,
+     "n_after": 20
+    },
+    {
+     "metric": "quarantine_rate_pct",
+     "unit": "%",
+     "before": 0.0004,
+     "after": 0.0004,
+     "pct_change": 0.0,
+     "significant": false,
+     "regression": false,
+     "n_before": 20,
+     "n_after": 20
+    }
+   ],
+   "unsupported_numbers": []
+  },
+  "cpu_contention": {
+   "injected": "cpu_contention",
+   "got": "cpu_contention",
+   "correct": true,
+   "confidence": "medium",
+   "answer": "batch_write_s regressed: batch_write_s 3.65 -> 8.09 s (+121.8%). Most likely contributor: cpu contention (other processes took CPU during batches (external CPU up), so every stage slowed). This is a hypothesis supported by correlated metrics, not a proven root cause. Not checked (no data): consumer_lag, cpu_util_pct, gc_time_s, state_memory_mb.",
+   "evidence": [
+    {
+     "metric": "p95_latency_ms",
+     "unit": "ms",
+     "before": 62811.0,
+     "after": 121146.0,
+     "pct_change": 92.87385967426087,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "storage_write_s",
+     "unit": "s",
+     "before": 0.502,
+     "after": 1.181,
+     "pct_change": 135.2589641434263,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "compute_s",
+     "unit": "s",
+     "before": 3.095,
+     "after": 6.838,
+     "pct_change": 120.93699515347333,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "batch_write_s",
+     "unit": "s",
+     "before": 3.645,
+     "after": 8.086,
+     "pct_change": 121.83813443072704,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "external_cpu_pct",
+     "unit": "%",
+     "before": 26.0,
+     "after": 82.4,
+     "pct_change": 216.92307692307696,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "pipeline_cpu_pct",
+     "unit": "%",
+     "before": 26.5,
+     "after": 17.5,
+     "pct_change": -33.9622641509434,
+     "significant": true,
+     "regression": true,
+     "n_before": 19,
+     "n_after": 19
+    },
+    {
+     "metric": "processed_rps",
+     "unit": "rows/s",
+     "before": 64986.335470038546,
+     "after": 28719.190988868686,
+     "pct_change": -55.80733891033224,
+     "significant": true,
+     "regression": true,
+     "n_before": 20,
+     "n_after": 20
+    },
+    {
+     "metric": "input_rps",
+     "unit": "rows/s",
+     "before": 64986.335470038546,
+     "after": 27963.455133758405,
+     "pct_change": -56.97025392876516,
+     "significant": true,
+     "regression": false,
+     "n_before": 20,
+     "n_after": 20
+    },
+    {
+     "metric": "quarantine_rate_pct",
+     "unit": "%",
+     "before": 0.0004,
+     "after": 0.0004,
+     "pct_change": 0.0,
+     "significant": false,
+     "regression": false,
+     "n_before": 20,
+     "n_after": 20
+    }
+   ],
+   "unsupported_numbers": []
+  }
+ },
+ "all_correct": true
+}
