@@ -176,6 +176,10 @@ class StreamingCfg:
     instrument: bool = True                # per-row lag histogram (costs Spark actions; see benchmarks/run_instrumentation.py)
     allow_reset: bool = False              # --reset also needs this (or PATHRANK_ALLOW_RESET=1)
     metrics_port: int = 0                  # >0: expose streaming Prometheus metrics on this port
+    dedup_state: str = "reread"            # cross-batch dedup: reread committed bronze ids per batch (default)
+                                           # | cached (recent ids kept in executor memory; benchmark before using)
+    lake_prefix: str = ""                  # "" = one shared lake (production: dedup across runs). Benchmarks set
+                                           # a per-run prefix so repetitions of the same file don't dedup each other
     topology: str = "three_queries"        # three_queries (v1: bronze + 2 windowed queries) | single_read (ADR-004)
 
 

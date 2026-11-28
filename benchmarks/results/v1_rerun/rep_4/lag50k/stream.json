@@ -1,0 +1,145 @@
+{
+ "source": "kafka",
+ "topic": "job-events",
+ "trigger": "5 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "producer_rate": 50000,
+ "spark": "4.0.1",
+ "cores": 8,
+ "events": 5000000,
+ "batches": 20,
+ "lag_ms": {
+  "p50": 4434,
+  "p95": 6814,
+  "p99": 8440,
+  "max": 9137,
+  "mean": 4431.6
+ },
+ "wall_s": 98.39,
+ "rows_per_s": 50817,
+ "per_batch": [
+  {
+   "batch_id": 1,
+   "rows": 254976,
+   "write_s": 4.391,
+   "commit_ms": 1795847694290
+  },
+  {
+   "batch_id": 2,
+   "rows": 249856,
+   "write_s": 1.995,
+   "commit_ms": 1795847696976
+  },
+  {
+   "batch_id": 3,
+   "rows": 249856,
+   "write_s": 1.896,
+   "commit_ms": 1795847701895
+  },
+  {
+   "batch_id": 4,
+   "rows": 249856,
+   "write_s": 1.763,
+   "commit_ms": 1795847706774
+  },
+  {
+   "batch_id": 5,
+   "rows": 250880,
+   "write_s": 1.923,
+   "commit_ms": 1795847711979
+  },
+  {
+   "batch_id": 6,
+   "rows": 249856,
+   "write_s": 1.778,
+   "commit_ms": 1795847716800
+  },
+  {
+   "batch_id": 7,
+   "rows": 249856,
+   "write_s": 2.158,
+   "commit_ms": 1795847722154
+  },
+  {
+   "batch_id": 8,
+   "rows": 249856,
+   "write_s": 1.558,
+   "commit_ms": 1795847726576
+  },
+  {
+   "batch_id": 9,
+   "rows": 249856,
+   "write_s": 1.68,
+   "commit_ms": 1795847731658
+  },
+  {
+   "batch_id": 10,
+   "rows": 249856,
+   "write_s": 1.546,
+   "commit_ms": 1795847736553
+  },
+  {
+   "batch_id": 11,
+   "rows": 249856,
+   "write_s": 1.63,
+   "commit_ms": 1795847741635
+  },
+  {
+   "batch_id": 12,
+   "rows": 250880,
+   "write_s": 1.556,
+   "commit_ms": 1795847746576
+  },
+  {
+   "batch_id": 13,
+   "rows": 249856,
+   "write_s": 1.773,
+   "commit_ms": 1795847751783
+  },
+  {
+   "batch_id": 14,
+   "rows": 249856,
+   "write_s": 1.394,
+   "commit_ms": 1795847756415
+  },
+  {
+   "batch_id": 15,
+   "rows": 249856,
+   "write_s": 1.471,
+   "commit_ms": 1795847761486
+  },
+  {
+   "batch_id": 16,
+   "rows": 249856,
+   "write_s": 1.5,
+   "commit_ms": 1795847766518
+  },
+  {
+   "batch_id": 17,
+   "rows": 249856,
+   "write_s": 1.73,
+   "commit_ms": 1795847771747
+  },
+  {
+   "batch_id": 18,
+   "rows": 249856,
+   "write_s": 1.378,
+   "commit_ms": 1795847776385
+  },
+  {
+   "batch_id": 19,
+   "rows": 250880,
+   "write_s": 1.802,
+   "commit_ms": 1795847781812
+  },
+  {
+   "batch_id": 20,
+   "rows": 244544,
+   "write_s": 3.482,
+   "commit_ms": 1795847788490
+  }
+ ]
+}

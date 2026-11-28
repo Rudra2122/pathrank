@@ -1,0 +1,22 @@
+{
+ "rc": 1,
+ "wall_s": 512.6733280000044,
+ "cpu_s": 2110.729960484,
+ "peak_rss_bytes": 4209295360,
+ "status": "complete",
+ "accepted": 0,
+ "p50_ms": null,
+ "p95_ms": null,
+ "p99_ms": null,
+ "producer_eps": 49953,
+ "end_to_end_eps": 0.0,
+ "reconciled": false,
+ "stage_share": {
+  "dedup": 0.531,
+  "lag_hist": 0.0,
+  "partials": 0.0,
+  "validate_stats": 0.382,
+  "write_bronze": 0.042,
+  "write_quarantine": 0.045
+ }
+}

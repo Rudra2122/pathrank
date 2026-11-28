@@ -7,7 +7,7 @@ Python side: validate_record(raw_bytes, ...) implements the same rules independe
 
 Reasons, in precedence order (first match wins):
   empty_payload, oversized_payload, malformed_json, unsupported_schema_version, missing_event_id,
-  missing_user, missing_item, invalid_id (<= 0 or overflowed), unsupported_event_type,
+  missing_user, missing_item, invalid_id (< 0 or overflowed; 0 is a real OLX item id), unsupported_event_type,
   missing_ts, ts_too_old, future_ts
 """
 from __future__ import annotations
@@ -41,11 +41,8 @@ def parse_envelope(raw):
     from pyspark.sql import functions as F
     v = F.col("value").cast("string")
     e = F.from_json(v, ENVELOPE_DDL, {"mode": "PERMISSIVE"})
-    return (raw.select(e.alias("e"), v.alias("payload"), F.col("timestamp").alias("kafka_ts"),
-                       "partition", "offset",
-                       # JSON is well-formed iff it parses as a generic map
-                       F.from_json(v, "MAP<STRING,STRING>").isNotNull().alias("_json_ok"))
-            .select("e.*", "payload", "kafka_ts", "partition", "offset", "_json_ok"))
+    return (raw.select(e.alias("e"), v.alias("payload"), F.col("timestamp").alias("kafka_ts"), "partition", "offset")
+            .select("e.*", "payload", "kafka_ts", "partition", "offset"))
 
 
 def validate(df, rules: Rules, now_ms_col=None):
@@ -56,14 +53,17 @@ def validate(df, rules: Rules, now_ms_col=None):
     c = F.col
     r = (F.when(c("payload").isNull() | (size == 0), "empty_payload")
          .when(size > rules.max_payload_bytes, "oversized_payload")
-         .when(~c("_json_ok"), "malformed_json")
+         # malformed JSON parses to all-null fields; the second (generic) parse only runs for rows whose
+         # schema_version is null, so valid rows are parsed once (And short-circuits)
+         .when(c("schema_version").isNull() & F.from_json(c("payload"), "MAP<STRING,STRING>").isNull(), "malformed_json")
          .when(c("schema_version").isNull() | ~c("schema_version").isin(list(SUPPORTED_SCHEMA_VERSIONS)),
                "unsupported_schema_version")
          .when(c("event_id").isNull() | (F.length("event_id") == 0), "missing_event_id")
          # absent / JSON null -> missing; present but not a LONG (overflow, float, string) -> invalid
-         .when(F.get_json_object(c("payload"), "$.user").isNull(), "missing_user")
-         .when(F.get_json_object(c("payload"), "$.item").isNull(), "missing_item")
-         .when(c("user").isNull() | c("item").isNull() | (c("user") <= 0) | (c("item") <= 0), "invalid_id")
+         # (get_json_object only runs when the typed field is null)
+         .when(c("user").isNull() & F.get_json_object(c("payload"), "$.user").isNull(), "missing_user")
+         .when(c("item").isNull() & F.get_json_object(c("payload"), "$.item").isNull(), "missing_item")
+         .when(c("user").isNull() | c("item").isNull() | (c("user") < 0) | (c("item") < 0), "invalid_id")
          .when(c("event").isNull() | ~c("event").isin(list(rules.event_types)), "unsupported_event_type")
          .when(c("ts").isNull(), "missing_ts")
          .when(c("ts") < rules.min_valid_ts, "ts_too_old")
@@ -93,7 +93,7 @@ def validate_record(raw: bytes | None, now_ms: int, rules: Rules = Rules()) -> s
             return reason
     for k in ("user", "item"):
         v = d[k]
-        if not isinstance(v, int) or isinstance(v, bool) or v <= 0 or v > INT64_MAX:
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0 or v > INT64_MAX:
             return "invalid_id"
     if d.get("event") not in rules.event_types:
         return "unsupported_event_type"

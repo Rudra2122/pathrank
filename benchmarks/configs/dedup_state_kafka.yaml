@@ -1,0 +1,4 @@
+name: dedup_state_kafka         # is caching recent ids faster than re-reading committed bronze from MinIO?
+repetitions: 5
+fixed: {events: 5000000, partitions: 12, rate: 50000, trigger: 5 seconds}
+matrix: {dedup_state: [reread, cached]}

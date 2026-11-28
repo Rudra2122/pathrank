@@ -53,11 +53,13 @@ fi
 
 if has v2; then
   phase "v2 benchmarks (Kafka, dev profile) = the AFTER numbers"
+  rm -rf "$OUT"/end_to_end_50k "$OUT"/overload_recovery "$OUT"/instrumentation_kafka "$OUT"/topology_kafka "$OUT"/dedup_state_kafka "$OUT"/sustained_30min
   run make stream-up
   run $PY benchmarks/run_end_to_end.py benchmarks/configs/end_to_end_50k.yaml
   run $PY benchmarks/run_end_to_end.py benchmarks/configs/overload_recovery.yaml
   run $PY benchmarks/run_end_to_end.py benchmarks/configs/instrumentation.yaml
   run $PY benchmarks/run_end_to_end.py benchmarks/configs/topology_kafka.yaml
+  run $PY benchmarks/run_end_to_end.py benchmarks/configs/dedup_state_kafka.yaml
   run $PY benchmarks/run_topology.py --events "$HEAD5" --reps 5 --out "$OUT/topology"
   run $PY benchmarks/run_instrumentation.py --events "$HEAD5" --reps 6 --out "$OUT/instrumentation"
   run $PY benchmarks/run_end_to_end.py benchmarks/configs/sustained_30min.yaml

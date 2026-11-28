@@ -1,0 +1,289 @@
+== 1/5 producer throughput: full replay at max rate (topic job-events-bench)
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+sent 16,780,288  acked 16,780,288  errors 0  3355882 events/s
+sent 34,664,448  acked 34,664,448  errors 0  3466255 events/s
+sent 52,840,448  acked 52,840,448  errors 0  3522524 events/s
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+created topic job-events-bench with 12 partitions
+sent 7,735,296  acked 7,710,378  errors 0  1546961 events/s
+sent 17,142,784  acked 17,126,782  errors 0  1714206 events/s
+sent 26,585,088  acked 26,555,009  errors 0  1772234 events/s
+sent 35,903,488  acked 35,877,951  errors 0  1795076 events/s
+sent 45,366,272  acked 45,355,803  errors 0  1814568 events/s
+sent 54,860,800  acked 54,832,910  errors 0  1828623 events/s
+sent 64,363,520  acked 64,344,655  errors 0  1838895 events/s
+{
+  "parquet": "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/data/raw/olx/events.parquet",
+  "topic": "job-events-bench",
+  "partitions": 12,
+  "dry_run": false,
+  "acks": "all",
+  "idempotence": true,
+  "compression": "lz4",
+  "linger_ms": 10,
+  "batch_size": 262144,
+  "rate_limit": 0,
+  "sent": 65502201,
+  "acked": 65502201,
+  "errors": 0,
+  "first_error": null,
+  "interrupted": false,
+  "seconds": 35.595,
+  "send_loop_seconds": 35.59,
+  "events_per_sec": 1840227,
+  "mb_per_sec": 126.37,
+  "payload_bytes": 4497918003,
+  "min_event_ts": 1581465600,
+  "max_event_ts": 1582675199,
+  "producer_metrics": {
+  "request-latency-avg": 6.458095524181436,
+  "record-retry-total": 0.0,
+  "compression-rate-avg": 0.34373770376335167,
+  "records-per-request-avg": 19676.239411234605,
+  "request-latency-max": 425.0,
+  "batch-size-avg": 43872.38111222445,
+  "record-send-rate": 1854273.2059447982
+},
+  "java": "17.0.21.1",
+  "cpus": 8
+}
+== 2/5 lag run: 5000000 events at 50000 events/s, Kafka -> Spark -> MinIO
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+created topic job-events with 12 partitions
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-63e38b73-b86e-4537-9b08-0632ddb6682c;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in local-m2-cache
+	found org.xerial.snappy#snappy-java;1.1.10.7 in central
+	found org.slf4j#slf4j-api;2.0.16 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.1 in local-m2-cache
+	found org.apache.hadoop#hadoop-client-api;3.4.1 in local-m2-cache
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.0 in central
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 209ms :: artifacts dl 5ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.0 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.1 from local-m2-cache in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.1 from local-m2-cache in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from local-m2-cache in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.16 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-63e38b73-b86e-4537-9b08-0632ddb6682c
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/3ms)
+26/11/28 00:34:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+00:34:41 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 00:34:41 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+00:34:41 INFO reset: removed checkpoints and lake outputs
+26/11/28 00:34:42 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 00:34:42 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 00:34:42 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+00:34:42 INFO streaming started (kafka); stops after 30.0s with no new data
+26/11/28 00:34:44 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to features/job_popularity_1h/part-00000-d41a2bd0-7ebe-4e67-a023-1374dd348cf1-c000.snappy.parquet. This is Unsupported
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+topic job-events exists with 12 partitions
+sent 250,880  acked 250,880  errors 0  50169 events/s
+00:34:54 INFO bronze batch 1: 254,976 rows in 4.4s (total 254,976)
+sent 500,736  acked 500,736  errors 0  50050 events/s
+00:34:57 INFO bronze batch 2: 249,856 rows in 2.0s (total 504,832)
+sent 751,616  acked 751,616  errors 0  50049 events/s
+00:35:01 INFO bronze batch 3: 249,856 rows in 1.9s (total 754,688)
+sent 1,002,496  acked 1,001,472  errors 0  50048 events/s
+00:35:06 INFO bronze batch 4: 249,856 rows in 1.8s (total 1,004,544)
+sent 1,252,352  acked 1,252,352  errors 0  50030 events/s
+00:35:12 INFO bronze batch 5: 250,880 rows in 1.9s (total 1,255,424)
+sent 1,503,232  acked 1,503,232  errors 0  50026 events/s
+00:35:16 INFO bronze batch 6: 249,856 rows in 1.8s (total 1,505,280)
+sent 1,754,112  acked 1,754,112  errors 0  50020 events/s
+00:35:22 INFO bronze batch 7: 249,856 rows in 2.2s (total 1,755,136)
+sent 2,004,992  acked 2,003,968  errors 0  50016 events/s
+00:35:26 INFO bronze batch 8: 249,856 rows in 1.6s (total 2,004,992)
+sent 2,255,872  acked 2,255,872  errors 0  50016 events/s
+00:35:31 INFO bronze batch 9: 249,856 rows in 1.7s (total 2,254,848)
+sent 2,506,752  acked 2,506,752  errors 0  50014 events/s
+00:35:36 INFO bronze batch 10: 249,856 rows in 1.5s (total 2,504,704)
+sent 2,757,632  acked 2,757,632  errors 0  50017 events/s
+00:35:41 INFO bronze batch 11: 249,856 rows in 1.6s (total 2,754,560)
+sent 3,008,512  acked 3,008,512  errors 0  50015 events/s
+00:35:46 INFO bronze batch 12: 250,880 rows in 1.6s (total 3,005,440)
+sent 3,259,392  acked 3,259,392  errors 0  50011 events/s
+00:35:51 INFO bronze batch 13: 249,856 rows in 1.8s (total 3,255,296)
+sent 3,510,272  acked 3,510,272  errors 0  50012 events/s
+00:35:56 INFO bronze batch 14: 249,856 rows in 1.4s (total 3,505,152)
+sent 3,761,152  acked 3,760,128  errors 0  50010 events/s
+00:36:01 INFO bronze batch 15: 249,856 rows in 1.5s (total 3,755,008)
+sent 4,012,032  acked 4,012,032  errors 0  50012 events/s
+00:36:06 INFO bronze batch 16: 249,856 rows in 1.5s (total 4,004,864)
+sent 4,261,888  acked 4,261,888  errors 0  50010 events/s
+00:36:11 INFO bronze batch 17: 249,856 rows in 1.7s (total 4,254,720)
+sent 4,512,768  acked 4,512,768  errors 0  50010 events/s
+00:36:16 INFO bronze batch 18: 249,856 rows in 1.4s (total 4,504,576)
+sent 4,763,648  acked 4,763,648  errors 0  50009 events/s
+00:36:21 INFO bronze batch 19: 250,880 rows in 1.8s (total 4,755,456)
+{
+  "parquet": "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/data/raw/olx/events_head5000000.parquet",
+  "topic": "job-events",
+  "partitions": 12,
+  "dry_run": false,
+  "acks": "all",
+  "idempotence": true,
+  "compression": "lz4",
+  "linger_ms": 10,
+  "batch_size": 262144,
+  "rate_limit": 50000,
+  "sent": 5000000,
+  "acked": 5000000,
+  "errors": 0,
+  "first_error": null,
+  "interrupted": false,
+  "seconds": 100.005,
+  "send_loop_seconds": 100.004,
+  "events_per_sec": 49997,
+  "mb_per_sec": 3.42,
+  "payload_bytes": 342221097,
+  "min_event_ts": 1581465600,
+  "max_event_ts": 1581575616,
+  "producer_metrics": {
+  "request-latency-avg": 2.3397058823529413,
+  "record-retry-total": 0.0,
+  "compression-rate-avg": 0.3944590033634245,
+  "records-per-request-avg": 1024.8468097618347,
+  "request-latency-max": 37.0,
+  "batch-size-avg": 2643.570448419505,
+  "record-send-rate": 50006.51353639116
+},
+  "java": "17.0.21.1",
+  "cpus": 8
+}
+00:36:28 INFO bronze batch 20: 244,544 rows in 3.5s (total 5,000,000)
+26/11/28 00:36:59 WARN DAGScheduler: Failed to cancel job group a771216a-01f5-417a-b685-4aa7fd992bf7. Cannot find active jobs for it.
+26/11/28 00:36:59 WARN DAGScheduler: Failed to cancel job group a771216a-01f5-417a-b685-4aa7fd992bf7. Cannot find active jobs for it.
+26/11/28 00:36:59 WARN DAGScheduler: Failed to cancel job group 75aea383-f07c-4f86-bc4d-880b79f2c57c. Cannot find active jobs for it.
+26/11/28 00:36:59 WARN DAGScheduler: Failed to cancel job group 75aea383-f07c-4f86-bc4d-880b79f2c57c. Cannot find active jobs for it.
+26/11/28 00:36:59 WARN DAGScheduler: Failed to cancel job group 05d1ee29-d38b-46e4-8a2c-939420533116. Cannot find active jobs for it.
+26/11/28 00:36:59 WARN DAGScheduler: Failed to cancel job group 05d1ee29-d38b-46e4-8a2c-939420533116. Cannot find active jobs for it.
+00:36:59 INFO stream done: 5,000,000 events, lag {'p50': 4434, 'p95': 6814, 'p99': 8440, 'max': 9137, 'mean': 4431.6}
+== 3/5 stream vs batch windows, Kafka -> S3 completeness
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-b81a4499-f6e2-4b19-ae1c-201e166ae47a;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 89ms :: artifacts dl 2ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-b81a4499-f6e2-4b19-ae1c-201e166ae47a
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/11/28 00:37:01 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+00:37:03 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 00:37:05 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+00:37:10 INFO job_popularity: {'matched': 1411410, 'stream_only': 0, 'open_at_end': 116490, 'missing_closed': 0, 'events_in_open_windows': 407350, 'batch_or_stream_windows': 1527900, 'events_max_abs_diff': 0, 'contacts_max_abs_diff': 0}
+00:37:12 INFO user_activity: {'matched': 1112834, 'stream_only': 0, 'open_at_end': 88258, 'missing_closed': 0, 'events_in_open_windows': 407350, 'batch_or_stream_windows': 1201092, 'events_max_abs_diff': 0, 'contacts_max_abs_diff': 0, 'last_ts_max_abs_diff': 0}
+00:37:14 INFO stream parity: PASS
+== 4/5 Spark batch vs pandas, full events
+00:37:29 INFO 2,570,548 users, 176,644 jobs, 46,441,920 positive user-job pairs
+00:37:56 INFO pandas: 46,441,920 pairs, 2,570,548 users, 176,644 jobs, cutoff 2020-02-23 00:00:00, {'read_s': 1.5, 'schema_s': 22.5, 'asof_s': 16.7, 'total_s': 40.7}
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-a2561386-a0b5-4d08-8180-2e87a78599c5;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 84ms :: artifacts dl 2ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-a2561386-a0b5-4d08-8180-2e87a78599c5
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/11/28 00:37:57 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+00:37:59 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 00:38:01 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/28 00:38:52 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to batch/asof_jobs/_temporary/0/_temporary/attempt_202611280038516891887283537696804_0025_m_000001_297/part-00001-8fc34a9d-19ad-48c7-a8f5-3150c2e41ce4-c000.snappy.parquet. This is Unsupported
+00:39:01 INFO batch parity: max|diff|=0.0, mismatches=0, pandas 40.7s vs spark 58.4s -> PASS
+== 5/5 report
+| Metric | Result |
+|---|---|
+| Producer throughput (Java, max rate) | **1,840,227 events/s** (126.4 MB/s), 65,502,201 events, 12 partitions, acks=all, idempotence=true, 0 send errors; Parquet read + serialize alone: 3,539,823 events/s |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **4,434 ms / 6,814 ms** (p99 8,440 ms) at a 50,000 events/s replay, trigger 5 seconds, 5,000,000 events in 20 micro-batches |
+| Spark batch vs pandas, same features + data | **Spark 58.4 s vs pandas 40.7 s** (0.7x; 46,441,920 user-job pairs, Spark local[*] on 8 cores) |
+| Feature parity, Spark vs pandas `AsOf` | **max diff 0** over job_pop_all, job_pop_7d, user_n_apps, user_last (2,570,548 users, 176,644 jobs, cutoff 2020-02-23 00:00:00); PASS |
+| Stream vs batch windows (1 h) | max diff 0; 1,411,410 job windows + 1,112,834 user windows matched; 0 closed windows missing; PASS |
+| Kafka -> S3 completeness | 5,000,000 rows landed / 5,000,000 produced, 0 duplicates |

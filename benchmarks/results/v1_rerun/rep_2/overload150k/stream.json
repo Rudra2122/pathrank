@@ -1,0 +1,67 @@
+{
+ "source": "kafka",
+ "topic": "job-events",
+ "trigger": "1 second",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "producer_rate": 150000,
+ "spark": "4.0.1",
+ "cores": 8,
+ "events": 5000000,
+ "batches": 7,
+ "lag_ms": {
+  "p50": 7400,
+  "p95": 11103,
+  "p99": 11711,
+  "max": 12039,
+  "mean": 7619.4
+ },
+ "wall_s": 37.34,
+ "rows_per_s": 133907,
+ "per_batch": [
+  {
+   "batch_id": 1,
+   "rows": 174080,
+   "write_s": 5.592,
+   "commit_ms": 1795846821900
+  },
+  {
+   "batch_id": 2,
+   "rows": 870400,
+   "write_s": 6.229,
+   "commit_ms": 1795846828312
+  },
+  {
+   "batch_id": 3,
+   "rows": 970503,
+   "write_s": 6.187,
+   "commit_ms": 1795846834835
+  },
+  {
+   "batch_id": 4,
+   "rows": 969977,
+   "write_s": 5.894,
+   "commit_ms": 1795846840884
+  },
+  {
+   "batch_id": 5,
+   "rows": 914432,
+   "write_s": 4.747,
+   "commit_ms": 1795846846000
+  },
+  {
+   "batch_id": 6,
+   "rows": 745472,
+   "write_s": 5.201,
+   "commit_ms": 1795846850006
+  },
+  {
+   "batch_id": 7,
+   "rows": 355136,
+   "write_s": 2.24,
+   "commit_ms": 1795846854433
+  }
+ ]
+}

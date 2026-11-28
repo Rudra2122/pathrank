@@ -191,7 +191,9 @@ def run(cfg, source: str = "kafka", files_dir: str | None = None, reset: bool = 
         single = s.topology == "single_read"
         meta["topology"] = s.topology
         sink = LakeSink(root, run_id, rules, s.dedup_horizon_s, s.instrument, metrics,
-                        partials_window_s=interval_seconds(s.window) if single else None)
+                        partials_window_s=interval_seconds(s.window) if single else None,
+                        dedup_state=s.dedup_state)
+        meta["dedup_state"] = s.dedup_state
         trig = {"processingTime": s.trigger}
         queries = [ev.writeStream.queryName("bronze").foreachBatch(sink)
                    .option("checkpointLocation", f"{ck}/bronze").trigger(**trig).start()]

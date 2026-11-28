@@ -63,8 +63,8 @@ def before_after() -> str:
               "| Metric | v1 reported | v1 re-run (same machine) | v2 | Source |", "|---|---|---|---|---|"]
     g = lambda s, k: (f"{s[k]['median']:,.0f} (n={s[k]['n']})" if s and k in s and s[k].get("n") else NM)
     lines += [f"| Producer throughput (events/s) | 1,486,816 | {g(v1, 'producer_eps')} | {g(e2e, 'producer_eps')} | {where(R / 'end_to_end_50k')} |",
-              f"| Spark processing at 150K/s offered (events/s) | 127,900 | {g(v1, 'processed_rps_at_150k')} | {g(ovl, 'end_to_end_eps')} | {where(R / 'overload_recovery')} |",
-              "| Processing deficit at 150K/s (events/s) | 22,100 | " + NM + " | " + (f"{150000 - ovl['end_to_end_eps']['median']:,.0f}" if ovl and ovl.get("end_to_end_eps", {}).get("n") else NM) + " | derived |",
+              f"| Spark processing at 150K/s offered (events/s) | 127,900 | {g(v1, 'processed_rps_at_150k')} | {g(ovl, 'sink_eps')} | {where(R / 'overload_recovery')} |",
+              "| Processing deficit at 150K/s (events/s) | 22,100 | " + NM + " | " + (f"{150000 - ovl['sink_eps']['median']:,.0f}" if ovl and ovl.get("sink_eps", {}).get("n") else NM) + " | derived |",
               f"| Kafka→storage p95 at 50K/s (ms) | 8,715 | {g(v1, 'p95_ms')} | {g(e2e, 'p95_ms')} | {where(R / 'end_to_end_50k')} |",
               f"| CPU seconds per run | — | {g(v1, 'cpu_s')} | {g(e2e, 'cpu_s')} | psutil process tree |",
               f"| Energy per event (µJ) | — | {NM} | {g(load(R / 'power' / 'summary.json'), 'energy_per_event_uj')} | {where(R / 'power')} |", ""]

@@ -1,0 +1,29 @@
+{
+ "experiment": "v1_rerun",
+ "repetition": 1,
+ "started_at": "2026-11-28T00:09:29-0600",
+ "git_commit": "d102c34602ccff559477f1a3e8ae3d0230d4edfe",
+ "git_dirty": true,
+ "dataset": "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/data/raw/olx/events.parquet",
+ "dataset_sha256": "9dbd4ebf63992935e7a34248c111b2cd3380b4b611a369c37e9a82987739e39e",
+ "hardware": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpus": 8,
+  "python": "3.12.7",
+  "machdep.cpu.brand_string": "Apple M3",
+  "hw.memsize": "17179869184",
+  "hw.perflevel0.physicalcpu": "4",
+  "hw.perflevel1.physicalcpu": "4",
+  "java": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)",
+  "docker": "Docker version 29.8.2, build 7fc2dff",
+  "pyspark": "4.0.1"
+ },
+ "config": {
+  "rate": 150000,
+  "trigger": "1 second",
+  "worktree": "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-v1"
+ },
+ "command": "bash -c 'sed -i.bak '\"'\"'s/^  trigger: .*/  trigger: 1 second/'\"'\"' configs/olx_streaming.yaml && bash scripts/stream_bench.sh; rc=$?; mv configs/olx_streaming.yaml.bak configs/olx_streaming.yaml; exit $rc'"
+}

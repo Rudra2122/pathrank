@@ -1,0 +1,8 @@
+{
+ "producer_eps": 1768201,
+ "p95_ms": 6533,
+ "cpu_s": 701.824585085,
+ "rc_lag": 0,
+ "processed_rps_at_150k": 128186,
+ "rc_overload": 0
+}

@@ -293,11 +293,24 @@ laptop column is filled in.
 12. **Lessons.** —
 13. **Reproduction.** `python scripts/cold_start_experiment.py --config configs/olx.yaml`.
 
+## Findings from the first laptop runs (M3, 2026-11-27/28)
+
+| What happened | Root cause | Fix | Evidence |
+|---|---|---|---|
+| The observability proof printed my container's numbers on the Mac | the zip shipped the container's commit manifests; the Mac stream runs were refused by the lost-checkpoint guard; the proof script ignored the failed exit code | the proof starts from an empty dir and exits on any failed run; the container evidence was moved to `*_container_smoke` | identical digits on different hardware; rerun gave 3.65→6.02 s / 3.65→8.09 s, both causes correct |
+| v2 end-to-end reps 1–4 accepted 0 events | every rep replayed the same file into one shared lake, so cross-run dedup removed everything (correct dedup, wrong benchmark design) | per-run `streaming.lake_prefix` for benchmarks; stale v2 results deleted before a rerun | `accepted: 0`, `deduplicated: 5,000,000` in reps 1–4 |
+| 21 of 5M events "missing" in reconciliation | the validator rejected id 0; OLX really has `item == 0` (21 events in the first 5M) | ids must be ≥ 0 (negative invalid); a test case for item 0 | `reject_reasons: {invalid_id: 21}`; parquet scan `item min 0, ==0: 21` |
+| v2 at 50K/s: p95 417 s vs v1 6.6 s | **open.** Stage shares: dedup 42%, validation 44%. My hypothesis (re-reading committed ids from MinIO grows each batch) was **not supported** in the container: re-read cost stayed ~1 s/batch even with OLX-like density | the cached-id dedup is opt-in until `dedup_state_kafka.yaml` measures it on MinIO; JSON is now parsed once for valid rows | `benchmarks/results/end_to_end_50k` (after the rerun) |
+| The opt-in cached dedup accepted 4,000 duplicates after a lost checkpoint (caught by a new chaos test before any benchmark used it) | the cache was loaded only up to the first batch's max timestamp; events a previous run committed with later timestamps were never in it | load everything committed from (ts_min − horizon) onward | `tests/chaos/test_dedup_cached.py` fails before, passes after |
+| `end_to_end_eps` read 6.4K/s | it divided by the whole script's wall time (producer, parity, reconcile) | split into `sink_eps` (pipeline) and `events_per_bench_wall_s` (labeled) | — |
+| Baseline external CPU was 26% on the "idle" laptop | other processes (Docker Desktop, browser, indexing) | close apps before benchmark phases | `external_cpu_pct` before = 26.0 |
+| The pipeline used ~26% of the M3 (≈2 of 8 cores) while compute is 85% of batch time | **open**: likely too few partitions per micro-batch | to investigate with the partition/trigger sweep | `pipeline_cpu_pct` before = 26.5 |
+
 ## Section 11 items
 
 | Initial limitation | Done | Validation | Status |
 |---|---|---|---|
-| Malformed events | validation + quarantine | 23-case Spark/Python parity, chaos test | verified (container) |
+| Malformed events | validation + quarantine | 24-case Spark/Python parity, chaos test; the laptop run found a wrong rule (item 0) | verified (container + laptop tests); rule fixed |
 | Late events | bronze + recompute; single_read exact | event-time boundary + very-late tests | verified (container) |
 | Local checkpoints | refusal on loss; s3a checkpoints in the cluster profile | lost-checkpoint test | partial: host loss not tested |
 | Single Kafka broker | 3-broker RF3 profile | `run_all.sh` broker crash | not run |

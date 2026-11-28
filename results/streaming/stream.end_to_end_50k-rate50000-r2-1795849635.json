@@ -1,0 +1,172 @@
+{
+ "source": "kafka",
+ "topic": "job-events",
+ "trigger": "5 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "mode": "benchmark",
+ "instrument": true,
+ "producer_rate": 50000,
+ "spark": "4.0.1",
+ "master": "local[*]",
+ "cores": 8,
+ "clock": "lag = driver wall clock when data files are durable - Kafka record timestamp (CreateTime, producer clock). Same host in the laptop runs; negative values counted.",
+ "topology": "three_queries",
+ "run_id": "end_to_end_50k-rate50000-r2-1795849635",
+ "batches": 4,
+ "foreign_manifests": [],
+ "counts": {
+  "accepted": 0,
+  "deduplicated": 4999979,
+  "input": 5000000,
+  "quarantined": 21
+ },
+ "events": 0,
+ "reject_reasons": {
+  "invalid_id": 21
+ },
+ "committed_offsets": {
+  "0": [
+   0,
+   418486
+  ],
+  "1": [
+   0,
+   412033
+  ],
+  "10": [
+   0,
+   417510
+  ],
+  "11": [
+   0,
+   415588
+  ],
+  "2": [
+   0,
+   422006
+  ],
+  "3": [
+   0,
+   413214
+  ],
+  "4": [
+   0,
+   421348
+  ],
+  "5": [
+   0,
+   417647
+  ],
+  "6": [
+   0,
+   413472
+  ],
+  "7": [
+   0,
+   415859
+  ],
+  "8": [
+   0,
+   420581
+  ],
+  "9": [
+   0,
+   412244
+  ]
+ },
+ "lag_ms": {},
+ "negative_lag_rows": 0,
+ "sink_window_s": 325.03,
+ "accepted_per_s_in_sink_window": 0,
+ "stage_ms_total": {
+  "dedup": 170955,
+  "lag_hist": 0,
+  "partials": 0,
+  "validate_stats": 127885,
+  "write_bronze": 9147,
+  "write_quarantine": 15233
+ },
+ "stage_share": {
+  "dedup": 0.529,
+  "lag_hist": 0.0,
+  "partials": 0.0,
+  "validate_stats": 0.396,
+  "write_bronze": 0.028,
+  "write_quarantine": 0.047
+ },
+ "per_batch": [
+  {
+   "batch_id": 1,
+   "accepted": 0,
+   "deduplicated": 127999,
+   "input": 128000,
+   "quarantined": 1,
+   "stage_ms": {
+    "dedup": 19152,
+    "lag_hist": 0,
+    "partials": 0,
+    "validate_stats": 9838,
+    "write_bronze": 829,
+    "write_quarantine": 10744
+   },
+   "write_s": 40.572,
+   "commit_ms": 1795849685724
+  },
+  {
+   "batch_id": 2,
+   "accepted": 0,
+   "deduplicated": 1999989,
+   "input": 1999995,
+   "quarantined": 6,
+   "stage_ms": {
+    "dedup": 144146,
+    "lag_hist": 0,
+    "partials": 0,
+    "validate_stats": 84184,
+    "write_bronze": 7770,
+    "write_quarantine": 3338
+   },
+   "write_s": 239.451,
+   "commit_ms": 1795849926418
+  },
+  {
+   "batch_id": 3,
+   "accepted": 0,
+   "deduplicated": 1999983,
+   "input": 1999994,
+   "quarantined": 11,
+   "stage_ms": {
+    "dedup": 5302,
+    "lag_hist": 0,
+    "partials": 0,
+    "validate_stats": 23421,
+    "write_bronze": 314,
+    "write_quarantine": 680
+   },
+   "write_s": 29.722,
+   "commit_ms": 1795849956492
+  },
+  {
+   "batch_id": 4,
+   "accepted": 0,
+   "deduplicated": 872008,
+   "input": 872011,
+   "quarantined": 3,
+   "stage_ms": {
+    "dedup": 2355,
+    "lag_hist": 0,
+    "partials": 0,
+    "validate_stats": 10442,
+    "write_bronze": 234,
+    "write_quarantine": 471
+   },
+   "write_s": 13.508,
+   "commit_ms": 1795849970165
+  }
+ ],
+ "status": "complete",
+ "wall_since_job_start_s": 339.49
+}

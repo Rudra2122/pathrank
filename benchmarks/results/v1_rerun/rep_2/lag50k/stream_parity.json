@@ -1,0 +1,35 @@
+{
+ "events_parquet": "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/data/raw/olx/events_head5000000.parquet",
+ "events_in_parquet": 5000000,
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "closed_by": "2020-02-13 05:33:36",
+ "job_popularity": {
+  "matched": 1411410,
+  "stream_only": 0,
+  "open_at_end": 116490,
+  "missing_closed": 0,
+  "events_in_open_windows": 407350,
+  "batch_or_stream_windows": 1527900,
+  "events_max_abs_diff": 0,
+  "contacts_max_abs_diff": 0
+ },
+ "user_activity": {
+  "matched": 1112834,
+  "stream_only": 0,
+  "open_at_end": 88258,
+  "missing_closed": 0,
+  "events_in_open_windows": 407350,
+  "batch_or_stream_windows": 1201092,
+  "events_max_abs_diff": 0,
+  "contacts_max_abs_diff": 0,
+  "last_ts_max_abs_diff": 0
+ },
+ "bronze": {
+  "rows": 5000000,
+  "duplicates": 0
+ },
+ "producer_acked": 5000000,
+ "max_abs_diff": 0,
+ "pass": true
+}

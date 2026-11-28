@@ -1,0 +1,41 @@
+{
+ "experiment": "end_to_end_50k",
+ "repetition": 1,
+ "started_at": "2026-11-28T00:57:12-0600",
+ "git_commit": "d102c34602ccff559477f1a3e8ae3d0230d4edfe",
+ "git_dirty": true,
+ "dataset": "data/raw/olx/events.parquet",
+ "dataset_sha256": "9dbd4ebf63992935e7a34248c111b2cd3380b4b611a369c37e9a82987739e39e",
+ "hardware": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpus": 8,
+  "python": "3.12.7",
+  "machdep.cpu.brand_string": "Apple M3",
+  "hw.memsize": "17179869184",
+  "hw.perflevel0.physicalcpu": "4",
+  "hw.perflevel1.physicalcpu": "4",
+  "java": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)",
+  "docker": "Docker version 29.8.2, build 7fc2dff",
+  "pyspark": "4.0.1"
+ },
+ "config": {
+  "events": 5000000,
+  "partitions": 12,
+  "trigger": "5 seconds",
+  "rate": 50000
+ },
+ "command": "bash scripts/stream_bench.sh",
+ "env": {
+  "RUN_ID": "end_to_end_50k-rate50000-r1-1795849032",
+  "RATE": "50000",
+  "LAG_N": "5000000",
+  "PARTITIONS": "12",
+  "CFG": "configs/olx_streaming.yaml",
+  "SKIP_FULL_PRODUCER": "1",
+  "SKIP_BATCH_PARITY": "1",
+  "SPARK_MASTER": "local[*]",
+  "STREAM_SET": "streaming.trigger=5 seconds;streaming.instrument=true;streaming.metrics_port=9108;streaming.topology=three_queries"
+ }
+}

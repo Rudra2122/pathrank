@@ -76,12 +76,12 @@ flowchart LR
 <!-- streaming-results:start -->
 | Metric | Result |
 |---|---|
-| Producer throughput (Java, max rate) | **1,486,816 events/s** (102.1 MB/s), 65,502,201 events, 12 partitions, acks=all, idempotence=true, 0 send errors; Parquet read + serialize alone: 2,964,267 events/s |
-| End-to-end lag, Kafka -> S3 (p50 / p95) | **5,861 ms / 8,715 ms** (p99 9,479 ms) at a 50,000 events/s replay, trigger 5 seconds, 5,000,000 events in 21 micro-batches |
-| Spark batch vs pandas, same features + data | **Spark 102.0 s vs pandas 46.2 s** (0.45x; 46,441,920 user-job pairs, Spark local[*] on 8 cores) |
-| Feature parity, Spark vs pandas `AsOf` | **max diff 0** over job_pop_all, job_pop_7d, user_n_apps, user_last (2,570,548 users, 176,644 jobs, cutoff 2020-02-23 00:00:00); PASS |
-| Stream vs batch windows (1 h) | max diff 0; 1,411,410 job windows + 1,112,834 user windows matched; 0 closed windows missing; PASS |
-| Kafka -> S3 completeness | 5,000,000 rows landed / 5,000,000 produced, 0 duplicates |
+| Producer throughput (Java, max rate) | not run |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **809,651 ms / 909,860 ms** (p99 914,652 ms) at a 150,000 events/s replay, trigger 1 second, 17,999,924 events in 10 micro-batches |
+| Spark batch vs pandas, same features + data | not run |
+| Feature parity, Spark vs pandas `AsOf` | not run |
+| Stream vs batch windows (1 h) | max diff 588; 4,615,091 job windows + 4,266,413 user windows matched; 56 closed windows missing; FAIL |
+| Kafka -> S3 completeness | not run rows landed / 18,000,000 produced, ? duplicates |
 <!-- streaming-results:end -->
 
 **Lag vs trigger interval and replay rate** (first 5M events, 1 h windows, MacBook Air M3, 8 cores; `results/RESULTS_streaming_sweep.md`):

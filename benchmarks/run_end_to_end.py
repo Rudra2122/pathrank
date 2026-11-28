@@ -37,7 +37,8 @@ def run_one(spec: dict, point: dict, rep: int, out: Path) -> dict:
            "SKIP_FULL_PRODUCER": "1", "SKIP_BATCH_PARITY": "1",
            "SPARK_MASTER": p.get("spark_master", "local[*]")}
     sets = [f"streaming.trigger={p.get('trigger', '5 seconds')}", f"streaming.instrument={str(p.get('instrument', True)).lower()}",
-            f"streaming.metrics_port={p.get('metrics_port', 9108)}", f"streaming.topology={p.get('topology', 'three_queries')}"]
+            f"streaming.metrics_port={p.get('metrics_port', 9108)}", f"streaming.topology={p.get('topology', 'three_queries')}",
+            f"streaming.lake_prefix=bench/{run_id}", f"streaming.dedup_state={p.get('dedup_state', 'reread')}"]     # isolated lake: repetitions never dedup each other
     env["STREAM_SET"] = ";".join(sets)
     cmd = ["bash", "scripts/stream_bench.sh"]
     manifest(d, spec["name"], p, cmd, p.get("events_parquet", "data/raw/olx/events.parquet"), rep, {"env": env})
@@ -54,7 +55,11 @@ def run_one(spec: dict, point: dict, rep: int, out: Path) -> dict:
     lag = s.get("lag_ms", {})
     m.update(status=s.get("status"), accepted=s.get("events"), p50_ms=lag.get("p50"), p95_ms=lag.get("p95"),
              p99_ms=lag.get("p99"), producer_eps=pr.get("events_per_sec"),
-             end_to_end_eps=(s.get("events") or 0) / wall if wall else None, reconciled=rec.get("pass"),
+             # sink throughput: accepted / (first micro-batch start -> last commit)
+             sink_eps=s.get("accepted_per_s_in_sink_window"),
+             # whole script incl. producer start, parity and reconciliation: NOT pipeline throughput
+             events_per_bench_wall_s=(s.get("events") or 0) / wall if wall else None,
+             reconciled=rec.get("pass"),
              stage_share=s.get("stage_share"))
     (d / "metrics.json").write_text(json.dumps(m, indent=1))
     return m

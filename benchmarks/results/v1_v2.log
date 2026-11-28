@@ -1,0 +1,41 @@
+
+================ preflight ================
++ make stream-producer-build
+cd streaming/producer && mvn -q -DskipTests package
+
+================ v1 re-run (original code, same machine) = the BEFORE numbers ================
++ git worktree add ../pathrank-v1 v1.0-baseline
+Preparing worktree (detached HEAD 9001289)
+HEAD is now at 9001289 v1 original
+cd streaming/producer && mvn -q -DskipTests package
++ make stream-up
+docker compose -f deploy/docker-compose.yml --profile streaming up -d kafka minio
+ Volume deploy_minio-data Creating 
+ Volume deploy_minio-data Creating 
+ Volume deploy_minio-data Created 
+ Volume deploy_minio-data Created 
+ Container deploy-minio-1 Creating 
+ Container deploy-minio-1 Created 
+ Container deploy-kafka-1 Starting 
+ Container deploy-minio-1 Starting 
+ Container deploy-kafka-1 Started 
+ Container deploy-minio-1 Started 
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python benchmarks/run_v1_rerun.py --worktree ../pathrank-v1 --reps 5 --events data/raw/olx/events.parquet
+0 {'producer_eps': 1515384, 'p95_ms': 7751, 'cpu_s': 762.556569926, 'rc_lag': 0, 'processed_rps_at_150k': 128006, 'rc_overload': 0}
+1 {'producer_eps': 1825375, 'p95_ms': 6543, 'cpu_s': 705.9682098979999, 'rc_lag': 0, 'processed_rps_at_150k': 133938, 'rc_overload': 0}
+2 {'producer_eps': 1730120, 'p95_ms': 6593, 'cpu_s': 705.343792921, 'rc_lag': 0, 'processed_rps_at_150k': 133907, 'rc_overload': 0}
+3 {'producer_eps': 1768201, 'p95_ms': 6533, 'cpu_s': 701.824585085, 'rc_lag': 0, 'processed_rps_at_150k': 128186, 'rc_overload': 0}
+4 {'producer_eps': 1840227, 'p95_ms': 6814, 'cpu_s': 710.742098834, 'rc_lag': 0, 'processed_rps_at_150k': 114286, 'rc_overload': 0}
+
+================ v2 benchmarks (Kafka, dev profile) = the AFTER numbers ================
++ make stream-up
+docker compose -f deploy/docker-compose.yml --profile streaming up -d kafka minio
+ Container deploy-kafka-1 Running 
+ Container deploy-minio-1 Running 
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python benchmarks/run_end_to_end.py benchmarks/configs/end_to_end_50k.yaml
+{'rate': 50000} 0 {'rc': 1, 'wall_s': 783.0566196669824, 'cpu_s': 2759.442467158, 'peak_rss_bytes': 4124606464, 'status': 'complete', 'accepted': 4999979, 'p50_ms': 400059, 'p95_ms': 417142, 'p99_ms': 421127, 'producer_eps': 49986, 'end_to_end_eps': 6385.207498949931, 'reconciled': False, 'stage_share': {'dedup': 0.418, 'lag_hist': 0.064, 'partials': 0.0, 'validate_stats': 0.44, 'write_bronze': 0.075, 'write_quarantine': 0.003}}
+{'rate': 50000} 1 {'rc': 1, 'wall_s': 601.931788292015, 'cpu_s': 2196.948473228, 'peak_rss_bytes': 4118855680, 'status': 'complete', 'accepted': 0, 'p50_ms': None, 'p95_ms': None, 'p99_ms': None, 'producer_eps': 49945, 'end_to_end_eps': 0.0, 'reconciled': False, 'stage_share': {'dedup': 0.376, 'lag_hist': 0.0, 'partials': 0.0, 'validate_stats': 0.479, 'write_bronze': 0.01, 'write_quarantine': 0.135}}
+{'rate': 50000} 2 {'rc': 1, 'wall_s': 479.4537129169912, 'cpu_s': 2069.905999825, 'peak_rss_bytes': 4233428992, 'status': 'complete', 'accepted': 0, 'p50_ms': None, 'p95_ms': None, 'p99_ms': None, 'producer_eps': 49979, 'end_to_end_eps': 0.0, 'reconciled': False, 'stage_share': {'dedup': 0.529, 'lag_hist': 0.0, 'partials': 0.0, 'validate_stats': 0.396, 'write_bronze': 0.028, 'write_quarantine': 0.047}}
+{'rate': 50000} 3 {'rc': 1, 'wall_s': 512.6733280000044, 'cpu_s': 2110.729960484, 'peak_rss_bytes': 4209295360, 'status': 'complete', 'accepted': 0, 'p50_ms': None, 'p95_ms': None, 'p99_ms': None, 'producer_eps': 49953, 'end_to_end_eps': 0.0, 'reconciled': False, 'stage_share': {'dedup': 0.531, 'lag_hist': 0.0, 'partials': 0.0, 'validate_stats': 0.382, 'write_bronze': 0.042, 'write_quarantine': 0.045}}
+{'rate': 50000} 4 {'rc': 1, 'wall_s': 467.81664654199267, 'cpu_s': 2005.934347635, 'peak_rss_bytes': 4189044736, 'status': 'complete', 'accepted': 0, 'p50_ms': None, 'p95_ms': None, 'p99_ms': None, 'producer_eps': 49993, 'end_to_end_eps': 0.0, 'reconciled': False, 'stage_share': {'dedup': 0.414, 'lag_hist': 0.0, 'partials': 0.0, 'validate_stats': 0.447, 'write_bronze': 0.009, 'write_quarantine': 0.13}}
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python benchmarks/run_end_to_end.py benchmarks/configs/overload_recovery.yaml

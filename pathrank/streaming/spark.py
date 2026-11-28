@@ -26,10 +26,11 @@ def _bundled_hadoop_version() -> str:
 def lake(cfg, *parts: str) -> str:
     """s3a://<bucket>/... (MinIO) or file:///abs/<local_lake>/... (sink=local)."""
     s = cfg.streaming
+    pre = [x for x in getattr(s, "lake_prefix", "").strip("/").split("/") if x]
     if s.sink == "s3":
-        return "/".join([f"s3a://{s.bucket}", *parts])
+        return "/".join([f"s3a://{s.bucket}", *pre, *parts])
     root = Path(s.local_lake).resolve()
-    return (root.joinpath(*parts)).as_uri()
+    return (root.joinpath(*pre, *parts)).as_uri()
 
 
 def ensure_bucket(cfg) -> None:

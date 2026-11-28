@@ -47,9 +47,9 @@ wait $PPID_
 
 status=0
 echo "== 3/5 stream vs batch windows, Kafka -> S3 completeness"
-$PY scripts/streaming.py stream-parity --config "$CFG" --run-id "$RUN_ID" --events "$LAG_EVENTS" \
+$PY scripts/streaming.py stream-parity --config "$CFG" --run-id "$RUN_ID" --events "$LAG_EVENTS" ${SETS[@]+--set "${SETS[@]}"} \
      --expect-offsets "$OUT/producer_lag.json" || { echo "stream parity FAILED"; status=1; }
-$PY scripts/streaming.py reconcile --config "$CFG" --run-id "$RUN_ID" --events "$LAG_EVENTS" \
+$PY scripts/streaming.py reconcile --config "$CFG" --run-id "$RUN_ID" --events "$LAG_EVENTS" ${SETS[@]+--set "${SETS[@]}"} \
      --expect-offsets "$OUT/producer_lag.json" || { echo "reconciliation FAILED"; status=1; }
 if [ -z "${SKIP_BATCH_PARITY:-}" ]; then
 echo "== 4/5 Spark batch vs pandas, full events"

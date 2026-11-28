@@ -259,12 +259,21 @@ class LakeSink:
     """foreachBatch target for the bronze query (validated + deduplicated + committed)."""
 
     def __init__(self, root_uri: str, run_id: str, rules: Rules, dedup_horizon_s: int,
-                 instrument: bool = True, metrics=None, partials_window_s: int | None = None):
+                 instrument: bool = True, metrics=None, partials_window_s: int | None = None,
+                 dedup_state: str = "reread"):
         self.root, self.run_id, self.rules = root_uri.rstrip("/"), run_id, rules
         self.horizon, self.instrument, self.metrics = dedup_horizon_s, instrument, metrics
         self.partials_window_s = partials_window_s           # set -> single_read topology
         self.store: CommitStore | None = None
         self.cpu = CpuSampler()
+        # dedup_state="cached": recent committed (event_id, ts) kept in executor memory, so cross-batch
+        # dedup doesn't re-read committed bronze every micro-batch. Rebuilt from committed bronze on
+        # (re)start, extended only after a successful commit, trimmed to the horizon; one writer per lake.
+        # Opt-in: in the dev container it was NOT faster than re-reading (local Parquet id column is
+        # cheap); whether it helps on MinIO is what benchmarks/configs/dedup_state_kafka.yaml measures.
+        self.cached = dedup_state == "cached"
+        self._seen = None
+        self._seen_max_ts = None
 
     def _path(self, table: str, batch_id: int, attempt: str) -> str:
         return f"{self.root}/{table}/data/run_id={self.run_id}/batch_id={batch_id}/attempt={attempt}"
@@ -317,8 +326,17 @@ class LakeSink:
             first = ranked.where(F.col("_rk") == 1).drop("_rk")
             rng = first.agg(F.min("ts"), F.max("ts")).first()
             ts_min, ts_max = (int(rng[0]), int(rng[1])) if rng[0] is not None else (None, None)
-            # across batches/runs: anti-join committed bronze whose ts range can overlap
-            if ts_min is not None:
+            # across batches/runs: anti-join recently committed ids (cached state; see __init__)
+            if ts_min is not None and self.cached:
+                if self._seen is None:
+                    # load EVERYTHING committed from (ts_min - horizon) onward, not just up to this batch's
+                    # ts_max: a previous run may have committed events with later timestamps, and later
+                    # batches only consult this cache (that bug let 4,000 duplicates through in
+                    # test_cached_dedup_new_run_after_lost_checkpoint)
+                    self._seen = (read_committed(spark, self.root, "bronze", ts_range=(ts_min - self.horizon, 2**62))
+                                  .select("event_id", "ts").localCheckpoint(eager=True))
+                accepted = first.join(self._seen.select("event_id"), "event_id", "left_anti")
+            elif ts_min is not None:
                 seen = read_committed(spark, self.root, "bronze",
                                       ts_range=(ts_min - self.horizon, ts_max)).select("event_id")
                 accepted = first.join(seen, "event_id", "left_anti")
@@ -396,6 +414,13 @@ class LakeSink:
                             "(attempt %s) and will be ignored by readers", batch_id, attempt)
                 return
             _fault("after_commit", batch_id)
+            if self.cached and ts_max is not None:  # extend + trim the state only after a successful commit
+                lo = max(ts_max, self._seen_max_ts or ts_max) - self.horizon
+                old = self._seen
+                self._seen = (old.unionByName(accepted.select("event_id", "ts")).where(F.col("ts") >= lo)
+                              .localCheckpoint(eager=True))           # truncate lineage every batch
+                self._seen_max_ts = max(ts_max, self._seen_max_ts or ts_max)
+                old.unpersist()
             accepted.unpersist()
             if self.metrics:
                 self.metrics.observe_batch(manifest)
