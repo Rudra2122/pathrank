@@ -1,0 +1,57 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/28 06:08:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+06:08:37 INFO spark 4.0.1, master=local[*], packages=-, sink=local
+26/11/28 06:08:37 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 06:08:38 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 06:08:38 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+06:08:38 INFO streaming run three_queries-r0 started (files, mode=benchmark)
+06:08:46 INFO batch 0 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (7.7s)
+26/11/28 06:08:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 8669 milliseconds
+26/11/28 06:08:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 11454 milliseconds
+26/11/28 06:08:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 11625 milliseconds
+06:08:51 INFO batch 1 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (4.6s)
+26/11/28 06:08:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 4906 milliseconds
+06:08:54 INFO batch 2 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (3.2s)
+26/11/28 06:08:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 3456 milliseconds
+06:08:58 INFO batch 3 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (3.3s)
+26/11/28 06:08:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 3556 milliseconds
+26/11/28 06:08:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 9147 milliseconds
+26/11/28 06:08:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 9177 milliseconds
+06:09:02 INFO batch 4 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (4.0s)
+26/11/28 06:09:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 4435 milliseconds
+06:09:06 INFO batch 5 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (3.4s)
+26/11/28 06:09:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 3733 milliseconds
+26/11/28 06:09:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 9880 milliseconds
+26/11/28 06:09:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 9916 milliseconds
+06:09:11 INFO batch 6 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (4.3s)
+26/11/28 06:09:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 4695 milliseconds
+06:09:15 INFO batch 7 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (4.3s)
+26/11/28 06:09:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 4625 milliseconds
+26/11/28 06:09:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 10074 milliseconds
+26/11/28 06:09:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 10112 milliseconds
+06:09:20 INFO batch 8 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (4.7s)
+26/11/28 06:09:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 4961 milliseconds
+06:09:25 INFO batch 9 committed: in 200,000, accepted 200,000, quarantined 0, dedup 0 (4.1s)
+26/11/28 06:09:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 4315 milliseconds
+26/11/28 06:09:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 9604 milliseconds
+26/11/28 06:09:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 9589 milliseconds
+26/11/28 06:09:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7841 milliseconds
+26/11/28 06:09:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7832 milliseconds
+26/11/28 06:09:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7680 milliseconds
+26/11/28 06:09:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7646 milliseconds
+26/11/28 06:09:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7867 milliseconds
+26/11/28 06:09:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7880 milliseconds
+26/11/28 06:09:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7465 milliseconds
+26/11/28 06:09:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7436 milliseconds
+26/11/28 06:10:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7047 milliseconds
+26/11/28 06:10:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 7019 milliseconds
+26/11/28 06:10:10 WARN DAGScheduler: Failed to cancel job group df3d07f4-1436-4eee-a65d-bc3cd7435fd9. Cannot find active jobs for it.
+26/11/28 06:10:10 WARN DAGScheduler: Failed to cancel job group df3d07f4-1436-4eee-a65d-bc3cd7435fd9. Cannot find active jobs for it.
+26/11/28 06:10:10 WARN DAGScheduler: Failed to cancel job group 8ef4b71d-8198-4f27-bd75-b5c39c6aeb50. Cannot find active jobs for it.
+26/11/28 06:10:10 WARN DAGScheduler: Failed to cancel job group 8ef4b71d-8198-4f27-bd75-b5c39c6aeb50. Cannot find active jobs for it.
+26/11/28 06:10:10 WARN DAGScheduler: Failed to cancel job group bce3c958-9004-4fce-a147-1838278127f3. Cannot find active jobs for it.
+26/11/28 06:10:10 WARN DAGScheduler: Failed to cancel job group bce3c958-9004-4fce-a147-1838278127f3. Cannot find active jobs for it.
+06:10:10 INFO stream three_queries-r0: complete, 2,000,000 accepted, lag {'p50': 33255, 'p95': 55643, 'p99': 55643, 'max': 55643, 'min': 16723, 'mean': 35768.6}

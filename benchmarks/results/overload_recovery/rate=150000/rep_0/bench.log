@@ -1,5 +1,4 @@
-== 2/5 lag run: 18000000 events at 150000 events/s, Kafka -> Spark -> MinIO
-wrote 18,000,000 rows -> data/raw/olx/events_head18000000.parquet
+== 2/5 lag run: 5000000 events at 150000 events/s, Kafka -> Spark -> MinIO
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
@@ -8,15 +7,15 @@ SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
 topic job-events exists with 12 partitions
+dataset_version 5f20aff644a9b925, replay_run_id overload_recovery-rate150000-r0-1795866074, start_row 0
+waiting for results/streaming/stream.overload_recovery-rate150000-r0-1795866074.ready
 WARNING: Using incubator modules: jdk.incubator.vector
-dataset_version d6a029b9c02a9809, replay_run_id overload_recovery-rate150000-r0-1795851096, start_row 0
-waiting for results/streaming/stream.overload_recovery-rate150000-r0-1795851096.ready
 :: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
 Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
 The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
 org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
 org.apache.hadoop#hadoop-aws added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-883452b6-2ed2-4c30-b298-4a3b538b35d6;1.0
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-90bc8fc2-8d23-4fb2-9f49-bd14f6a513e2;1.0
 	confs: [default]
 	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
 	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
@@ -32,7 +31,7 @@ org.apache.hadoop#hadoop-aws added as a dependency
 	found org.apache.hadoop#hadoop-aws;3.4.1 in central
 	found software.amazon.awssdk#bundle;2.24.6 in central
 	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
-:: resolution report :: resolve 312ms :: artifacts dl 7ms
+:: resolution report :: resolve 198ms :: artifacts dl 5ms
 	:: modules in use:
 	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
 	org.apache.commons#commons-pool2;2.12.0 from central in [default]
@@ -54,69 +53,51 @@ org.apache.hadoop#hadoop-aws added as a dependency
 	---------------------------------------------------------------------
 	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
 	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-883452b6-2ed2-4c30-b298-4a3b538b35d6
+:: retrieving :: org.apache.spark#spark-submit-parent-90bc8fc2-8d23-4fb2-9f49-bd14f6a513e2
 	confs: [default]
-	0 artifacts copied, 14 already retrieved (0kB/5ms)
-26/11/28 01:31:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+	0 artifacts copied, 14 already retrieved (0kB/4ms)
+26/11/28 05:41:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-01:31:45 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
-26/11/28 01:31:45 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+05:41:19 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 05:41:19 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
-26/11/28 01:31:46 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/11/28 01:31:47 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/11/28 01:31:47 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-01:31:47 INFO streaming run overload_recovery-rate150000-r0-1795851096 started (kafka, mode=benchmark)
-26/11/28 01:31:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 2720 milliseconds
-26/11/28 01:31:51 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to features/user_activity_1h/run_id=overload_recovery-rate150000-r0-1795851096/part-00000-bfa0903e-5fab-4715-a98d-9cb67685bd8c-c000.snappy.parquet. This is Unsupported
-26/11/28 01:31:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 4700 milliseconds
-26/11/28 01:31:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 4546 milliseconds
-sent 750,592  acked 748,544  errors 0  150091 events/s
-sent 1,500,160  acked 1,498,112  errors 0  149824 events/s
-sent 2,251,776  acked 2,250,752  errors 0  149886 events/s
-26/11/28 01:32:07 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 15983 milliseconds
-sent 3,004,416  acked 3,003,392  errors 0  150006 events/s
-sent 3,755,008  acked 3,748,785  errors 0  150024 events/s
-sent 4,505,600  acked 4,502,719  errors 0  150011 events/s
-sent 5,256,192  acked 5,254,144  errors 0  150019 events/s
-sent 6,006,784  acked 6,000,000  errors 0  149994 events/s
-sent 6,757,376  acked 6,755,328  errors 0  150006 events/s
-sent 7,507,968  acked 7,505,809  errors 0  150004 events/s
-sent 8,253,440  acked 8,252,831  errors 0  149682 events/s
-26/11/28 01:32:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 54884 milliseconds
-sent 9,010,176  acked 9,001,878  errors 0  149814 events/s
-sent 9,773,056  acked 9,771,022  errors 0  150009 events/s
-sent 10,523,648  acked 10,518,528  errors 0  150010 events/s
-sent 11,274,240  acked 11,273,216  errors 0  150008 events/s
-sent 12,024,832  acked 12,023,808  errors 0  150008 events/s
-sent 12,774,400  acked 12,765,184  errors 0  150001 events/s
-sent 13,524,992  acked 13,523,720  errors 0  150007 events/s
-sent 14,275,584  acked 14,269,440  errors 0  150001 events/s
-sent 15,026,176  acked 15,024,128  errors 0  150006 events/s
-sent 15,774,720  acked 15,732,736  errors 0  149982 events/s
-sent 16,526,336  acked 16,525,312  errors 0  149947 events/s
-sent 17,283,072  acked 17,281,024  errors 0  150006 events/s
+26/11/28 05:41:20 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 05:41:20 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 05:41:20 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+05:41:21 INFO streaming run overload_recovery-rate150000-r0-1795866074 started (kafka, mode=benchmark)
+26/11/28 05:41:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 2784 milliseconds
+26/11/28 05:41:24 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to bench/overload_recovery-rate150000-r0-1795866074/features/job_popularity_1h/run_id=overload_recovery-rate150000-r0-1795866074/part-00000-3899afbe-25ef-417c-b5c8-16c4d7904717-c000.snappy.parquet. This is Unsupported
+26/11/28 05:41:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 4596 milliseconds
+26/11/28 05:41:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 4429 milliseconds
+sent 750,592  acked 749,568  errors 0  150065 events/s
+sent 1,500,160  acked 1,500,000  errors 0  149545 events/s
+sent 2,254,848  acked 2,250,752  errors 0  150005 events/s
+sent 3,005,440  acked 2,998,272  errors 0  150011 events/s
+sent 3,756,032  acked 3,753,984  errors 0  150020 events/s
+26/11/28 05:41:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 23658 milliseconds
+sent 4,506,624  acked 4,503,552  errors 0  149952 events/s
 {
-  "parquet": "data/raw/olx/events_head18000000.parquet",
-  "dataset_version": "d6a029b9c02a9809",
-  "replay_run_id": "overload_recovery-rate150000-r0-1795851096",
+  "parquet": "data/raw/olx/events_head5000000.parquet",
+  "dataset_version": "5f20aff644a9b925",
+  "replay_run_id": "overload_recovery-rate150000-r0-1795866074",
   "start_row": 0,
   "last_offsets": {
-  "0": 1497963,
-  "1": 1492071,
-  "10": 1489344,
-  "11": 1498886,
-  "2": 1511041,
-  "3": 1490798,
-  "4": 1510038,
-  "5": 1510354,
-  "6": 1492236,
-  "7": 1502774,
-  "8": 1509667,
-  "9": 1494816
+  "0": 418486,
+  "1": 412033,
+  "10": 417510,
+  "11": 415588,
+  "2": 422006,
+  "3": 413214,
+  "4": 421348,
+  "5": 417647,
+  "6": 413472,
+  "7": 415859,
+  "8": 420581,
+  "9": 412244
 },
   "topic": "job-events",
   "partitions": 12,
@@ -127,89 +108,66 @@ sent 17,283,072  acked 17,281,024  errors 0  150006 events/s
   "linger_ms": 10,
   "batch_size": 262144,
   "rate_limit": 150000,
-  "sent": 18000000,
-  "acked": 18000000,
+  "sent": 5000000,
+  "acked": 5000000,
   "errors": 0,
   "first_error": null,
   "interrupted": false,
-  "seconds": 120.027,
-  "send_loop_seconds": 120.025,
-  "events_per_sec": 149966,
-  "mb_per_sec": 34.94,
-  "payload_bytes": 4194291605,
+  "seconds": 33.384,
+  "send_loop_seconds": 33.347,
+  "events_per_sec": 149772,
+  "mb_per_sec": 34.78,
+  "payload_bytes": 1161109987,
   "min_event_ts": 1581465600,
-  "max_event_ts": 1581785234,
+  "max_event_ts": 1581575616,
   "producer_metrics": {
-  "request-latency-avg": 27.79424157303371,
+  "request-latency-avg": 19.86581469648562,
   "record-retry-total": 0.0,
-  "compression-rate-avg": 0.17166902128552036,
-  "records-per-request-avg": 2359.467334035827,
-  "request-latency-max": 519.0,
-  "batch-size-avg": 7854.432533380389,
-  "record-send-rate": 150257.31445443563
+  "compression-rate-avg": 0.16889633506048146,
+  "records-per-request-avg": 2282.0629849383845,
+  "request-latency-max": 225.0,
+  "batch-size-avg": 7584.31962109927,
+  "record-send-rate": 151795.74364734814
 },
   "java": "17.0.21.1",
   "cpus": 8
 }
-26/11/28 01:34:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 123036 milliseconds
-01:34:43 INFO batch 1 committed: in 16,387, accepted 16,387, quarantined 0, dedup 0 (173.6s)
-26/11/28 01:34:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 174734 milliseconds
-26/11/28 01:34:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 119940 milliseconds
-26/11/28 01:35:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 81062 milliseconds
-26/11/28 01:36:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 116266 milliseconds
-26/11/28 01:37:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 105412 milliseconds
-26/11/28 01:37:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 61490 milliseconds
-26/11/28 01:38:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 74937 milliseconds
-01:39:13 INFO batch 2 committed: in 1,999,995, accepted 1,999,988, quarantined 7, dedup 0 (268.7s)
-26/11/28 01:39:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 269301 milliseconds
-26/11/28 01:39:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 89389 milliseconds
-26/11/28 01:40:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 91328 milliseconds
-26/11/28 01:40:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 70195 milliseconds
-26/11/28 01:41:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 74073 milliseconds
-26/11/28 01:41:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 82768 milliseconds
-26/11/28 01:42:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 56703 milliseconds
-26/11/28 01:42:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 70938 milliseconds
-01:43:39 INFO batch 3 committed: in 1,999,996, accepted 1,999,985, quarantined 11, dedup 0 (265.3s)
-26/11/28 01:43:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 266070 milliseconds
-26/11/28 01:43:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 85857 milliseconds
-26/11/28 01:44:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 65248 milliseconds
-26/11/28 01:44:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 68143 milliseconds
-26/11/28 01:44:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 5537 milliseconds
-26/11/28 01:45:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 62814 milliseconds
-26/11/28 01:45:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 2582 milliseconds
-01:45:08 INFO batch 4 committed: in 1,999,993, accepted 1,999,986, quarantined 7, dedup 0 (88.8s)
-26/11/28 01:45:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 89259 milliseconds
-01:45:44 INFO batch 5 committed: in 1,999,995, accepted 1,999,987, quarantined 8, dedup 0 (35.5s)
-26/11/28 01:45:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 35677 milliseconds
-01:46:18 INFO batch 6 committed: in 1,999,992, accepted 1,999,980, quarantined 12, dedup 0 (33.9s)
-26/11/28 01:46:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 33996 milliseconds
-01:46:56 INFO batch 7 committed: in 1,999,995, accepted 1,999,988, quarantined 7, dedup 0 (37.5s)
-26/11/28 01:46:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 37692 milliseconds
-01:47:33 INFO batch 8 committed: in 1,999,993, accepted 1,999,987, quarantined 6, dedup 0 (36.6s)
-26/11/28 01:47:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 36722 milliseconds
-01:48:12 INFO batch 9 committed: in 1,999,995, accepted 1,999,984, quarantined 11, dedup 0 (38.8s)
-26/11/28 01:48:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 39032 milliseconds
-01:48:51 INFO batch 10 committed: in 1,983,659, accepted 1,983,652, quarantined 7, dedup 0 (39.2s)
-26/11/28 01:48:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 39415 milliseconds
-26/11/28 01:49:01 WARN DAGScheduler: Failed to cancel job group 0e63b25b-836a-40ae-9a00-2344c03dd5be. Cannot find active jobs for it.
-26/11/28 01:49:01 WARN DAGScheduler: Failed to cancel job group 0e63b25b-836a-40ae-9a00-2344c03dd5be. Cannot find active jobs for it.
-26/11/28 01:49:01 WARN DAGScheduler: Failed to cancel job group e3212eb3-271b-4300-96bc-6defb4d2b7ec. Cannot find active jobs for it.
-26/11/28 01:49:01 WARN DAGScheduler: Failed to cancel job group e3212eb3-271b-4300-96bc-6defb4d2b7ec. Cannot find active jobs for it.
-26/11/28 01:49:01 WARN DAGScheduler: Failed to cancel job group 5945a2c6-a0e8-4582-abf3-f86519e350ad. Cannot find active jobs for it.
-26/11/28 01:49:01 WARN DAGScheduler: Failed to cancel job group 5945a2c6-a0e8-4582-abf3-f86519e350ad. Cannot find active jobs for it.
-01:49:02 INFO stream overload_recovery-rate150000-r0-1795851096: complete, 17,999,924 accepted, lag {'p50': 809651, 'p95': 909860, 'p99': 914652, 'max': 916057, 'min': 143709, 'mean': 765622.0}
+26/11/28 05:42:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 43458 milliseconds
+26/11/28 05:43:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 73747 milliseconds
+26/11/28 05:43:07 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 58914 milliseconds
+05:43:50 INFO batch 1 committed: in 205,309, accepted 205,309, quarantined 0, dedup 0 (147.2s)
+26/11/28 05:43:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 148312 milliseconds
+26/11/28 05:45:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 133980 milliseconds
+26/11/28 05:45:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 150803 milliseconds
+26/11/28 05:45:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 41741 milliseconds
+26/11/28 05:46:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 6672 milliseconds
+26/11/28 05:46:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 27810 milliseconds
+26/11/28 05:46:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 7336 milliseconds
+05:46:16 INFO batch 2 committed: in 1,999,995, accepted 1,999,995, quarantined 0, dedup 0 (143.7s)
+26/11/28 05:46:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 144417 milliseconds
+05:46:41 INFO batch 3 committed: in 1,999,994, accepted 1,999,994, quarantined 0, dedup 0 (25.8s)
+26/11/28 05:46:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 25895 milliseconds
+05:46:55 INFO batch 4 committed: in 794,702, accepted 794,702, quarantined 0, dedup 0 (13.5s)
+26/11/28 05:46:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000} milliseconds, but spent 13645 milliseconds
+26/11/28 05:47:06 WARN DAGScheduler: Failed to cancel job group 893830c6-1de0-4574-98b9-2549f489d92c. Cannot find active jobs for it.
+26/11/28 05:47:06 WARN DAGScheduler: Failed to cancel job group 893830c6-1de0-4574-98b9-2549f489d92c. Cannot find active jobs for it.
+26/11/28 05:47:06 WARN DAGScheduler: Failed to cancel job group eb45722a-22e7-4d5e-94c1-55e663a26d6f. Cannot find active jobs for it.
+26/11/28 05:47:06 WARN DAGScheduler: Failed to cancel job group eb45722a-22e7-4d5e-94c1-55e663a26d6f. Cannot find active jobs for it.
+26/11/28 05:47:06 WARN DAGScheduler: Failed to cancel job group dc03fc2d-8053-4698-b049-c05c2424cb5d. Cannot find active jobs for it.
+26/11/28 05:47:06 WARN DAGScheduler: Failed to cancel job group dc03fc2d-8053-4698-b049-c05c2424cb5d. Cannot find active jobs for it.
+05:47:07 INFO stream overload_recovery-rate150000-r0-1795866074: complete, 5,000,000 accepted, lag {'p50': 293851, 'p95': 304606, 'p99': 305349, 'max': 305835, 'min': 105549, 'mean': 286341.6}
 == 3/5 stream vs batch windows, Kafka -> S3 completeness
 WARNING: Using incubator modules: jdk.incubator.vector
 :: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
 Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
 The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
 org.apache.hadoop#hadoop-aws added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-0c20926e-c6a4-49da-888e-0be710813fab;1.0
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-93f4fb50-6555-4a45-9056-e0314e431ea2;1.0
 	confs: [default]
 	found org.apache.hadoop#hadoop-aws;3.4.1 in central
 	found software.amazon.awssdk#bundle;2.24.6 in central
 	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
-:: resolution report :: resolve 96ms :: artifacts dl 3ms
+:: resolution report :: resolve 91ms :: artifacts dl 3ms
 	:: modules in use:
 	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
 	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
@@ -220,33 +178,32 @@ org.apache.hadoop#hadoop-aws added as a dependency
 	---------------------------------------------------------------------
 	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
 	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-0c20926e-c6a4-49da-888e-0be710813fab
+:: retrieving :: org.apache.spark#spark-submit-parent-93f4fb50-6555-4a45-9056-e0314e431ea2
 	confs: [default]
 	0 artifacts copied, 3 already retrieved (0kB/3ms)
-26/11/28 01:49:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/28 05:47:09 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-01:49:08 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
-26/11/28 01:49:11 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+05:47:13 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 05:47:15 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
-01:49:20 INFO job_popularity: {'matched': 4615091, 'stream_only': 0, 'open_at_end': 107386, 'missing_closed': 40, 'events_in_open_windows': 368041, 'batch_or_stream_windows': 4722517, 'events_max_abs_diff': 1, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'duplicate_window_keys': 0}
-01:49:26 INFO user_activity: {'matched': 4266413, 'stream_only': 0, 'open_at_end': 102482, 'missing_closed': 16, 'events_in_open_windows': 368041, 'batch_or_stream_windows': 4368911, 'events_max_abs_diff': 4, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 2, 'contacts_null_mismatches': 0, 'last_ts_max_abs_diff': 588, 'last_ts_null_mismatches': 0, 'duplicate_window_keys': 0}
-01:53:56 INFO stream parity: FAIL
-stream parity FAILED
+05:47:21 INFO job_popularity: {'matched': 1411410, 'stream_only': 0, 'open_at_end': 116490, 'missing_closed': 0, 'events_in_open_windows': 407350, 'batch_or_stream_windows': 1527900, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'duplicate_window_keys': 0}
+05:47:24 INFO user_activity: {'matched': 1112834, 'stream_only': 0, 'open_at_end': 88258, 'missing_closed': 0, 'events_in_open_windows': 407350, 'batch_or_stream_windows': 1201092, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'last_ts_max_abs_diff': 0, 'last_ts_null_mismatches': 0, 'duplicate_window_keys': 0}
+05:48:59 INFO stream parity: PASS
 WARNING: Using incubator modules: jdk.incubator.vector
 :: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
 Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
 The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
 org.apache.hadoop#hadoop-aws added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-efc9cb40-040d-4a51-af3b-7bb0f96a761c;1.0
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-a7bc9981-6fe0-42fb-98fa-20e83a726afa;1.0
 	confs: [default]
 	found org.apache.hadoop#hadoop-aws;3.4.1 in central
 	found software.amazon.awssdk#bundle;2.24.6 in central
 	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
-:: resolution report :: resolve 87ms :: artifacts dl 3ms
+:: resolution report :: resolve 97ms :: artifacts dl 3ms
 	:: modules in use:
 	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
 	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
@@ -257,167 +214,90 @@ org.apache.hadoop#hadoop-aws added as a dependency
 	---------------------------------------------------------------------
 	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
 	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-efc9cb40-040d-4a51-af3b-7bb0f96a761c
+:: retrieving :: org.apache.spark#spark-submit-parent-a7bc9981-6fe0-42fb-98fa-20e83a726afa
 	confs: [default]
-	0 artifacts copied, 3 already retrieved (0kB/3ms)
-26/11/28 01:53:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/11/28 05:49:01 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-01:54:01 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
-26/11/28 01:54:13 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+05:49:04 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 05:49:10 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
-ERROR:root:Exception while sending command.
-Traceback (most recent call last):
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/clientserver.py", line 535, in send_command
-    answer = smart_decode(self.stream.readline()[:-1])
-                          ^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: reentrant call inside <_io.BufferedReader name=6>
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/java_gateway.py", line 1038, in send_command
-    response = connection.send_command(command)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/clientserver.py", line 566, in send_command
-    raise Py4JNetworkError(
-py4j.protocol.Py4JNetworkError: Error while sending or receiving
-ERROR:root:Exception while sending command.
-Traceback (most recent call last):
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/clientserver.py", line 535, in send_command
-    answer = smart_decode(self.stream.readline()[:-1])
-                          ^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/anaconda3/lib/python3.12/socket.py", line 720, in readinto
-    return self._sock.recv_into(b)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/core/context.py", line 389, in signal_handler
-    self.cancelAllJobs()
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/core/context.py", line 2487, in cancelAllJobs
-    self._jsc.sc().cancelAllJobs()
-    ^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/java_gateway.py", line 1362, in __call__
-    return_value = get_return_value(
-                   ^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/errors/exceptions/captured.py", line 282, in deco
-    return f(*a, **kw)
-           ^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/protocol.py", line 335, in get_return_value
-    raise Py4JError(
-py4j.protocol.Py4JError: An error occurred while calling o46.sc
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/java_gateway.py", line 1038, in send_command
-    response = connection.send_command(command)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/clientserver.py", line 566, in send_command
-    raise Py4JNetworkError(
-py4j.protocol.Py4JNetworkError: Error while sending or receiving
-26/11/28 01:56:53 ERROR Executor: Exception in task 6.0 in stage 35.0 (TID 113): Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
-26/11/28 01:56:53 ERROR Executor: Exception in task 5.0 in stage 35.0 (TID 112): Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
-26/11/28 01:56:53 ERROR Executor: Exception in task 2.0 in stage 35.0 (TID 109): Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
-26/11/28 01:56:53 ERROR Executor: Exception in task 0.0 in stage 35.0 (TID 107): Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
-26/11/28 01:56:53 ERROR Executor: Exception in task 3.0 in stage 35.0 (TID 110): Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/3b/temp_shuffle_e0f1b4c6-2643-4dee-a400-2daf7465830a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/2e/temp_shuffle_a4ed8098-4c9f-4a36-a0fb-5ff283389fef
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/2a/temp_shuffle_6379c7b6-3e09-425f-a787-631715bb81ed
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/35/temp_shuffle_9f0d42b7-aaf6-48d3-be79-a036e226486a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/23/temp_shuffle_16aec434-2e8c-44fc-98de-0257d97b355a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/36/temp_shuffle_d4defcfb-ae9d-44bb-81e2-9ac756dcf8ce
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/11/temp_shuffle_074ad4d2-2f98-430f-b2a3-ab965bcbf75f
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/21/temp_shuffle_0e5f2fc0-06e5-4999-8dd6-176b67e19033
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/0c/temp_shuffle_4ec4dc11-153f-4f7d-aac0-b6eeb4a848db
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1e/temp_shuffle_01add8eb-a966-4ed9-8215-c9345d11a71a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/18/temp_shuffle_3cfb07cc-1891-4bb8-9784-7dc8c7ba0de5
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/2b/temp_shuffle_05db6a48-2b73-480e-a8a9-fd650e002d1a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/08/temp_shuffle_169f9ed7-2e33-4e9e-b089-ef5cef0b72ca
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/23/temp_shuffle_0c4ad500-4812-4169-a889-da7305886985
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/0e/temp_shuffle_a6e81c93-8995-4ccd-87d8-0b60e04bd590
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/26/temp_shuffle_3749b061-ce2c-4d37-a74c-08c7f58447c4
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/01/temp_shuffle_3b8a2180-c28b-4b3e-9e73-872605c272f4
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/36/temp_shuffle_df6cc196-9dd7-4c5f-9f46-42f7c12db380
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1d/temp_shuffle_950bc888-6027-4f6d-a993-d29b859a2006
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/30/temp_shuffle_bbaaf25a-2934-48f0-bcc6-99b0e93f3ba2
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1c/temp_shuffle_e303f969-2324-4e47-be84-98e445943902
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/04/temp_shuffle_41bd3635-2eb2-4b48-b575-4cff1ab1d71a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/34/temp_shuffle_a94ba37a-05eb-433c-a488-1a0cd45d67ea
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/03/temp_shuffle_a341c624-2f2d-4564-a0e6-32d2f869fd3b
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/06/temp_shuffle_88836f55-b868-4489-836d-8ab9cede04cf
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/19/temp_shuffle_5f2ecd1f-d9a7-4c9b-9695-a503ff9ac3e0
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/04/temp_shuffle_9d38c582-5c22-47ed-94c0-54e8a16a3b3b
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/38/temp_shuffle_4c72952f-85c7-4ac3-a0fa-16411c92c12b
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/21/temp_shuffle_3f934c67-9352-4d90-a0ed-ccf7d70b9420
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/0a/temp_shuffle_93940f40-b9d9-402d-8264-49371778083c
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1f/temp_shuffle_e3825f80-766e-46c2-a68d-31bef41efb62
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/21/temp_shuffle_8b34139b-94c6-4f33-a4c6-81492f61213c
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/3a/temp_shuffle_a1a16397-ddeb-4430-874e-9953c648e9ef
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/2f/temp_shuffle_377d782b-13ab-4bc3-9958-3ccef60ab146
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/30/temp_shuffle_2fb58b60-ea7f-4119-8796-bc13128c8c73
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/39/temp_shuffle_db49f492-eee1-4369-8b11-e4ab9523bce7
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/08/temp_shuffle_5c4957fb-584f-4b4d-8816-33775e9c3292
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/08/temp_shuffle_a43c3ef2-7ac6-4fc3-9f40-8e93c9710de4
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/07/temp_shuffle_de7935ad-241b-4a71-a8ce-3909575a9780
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/26/temp_shuffle_c3f4f42a-90be-4e4e-ae65-551943f253ae
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/35/temp_shuffle_5bfe0a16-a8fe-4932-a72a-060aaa081e17
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/01/temp_shuffle_b0680b20-2b07-4424-81b1-717fbd4698fe
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/28/temp_shuffle_991d310a-840e-4d66-8b10-71f0ab33a902
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/10/temp_shuffle_2707416e-2dcc-4955-8e7e-3a40599054f1
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/27/temp_shuffle_263286d2-ee4b-4ea6-bef3-b9d3c93e3d77
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/29/temp_shuffle_92be558a-7ea5-45f3-bfea-de68d7acd960
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/00/temp_shuffle_77f4c3c2-0ce2-4192-90c3-c35ca11ca158
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/01/temp_shuffle_29031c76-f6a3-4501-84ea-8704897b2c7b
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/37/temp_shuffle_364bd8ac-ce72-46c1-84c0-ee045ba64566
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1c/temp_shuffle_f7e976ae-f614-4e2e-825c-95e7647e0756
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/39/temp_shuffle_c07752f0-1710-4a62-ac06-52dd06c44cad
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1b/temp_shuffle_7715cbaa-3059-4314-bfb3-c65c8511cbfd
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/15/temp_shuffle_b3d41dca-4742-43d5-afc5-d47edcbc010a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/15/temp_shuffle_fdb2e180-2120-412b-82a0-90304a7e1c9c
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/29/temp_shuffle_3b688f63-3b24-4164-9020-615818d543aa
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/31/temp_shuffle_35d68b32-6e32-4cee-b5fb-07ab0fa83890
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/07/temp_shuffle_c0501b57-a5c8-4811-8913-6054209fd7ca
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/37/temp_shuffle_cecd10c2-1a31-4c19-860d-1e88562a2d93
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/16/temp_shuffle_412c1fc9-99fa-4041-8eca-f2ac3b433e43
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1d/temp_shuffle_9d38d8c4-f532-41ca-8edb-f583f341729e
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/28/temp_shuffle_85fdccd0-b07c-43fc-b8a2-e8f26148bc17
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/3b/temp_shuffle_2df13c4a-e87a-4fbd-bb00-3a37df2817be
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/04/temp_shuffle_fdb66075-b1aa-47da-aa03-58b48b09bf2a
-26/11/28 01:56:54 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/1e/temp_shuffle_7e63d1c4-d847-4c92-b345-4777cd762ec2
-26/11/28 01:56:54 ERROR Executor: Exception in task 1.0 in stage 36.0 (TID 116): /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-ef57bbf1-d032-4e50-86f8-bf92198dcb0f/0e/temp_shuffle_a6e81c93-8995-4ccd-87d8-0b60e04bd590 (No such file or directory)
-Traceback (most recent call last):
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/scripts/streaming.py", line 200, in <module>
-    main()
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/scripts/streaming.py", line 96, in main
-    r = reconcile_run(cfg, events, _expected(a.expect_offsets))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/streaming/parity.py", line 223, in reconcile_run
-    ev = reconcile_events(spark, lake(cfg), events_path, s.run_id, expected_offsets)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/streaming/reconciliation.py", line 53, in reconcile_events
-    n_missing, n_unexpected = missing.count(), unexpected.count()
-                                               ^^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/sql/classic/dataframe.py", line 439, in count
-    return int(self._jdf.count())
-               ^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/java_gateway.py", line 1362, in __call__
-    return_value = get_return_value(
-                   ^^^^^^^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/errors/exceptions/captured.py", line 282, in deco
-    return f(*a, **kw)
-           ^^^^^^^^^^^
-  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/protocol.py", line 335, in get_return_value
-    raise Py4JError(
-py4j.protocol.Py4JError: An error occurred while calling o178.count
-reconciliation FAILED
+05:50:46 INFO reconcile overload_recovery-rate150000-r0-1795866074: PASS
+{
+ "run_id": "overload_recovery-rate150000-r0-1795866074",
+ "source_events": 5000000,
+ "canonical_events": 5000000,
+ "missing_event_ids": 0,
+ "unexpected_event_ids": 0,
+ "duplicate_event_ids": 0,
+ "duplicate_rows": 0,
+ "duplicate_source_ids": 0,
+ "payload_mismatches": 0,
+ "batches": 4,
+ "accounting_errors": [],
+ "foreign_manifests": [],
+ "quarantined": 0,
+ "deduplicated": 0,
+ "offsets": {
+  "in_batch_holes": [],
+  "gaps_between_batches": [],
+  "overlaps": [],
+  "uncovered_expected": {},
+  "ok": true
+ },
+ "pass": true,
+ "windows": {
+  "closed_by": 1581572016,
+  "job_popularity": {
+   "reference_windows": 1527900,
+   "output_windows": 1411410,
+   "duplicate_window_keys": 0,
+   "missing_closed": 0,
+   "open_at_end": 116490,
+   "events_in_open_windows": 407350,
+   "unexpected": 0,
+   "matched": 1411410,
+   "events_null_mismatches": 0,
+   "events_max_abs_diff": 0.0,
+   "contacts_null_mismatches": 0,
+   "contacts_max_abs_diff": 0.0,
+   "value_mismatches": 0,
+   "events_deficit_in_mismatches": 0,
+   "pass": true
+  },
+  "user_activity": {
+   "reference_windows": 1201092,
+   "output_windows": 1112834,
+   "duplicate_window_keys": 0,
+   "missing_closed": 0,
+   "open_at_end": 88258,
+   "events_in_open_windows": 407350,
+   "unexpected": 0,
+   "matched": 1112834,
+   "events_null_mismatches": 0,
+   "events_max_abs_diff": 0.0,
+   "contacts_null_mismatches": 0,
+   "contacts_max_abs_diff": 0.0,
+   "last_ts_null_mismatches": 0,
+   "last_ts_max_abs_diff": 0.0,
+   "value_mismatches": 0,
+   "events_deficit_in_mismatches": 0,
+   "pass": true
+  },
+  "pass": true
+ },
+ "pass_events": true
+}
 == 5/5 report
 | Metric | Result |
 |---|---|
 | Producer throughput (Java, max rate) | not run |
-| End-to-end lag, Kafka -> S3 (p50 / p95) | **809,651 ms / 909,860 ms** (p99 914,652 ms) at a 150,000 events/s replay, trigger 1 second, 17,999,924 events in 10 micro-batches |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **293,851 ms / 304,606 ms** (p99 305,349 ms) at a 150,000 events/s replay, trigger 1 second, 5,000,000 events in 4 micro-batches |
 | Spark batch vs pandas, same features + data | not run |
 | Feature parity, Spark vs pandas `AsOf` | not run |
-| Stream vs batch windows (1 h) | max diff 588; 4,615,091 job windows + 4,266,413 user windows matched; 56 closed windows missing; FAIL |
-| Kafka -> S3 completeness | not run rows landed / 18,000,000 produced, ? duplicates |
+| Stream vs batch windows (1 h) | max diff 0; 1,411,410 job windows + 1,112,834 user windows matched; 0 closed windows missing; PASS |
+| Kafka -> S3 completeness | not run rows landed / 5,000,000 produced, ? duplicates |

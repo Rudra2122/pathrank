@@ -1,0 +1,23 @@
+{
+ "rc": 0,
+ "wall_s": 233.4539535419899,
+ "cpu_s": 1113.597908894,
+ "peak_rss_bytes": 5075599360,
+ "status": "complete",
+ "accepted": 5000000,
+ "p50_ms": 10214,
+ "p95_ms": 13715,
+ "p99_ms": 14496,
+ "producer_eps": 149891,
+ "sink_eps": 125147,
+ "events_per_bench_wall_s": 21417.49978588682,
+ "reconciled": true,
+ "stage_share": {
+  "dedup": 0.308,
+  "lag_hist": 0.021,
+  "partials": 0.153,
+  "validate_stats": 0.38,
+  "write_bronze": 0.138,
+  "write_quarantine": 0.0
+ }
+}

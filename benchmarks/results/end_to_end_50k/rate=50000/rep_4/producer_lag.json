@@ -1,7 +1,7 @@
 {
   "parquet": "data/raw/olx/events_head5000000.parquet",
   "dataset_version": "5f20aff644a9b925",
-  "replay_run_id": "end_to_end_50k-rate50000-r4-1795850627",
+  "replay_run_id": "end_to_end_50k-rate50000-r4-1795857200",
   "start_row": 0,
   "last_offsets": {
   "0": 418486,
@@ -31,21 +31,21 @@
   "errors": 0,
   "first_error": null,
   "interrupted": false,
-  "seconds": 100.014,
-  "send_loop_seconds": 100.011,
-  "events_per_sec": 49993,
-  "mb_per_sec": 11.41,
+  "seconds": 100.091,
+  "send_loop_seconds": 100.081,
+  "events_per_sec": 49954,
+  "mb_per_sec": 11.4,
   "payload_bytes": 1141109987,
   "min_event_ts": 1581465600,
   "max_event_ts": 1581575616,
   "producer_metrics": {
-  "request-latency-avg": 17.831048867699643,
+  "request-latency-avg": 24.00870870870871,
   "record-retry-total": 0.0,
-  "compression-rate-avg": 0.17485480690689628,
-  "records-per-request-avg": 1036.4492106047066,
-  "request-latency-max": 119.0,
-  "batch-size-avg": 3615.495697159628,
-  "record-send-rate": 50000.14370500237
+  "compression-rate-avg": 0.1770498877606329,
+  "records-per-request-avg": 1043.3153153153153,
+  "request-latency-max": 273.0,
+  "batch-size-avg": 3653.977642941665,
+  "record-send-rate": 49945.227929443216
 },
   "java": "17.0.21.1",
   "cpus": 8

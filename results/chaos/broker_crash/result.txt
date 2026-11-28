@@ -1,0 +1,3 @@
+producer rc=0
+stream rc=0
+recovery_s=142

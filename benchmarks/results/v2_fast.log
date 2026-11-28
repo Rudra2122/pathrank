@@ -1,0 +1,86 @@
+{'topology': 'three_queries'} 0 {'rc': 0, 'wall_s': 452.703244208009, 'cpu_s': 1157.40795696, 'peak_rss_bytes': 4682317824, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 256666, 'p95_ms': 284399, 'p99_ms': 286149, 'producer_eps': 36018, 'sink_eps': 7003, 'events_per_bench_wall_s': 4417.905163235446, 'reconciled': True, 'stage_share': {'dedup': 0.566, 'lag_hist': 0.006, 'partials': 0.0, 'validate_stats': 0.377, 'write_bronze': 0.052, 'write_quarantine': 0.0}}
+{'topology': 'three_queries'} 1 {'rc': 0, 'wall_s': 244.90335233299993, 'cpu_s': 935.947952051, 'peak_rss_bytes': 3833069568, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 74716, 'p95_ms': 92718, 'p99_ms': 94314, 'producer_eps': 49965, 'sink_eps': 19624, 'events_per_bench_wall_s': 8166.486824078098, 'reconciled': True, 'stage_share': {'dedup': 0.514, 'lag_hist': 0.058, 'partials': 0.0, 'validate_stats': 0.306, 'write_bronze': 0.122, 'write_quarantine': 0.0}}
+{'topology': 'three_queries'} 2 {'rc': 0, 'wall_s': 236.7510907080141, 'cpu_s': 907.619300796, 'peak_rss_bytes': 3811917824, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 59158, 'p95_ms': 74012, 'p99_ms': 74997, 'producer_eps': 49943, 'sink_eps': 22682, 'events_per_bench_wall_s': 8447.690754111907, 'reconciled': True, 'stage_share': {'dedup': 0.505, 'lag_hist': 0.061, 'partials': 0.0, 'validate_stats': 0.332, 'write_bronze': 0.102, 'write_quarantine': 0.0}}
+{'topology': 'single_read'} 0 {'rc': 0, 'wall_s': 186.6740602500504, 'cpu_s': 654.273733351, 'peak_rss_bytes': 3796434944, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 9176, 'p95_ms': 13533, 'p99_ms': 15130, 'producer_eps': 49975, 'sink_eps': 45981, 'events_per_bench_wall_s': 10713.861354496681, 'reconciled': True, 'stage_share': {'dedup': 0.342, 'lag_hist': 0.019, 'partials': 0.204, 'validate_stats': 0.284, 'write_bronze': 0.15, 'write_quarantine': 0.0}}
+{'topology': 'single_read'} 1 {'rc': 0, 'wall_s': 189.03743604099145, 'cpu_s': 637.334114461, 'peak_rss_bytes': 3717955584, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 7321, 'p95_ms': 10536, 'p99_ms': 11696, 'producer_eps': 49965, 'sink_eps': 43192, 'events_per_bench_wall_s': 10579.914972853916, 'reconciled': True, 'stage_share': {'dedup': 0.331, 'lag_hist': 0.022, 'partials': 0.223, 'validate_stats': 0.266, 'write_bronze': 0.158, 'write_quarantine': 0.0}}
+{'topology': 'single_read'} 2 {'rc': 0, 'wall_s': 190.14166550000664, 'cpu_s': 663.35342296, 'peak_rss_bytes': 3471015936, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 9111, 'p95_ms': 13805, 'p99_ms': 15401, 'producer_eps': 49973, 'sink_eps': 45129, 'events_per_bench_wall_s': 10518.473132864876, 'reconciled': True, 'stage_share': {'dedup': 0.311, 'lag_hist': 0.023, 'partials': 0.199, 'validate_stats': 0.301, 'write_bronze': 0.166, 'write_quarantine': 0.0}}
+{'dedup_state': 'reread'} 0 {'rc': 0, 'wall_s': 242.91237883304711, 'cpu_s': 926.933697835, 'peak_rss_bytes': 3920101376, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 75161, 'p95_ms': 93165, 'p99_ms': 94245, 'producer_eps': 49961, 'sink_eps': 19364, 'events_per_bench_wall_s': 8233.421489707585, 'reconciled': True, 'stage_share': {'dedup': 0.469, 'lag_hist': 0.08, 'partials': 0.0, 'validate_stats': 0.339, 'write_bronze': 0.112, 'write_quarantine': 0.0}}
+{'dedup_state': 'reread'} 1 {'rc': 0, 'wall_s': 257.6386201659916, 'cpu_s': 949.571533044, 'peak_rss_bytes': 3712958464, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 97610, 'p95_ms': 115607, 'p99_ms': 117203, 'producer_eps': 49952, 'sink_eps': 16991, 'events_per_bench_wall_s': 7762.811331280374, 'reconciled': True, 'stage_share': {'dedup': 0.41, 'lag_hist': 0.092, 'partials': 0.0, 'validate_stats': 0.235, 'write_bronze': 0.262, 'write_quarantine': 0.0}}
+{'dedup_state': 'reread'} 2 {'rc': 0, 'wall_s': 205.3408812499838, 'cpu_s': 778.694417378, 'peak_rss_bytes': 3878535168, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 53034, 'p95_ms': 71040, 'p99_ms': 72639, 'producer_eps': 49962, 'sink_eps': 25793, 'events_per_bench_wall_s': 9739.901707956451, 'reconciled': True, 'stage_share': {'dedup': 0.55, 'lag_hist': 0.048, 'partials': 0.0, 'validate_stats': 0.292, 'write_bronze': 0.111, 'write_quarantine': 0.0}}
+{'dedup_state': 'cached'} 0 {'rc': 0, 'wall_s': 257.6683779170271, 'cpu_s': 962.9730998549999, 'peak_rss_bytes': 3671539712, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 99853, 'p95_ms': 117854, 'p99_ms': 119452, 'producer_eps': 49939, 'sink_eps': 16663, 'events_per_bench_wall_s': 7761.914815344662, 'reconciled': True, 'stage_share': {'dedup': 0.246, 'lag_hist': 0.196, 'partials': 0.0, 'validate_stats': 0.31, 'write_bronze': 0.248, 'write_quarantine': 0.0}}
+{'dedup_state': 'cached'} 1 {'rc': 0, 'wall_s': 255.13051729195286, 'cpu_s': 962.0149803329999, 'peak_rss_bytes': 3504291840, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 85889, 'p95_ms': 103890, 'p99_ms': 105487, 'producer_eps': 49942, 'sink_eps': 18014, 'events_per_bench_wall_s': 7839.124935851343, 'reconciled': True, 'stage_share': {'dedup': 0.357, 'lag_hist': 0.071, 'partials': 0.0, 'validate_stats': 0.496, 'write_bronze': 0.076, 'write_quarantine': 0.0}}
+{'dedup_state': 'cached'} 2 {'rc': 0, 'wall_s': 268.1611720410292, 'cpu_s': 1003.504909019, 'peak_rss_bytes': 3698294784, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 108491, 'p95_ms': 126492, 'p99_ms': 128084, 'producer_eps': 49957, 'sink_eps': 15557, 'events_per_bench_wall_s': 7458.201292818022, 'reconciled': True, 'stage_share': {'dedup': 0.329, 'lag_hist': 0.185, 'partials': 0.0, 'validate_stats': 0.415, 'write_bronze': 0.072, 'write_quarantine': 0.0}}
+{'instrument': True} 0 {'rc': 0, 'wall_s': 238.04714166600024, 'cpu_s': 890.4702981629999, 'peak_rss_bytes': 3651223552, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 77808, 'p95_ms': 95806, 'p99_ms': 97409, 'producer_eps': 49928, 'sink_eps': 19512, 'events_per_bench_wall_s': 8401.697184863344, 'reconciled': True, 'stage_share': {'dedup': 0.331, 'lag_hist': 0.071, 'partials': 0.0, 'validate_stats': 0.486, 'write_bronze': 0.112, 'write_quarantine': 0.0}}
+{'instrument': True} 1 {'rc': 0, 'wall_s': 235.2661037920043, 'cpu_s': 894.756287693, 'peak_rss_bytes': 3757244416, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 64773, 'p95_ms': 82780, 'p99_ms': 84376, 'producer_eps': 49961, 'sink_eps': 21387, 'events_per_bench_wall_s': 8501.012121015843, 'reconciled': True, 'stage_share': {'dedup': 0.583, 'lag_hist': 0.058, 'partials': 0.0, 'validate_stats': 0.255, 'write_bronze': 0.104, 'write_quarantine': 0.0}}
+{'instrument': True} 2 {'rc': 0, 'wall_s': 246.56657804199494, 'cpu_s': 927.124895766, 'peak_rss_bytes': 3609722880, 'status': 'complete', 'accepted': 2000000, 'p50_ms': 83011, 'p95_ms': 101019, 'p99_ms': 102617, 'producer_eps': 49956, 'sink_eps': 19403, 'events_per_bench_wall_s': 8111.399427619757, 'reconciled': True, 'stage_share': {'dedup': 0.436, 'lag_hist': 0.106, 'partials': 0.0, 'validate_stats': 0.308, 'write_bronze': 0.149, 'write_quarantine': 0.0}}
+{'instrument': False} 0 {'rc': 0, 'wall_s': 256.0583193330094, 'cpu_s': 954.784147457, 'peak_rss_bytes': 3609493504, 'status': 'complete', 'accepted': 2000000, 'p50_ms': None, 'p95_ms': None, 'p99_ms': None, 'producer_eps': 49956, 'sink_eps': 17142, 'events_per_bench_wall_s': 7810.720640554375, 'reconciled': True, 'stage_share': {'dedup': 0.485, 'lag_hist': 0.0, 'partials': 0.0, 'validate_stats': 0.347, 'write_bronze': 0.168, 'write_quarantine': 0.0}}
+{'instrument': False} 1 {'rc': 0, 'wall_s': 254.46862295799656, 'cpu_s': 933.266935974, 'peak_rss_bytes': 3761045504, 'status': 'complete', 'accepted': 2000000, 'p50_ms': None, 'p95_ms': None, 'p99_ms': None, 'producer_eps': 49964, 'sink_eps': 17419, 'events_per_bench_wall_s': 7859.515160460968, 'reconciled': True, 'stage_share': {'dedup': 0.451, 'lag_hist': 0.0, 'partials': 0.0, 'validate_stats': 0.35, 'write_bronze': 0.199, 'write_quarantine': 0.0}}
+{'instrument': False} 2 {'rc': 0, 'wall_s': 262.95252366602654, 'cpu_s': 977.53675781, 'peak_rss_bytes': 3752443904, 'status': 'complete', 'accepted': 2000000, 'p50_ms': None, 'p95_ms': None, 'p99_ms': None, 'producer_eps': 49910, 'sink_eps': 16186, 'events_per_bench_wall_s': 7605.935748843319, 'reconciled': True, 'stage_share': {'dedup': 0.397, 'lag_hist': 0.0, 'partials': 0.0, 'validate_stats': 0.264, 'write_bronze': 0.339, 'write_quarantine': 0.0}}
+{'rate': 150000} 0 {'rc': 0, 'wall_s': 572.5425922499853, 'cpu_s': 2517.1792780709998, 'peak_rss_bytes': 3884875776, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 293851, 'p95_ms': 304606, 'p99_ms': 305349, 'producer_eps': 149772, 'sink_eps': 15067, 'events_per_bench_wall_s': 8732.974747522163, 'reconciled': True, 'stage_share': {'dedup': 0.277, 'lag_hist': 0.129, 'partials': 0.0, 'validate_stats': 0.445, 'write_bronze': 0.149, 'write_quarantine': 0.0}}
+{'rate': 150000} 1 {'rc': 0, 'wall_s': 527.3852827909868, 'cpu_s': 2349.347183919, 'peak_rss_bytes': 4030922752, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 264704, 'p95_ms': 273912, 'p99_ms': 274547, 'producer_eps': 149883, 'sink_eps': 16632, 'events_per_bench_wall_s': 9480.734793241469, 'reconciled': True, 'stage_share': {'dedup': 0.445, 'lag_hist': 0.144, 'partials': 0.0, 'validate_stats': 0.308, 'write_bronze': 0.104, 'write_quarantine': 0.0}}
+{'rate': 150000} 2 {'rc': 0, 'wall_s': 532.7635425829794, 'cpu_s': 2391.6947715, 'peak_rss_bytes': 4041719808, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 265205, 'p95_ms': 275082, 'p99_ms': 275749, 'producer_eps': 149876, 'sink_eps': 16584, 'events_per_bench_wall_s': 9385.026564991045, 'reconciled': True, 'stage_share': {'dedup': 0.267, 'lag_hist': 0.133, 'partials': 0.0, 'validate_stats': 0.456, 'write_bronze': 0.144, 'write_quarantine': 0.0}}
+{
+ "runs": {
+  "three_queries": 3,
+  "single_read": 3
+ },
+ "valid_runs": {
+  "three_queries": 3,
+  "single_read": 3
+ },
+ "note": "a run counts only if the stream completed AND reconciliation passed",
+ "single_vs_three": {
+  "wall_s": {
+   "relative_change_median": -0.6219588746844984,
+   "ci95": [
+    -0.6355980447850954,
+    -0.590676188920799
+   ],
+   "significant": true,
+   "n_a": 3,
+   "n_b": 3
+  },
+  "cpu_s": {
+   "relative_change_median": -0.7507803732051829,
+   "ci95": [
+    -0.7770401699972671,
+    -0.7191527417820867
+   ],
+   "significant": true,
+   "n_a": 3,
+   "n_b": 3
+  },
+  "source_rows_read": {
+   "relative_change_median": -0.6666666666666667,
+   "ci95": [
+    -0.6666666666666667,
+    -0.6666666666666667
+   ],
+   "significant": true,
+   "n_a": 3,
+   "n_b": 3
+  },
+  "accepted_per_s": {
+   "relative_change_median": 0.6407453069389843,
+   "ci95": [
+    0.4697514425210829,
+    0.7534878048780487
+   ],
+   "significant": true,
+   "n_a": 3,
+   "n_b": 3
+  },
+  "mean_batch_write_s": {
+   "relative_change_median": -0.3822967877428285,
+   "ci95": [
+    -0.42200131337605584,
+    -0.30196892747241766
+   ],
+   "significant": true,
+   "n_a": 3,
+   "n_b": 3
+  }
+ }
+}
+{'rate': 10000} 0 {'rc': 0, 'wall_s': 1303.386931542016, 'cpu_s': 5176.698170717, 'peak_rss_bytes': 4670341120, 'status': 'complete', 'accepted': 9000000, 'p50_ms': 53688, 'p95_ms': 98716, 'p99_ms': 118167, 'producer_eps': 9999, 'sink_eps': 9678, 'events_per_bench_wall_s': 6905.086879574775, 'reconciled': True, 'stage_share': {'dedup': 0.523, 'lag_hist': 0.087, 'partials': 0.0, 'validate_stats': 0.229, 'write_bronze': 0.161, 'write_quarantine': 0.0}}
+wrote docs/before_after_benchmarks.md, docs/failure_injection_results.md

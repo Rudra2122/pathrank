@@ -1,0 +1,291 @@
+== 2/5 lag run: 2000000 events at 50000 events/s, Kafka -> Spark -> MinIO
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+created topic job-events with 12 partitions, rf=1
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+topic job-events exists with 12 partitions
+dataset_version 3a8ae85b9fbbecec, replay_run_id topology_kafka-topologysingle_read-r2-1795862895, start_row 0
+waiting for results/streaming/stream.topology_kafka-topologysingle_read-r2-1795862895.ready
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-2a7dd02a-38fb-4093-a673-2613bf51c3b3;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in local-m2-cache
+	found org.xerial.snappy#snappy-java;1.1.10.7 in central
+	found org.slf4j#slf4j-api;2.0.16 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.1 in local-m2-cache
+	found org.apache.hadoop#hadoop-client-api;3.4.1 in local-m2-cache
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.0 in central
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 253ms :: artifacts dl 7ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.0 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.1 from local-m2-cache in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.1 from local-m2-cache in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from local-m2-cache in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.16 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-2a7dd02a-38fb-4093-a673-2613bf51c3b3
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/6ms)
+26/11/28 04:48:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+04:48:20 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 04:48:20 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/28 04:48:21 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+04:48:21 INFO streaming run topology_kafka-topologysingle_read-r2-1795862895 started (kafka, mode=benchmark)
+sent 250,880  acked 247,902  errors 0  50145 events/s
+26/11/28 04:48:30 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to bench/topology_kafka-topologysingle_read-r2-1795862895/bronze/data/run_id=topology_kafka-topologysingle_read-r2-1795862895/batch_id=1/attempt=583f2d29b6cf/_temporary/0/_temporary/attempt_202611280448303842447601008618500_0015_m_000000_98/part-00000-7315cfce-c79f-4c6f-8bac-04bdb1783bba-c000.snappy.parquet. This is Unsupported
+sent 500,736  acked 500,736  errors 0  50023 events/s
+04:48:33 INFO batch 1 committed: in 128,000, accepted 128,000, quarantined 0, dedup 0 (8.0s)
+26/11/28 04:48:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8137 milliseconds
+sent 751,616  acked 751,616  errors 0  50054 events/s
+04:48:41 INFO batch 2 committed: in 407,552, accepted 407,552, quarantined 0, dedup 0 (7.9s)
+26/11/28 04:48:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8043 milliseconds
+sent 1,002,496  acked 1,001,472  errors 0  50040 events/s
+04:48:46 INFO batch 3 committed: in 402,432, accepted 402,432, quarantined 0, dedup 0 (5.0s)
+26/11/28 04:48:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5185 milliseconds
+sent 1,253,376  acked 1,253,376  errors 0  50031 events/s
+04:48:51 INFO batch 4 committed: in 259,072, accepted 259,072, quarantined 0, dedup 0 (5.0s)
+26/11/28 04:48:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5108 milliseconds
+sent 1,504,256  acked 1,504,256  errors 0  50030 events/s
+04:48:56 INFO batch 5 committed: in 254,976, accepted 254,976, quarantined 0, dedup 0 (5.4s)
+26/11/28 04:48:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5557 milliseconds
+sent 1,755,136  acked 1,755,136  errors 0  50025 events/s
+{
+  "parquet": "data/raw/olx/events_head2000000.parquet",
+  "dataset_version": "3a8ae85b9fbbecec",
+  "replay_run_id": "topology_kafka-topologysingle_read-r2-1795862895",
+  "start_row": 0,
+  "last_offsets": {
+  "0": 167313,
+  "1": 166476,
+  "10": 168108,
+  "11": 166308,
+  "2": 167764,
+  "3": 166748,
+  "4": 168042,
+  "5": 166780,
+  "6": 163667,
+  "7": 164039,
+  "8": 170287,
+  "9": 164456
+},
+  "topic": "job-events",
+  "partitions": 12,
+  "dry_run": false,
+  "acks": "all",
+  "idempotence": true,
+  "compression": "lz4",
+  "linger_ms": 10,
+  "batch_size": 262144,
+  "rate_limit": 50000,
+  "sent": 2000000,
+  "acked": 2000000,
+  "errors": 0,
+  "first_error": null,
+  "interrupted": false,
+  "seconds": 40.022,
+  "send_loop_seconds": 40.016,
+  "events_per_sec": 49973,
+  "mb_per_sec": 11.89,
+  "payload_bytes": 475738537,
+  "min_event_ts": 1581465600,
+  "max_event_ts": 1581533012,
+  "producer_metrics": {
+  "request-latency-avg": 6.716237519705728,
+  "record-retry-total": 0.0,
+  "compression-rate-avg": 0.16796915626420236,
+  "records-per-request-avg": 1050.9721492380452,
+  "request-latency-max": 152.0,
+  "batch-size-avg": 3661.9996929016406,
+  "record-send-rate": 50466.81806712087
+},
+  "java": "17.0.21.1",
+  "cpus": 8
+}
+04:49:03 INFO batch 6 committed: in 277,504, accepted 277,504, quarantined 0, dedup 0 (6.1s)
+26/11/28 04:49:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6242 milliseconds
+04:49:09 INFO batch 7 committed: in 270,464, accepted 270,464, quarantined 0, dedup 0 (6.1s)
+26/11/28 04:49:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6258 milliseconds
+26/11/28 04:49:20 WARN DAGScheduler: Failed to cancel job group c73eea80-708c-4b67-8175-6cce78ed8a21. Cannot find active jobs for it.
+26/11/28 04:49:20 WARN DAGScheduler: Failed to cancel job group c73eea80-708c-4b67-8175-6cce78ed8a21. Cannot find active jobs for it.
+04:49:23 INFO stream topology_kafka-topologysingle_read-r2-1795862895: complete, 2,000,000 accepted, lag {'p50': 9111, 'p95': 13805, 'p99': 15401, 'max': 15793, 'min': 4943, 'mean': 9294.1}
+== 3/5 stream vs batch windows, Kafka -> S3 completeness
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-a7ce0f76-8248-4d37-a1ec-a9de7363f43f;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 81ms :: artifacts dl 3ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-a7ce0f76-8248-4d37-a1ec-a9de7363f43f
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/11/28 04:49:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+04:49:27 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 04:49:29 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+04:49:33 INFO job_popularity: {'matched': 761090, 'stream_only': 0, 'open_at_end': 0, 'missing_closed': 0, 'events_in_open_windows': 0, 'batch_or_stream_windows': 761090, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'duplicate_window_keys': 0}
+04:49:34 INFO user_activity: {'matched': 526881, 'stream_only': 0, 'open_at_end': 0, 'missing_closed': 0, 'events_in_open_windows': 0, 'batch_or_stream_windows': 526881, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'last_ts_max_abs_diff': 0, 'last_ts_null_mismatches': 0, 'duplicate_window_keys': 0}
+04:50:23 INFO stream parity: PASS
+WARNING: Using incubator modules: jdk.incubator.vector
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-c1745112-e413-4b0d-9b04-497a0707f98c;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 87ms :: artifacts dl 3ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-c1745112-e413-4b0d-9b04-497a0707f98c
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/4ms)
+26/11/28 04:50:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+04:50:27 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 04:50:30 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+04:51:25 INFO reconcile topology_kafka-topologysingle_read-r2-1795862895: PASS
+{
+ "run_id": "topology_kafka-topologysingle_read-r2-1795862895",
+ "source_events": 2000000,
+ "canonical_events": 2000000,
+ "missing_event_ids": 0,
+ "unexpected_event_ids": 0,
+ "duplicate_event_ids": 0,
+ "duplicate_rows": 0,
+ "duplicate_source_ids": 0,
+ "payload_mismatches": 0,
+ "batches": 7,
+ "accounting_errors": [],
+ "foreign_manifests": [],
+ "quarantined": 0,
+ "deduplicated": 0,
+ "offsets": {
+  "in_batch_holes": [],
+  "gaps_between_batches": [],
+  "overlaps": [],
+  "uncovered_expected": {},
+  "ok": true
+ },
+ "pass": true,
+ "windows": {
+  "closed_by": 1581529412,
+  "job_popularity": {
+   "reference_windows": 761090,
+   "output_windows": 761090,
+   "duplicate_window_keys": 0,
+   "missing_closed": 0,
+   "open_at_end": 0,
+   "events_in_open_windows": 0,
+   "unexpected": 0,
+   "matched": 761090,
+   "events_null_mismatches": 0,
+   "events_max_abs_diff": 0.0,
+   "contacts_null_mismatches": 0,
+   "contacts_max_abs_diff": 0.0,
+   "value_mismatches": 0,
+   "events_deficit_in_mismatches": 0,
+   "pass": true
+  },
+  "user_activity": {
+   "reference_windows": 526881,
+   "output_windows": 526881,
+   "duplicate_window_keys": 0,
+   "missing_closed": 0,
+   "open_at_end": 0,
+   "events_in_open_windows": 0,
+   "unexpected": 0,
+   "matched": 526881,
+   "events_null_mismatches": 0,
+   "events_max_abs_diff": 0.0,
+   "contacts_null_mismatches": 0,
+   "contacts_max_abs_diff": 0.0,
+   "last_ts_null_mismatches": 0,
+   "last_ts_max_abs_diff": 0.0,
+   "value_mismatches": 0,
+   "events_deficit_in_mismatches": 0,
+   "pass": true
+  },
+  "pass": true
+ },
+ "pass_events": true
+}
+== 5/5 report
+| Metric | Result |
+|---|---|
+| Producer throughput (Java, max rate) | not run |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **9,111 ms / 13,805 ms** (p99 15,401 ms) at a 50,000 events/s replay, trigger 5 seconds, 2,000,000 events in 7 micro-batches |
+| Spark batch vs pandas, same features + data | not run |
+| Feature parity, Spark vs pandas `AsOf` | not run |
+| Stream vs batch windows (1 h) | max diff 0; 761,090 job windows + 526,881 user windows matched; 0 closed windows missing; PASS |
+| Kafka -> S3 completeness | not run rows landed / 2,000,000 produced, ? duplicates |

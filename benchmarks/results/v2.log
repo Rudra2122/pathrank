@@ -1,0 +1,17 @@
+
+================ preflight ================
++ make stream-producer-build
+cd streaming/producer && mvn -q -DskipTests package
+
+================ v2 benchmarks (Kafka, dev profile) = the AFTER numbers ================
++ make stream-up
+docker compose -f deploy/docker-compose.yml --profile streaming up -d kafka minio
+ Container deploy-kafka-1 Running 
+ Container deploy-minio-1 Running 
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python benchmarks/run_end_to_end.py benchmarks/configs/end_to_end_50k.yaml
+{'rate': 50000} 0 {'rc': 0, 'wall_s': 487.9080403340049, 'cpu_s': 2098.571586857, 'peak_rss_bytes': 3785703424, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 206799, 'p95_ms': 235205, 'p99_ms': 239213, 'producer_eps': 49989, 'sink_eps': 17603, 'events_per_bench_wall_s': 10247.832760815283, 'reconciled': True, 'stage_share': {'dedup': 0.343, 'lag_hist': 0.16, 'partials': 0.0, 'validate_stats': 0.366, 'write_bronze': 0.131, 'write_quarantine': 0.0}}
+{'rate': 50000} 1 {'rc': 0, 'wall_s': 552.8082085410133, 'cpu_s': 2305.694445752, 'peak_rss_bytes': 3914481664, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 268151, 'p95_ms': 294962, 'p99_ms': 298968, 'producer_eps': 49981, 'sink_eps': 14664, 'events_per_bench_wall_s': 9044.728212694487, 'reconciled': True, 'stage_share': {'dedup': 0.344, 'lag_hist': 0.115, 'partials': 0.0, 'validate_stats': 0.404, 'write_bronze': 0.138, 'write_quarantine': 0.0}}
+{'rate': 50000} 2 {'rc': 0, 'wall_s': 697.4403960839845, 'cpu_s': 2595.428624192, 'peak_rss_bytes': 4021633024, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 402069, 'p95_ms': 425559, 'p99_ms': 429570, 'producer_eps': 49996, 'sink_eps': 10464, 'events_per_bench_wall_s': 7169.071404630696, 'reconciled': True, 'stage_share': {'dedup': 0.429, 'lag_hist': 0.082, 'partials': 0.0, 'validate_stats': 0.429, 'write_bronze': 0.06, 'write_quarantine': 0.0}}
+{'rate': 50000} 3 {'rc': 0, 'wall_s': 608.4590222500265, 'cpu_s': 2458.858589123, 'peak_rss_bytes': 3927556096, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 269076, 'p95_ms': 292167, 'p99_ms': 296180, 'producer_eps': 49985, 'sink_eps': 14393, 'events_per_bench_wall_s': 8217.480252836833, 'reconciled': True, 'stage_share': {'dedup': 0.48, 'lag_hist': 0.111, 'partials': 0.0, 'validate_stats': 0.28, 'write_bronze': 0.13, 'write_quarantine': 0.0}}
+{'rate': 50000} 4 {'rc': 0, 'wall_s': 636.8009606659762, 'cpu_s': 2478.267265657, 'peak_rss_bytes': 3878141952, 'status': 'complete', 'accepted': 5000000, 'p50_ms': 326231, 'p95_ms': 346763, 'p99_ms': 350756, 'producer_eps': 49954, 'sink_eps': 12363, 'events_per_bench_wall_s': 7851.746948953914, 'reconciled': True, 'stage_share': {'dedup': 0.587, 'lag_hist': 0.029, 'partials': 0.0, 'validate_stats': 0.22, 'write_bronze': 0.164, 'write_quarantine': 0.0}}
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python benchmarks/run_end_to_end.py benchmarks/configs/overload_recovery.yaml

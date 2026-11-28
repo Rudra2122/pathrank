@@ -1,0 +1,4 @@
+name: dedup_state_kafka dedup_state [reread, cached]
+repetitions: 3
+fixed: {events: 2000000, partitions: 12, rate: 50000, trigger: 5 seconds}
+matrix: {: dedup_state_kafka dedup_state [reread, cached]}

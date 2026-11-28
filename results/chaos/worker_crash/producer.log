@@ -1,0 +1,10 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Exception in thread "main" java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TopicExistsException: Topic 'job-events-worker_crash' already exists.
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:165)
+	at com.pathrank.stream.OlxReplayProducer.ensureTopic(OlxReplayProducer.java:329)
+	at com.pathrank.stream.OlxReplayProducer.main(OlxReplayProducer.java:105)
+Caused by: org.apache.kafka.common.errors.TopicExistsException: Topic 'job-events-worker_crash' already exists.

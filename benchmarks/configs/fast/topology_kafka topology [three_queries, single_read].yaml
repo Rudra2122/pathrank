@@ -1,0 +1,4 @@
+name: topology_kafka topology [three_queries, single_read]
+repetitions: 3
+fixed: {events: 2000000, partitions: 12, rate: 50000, trigger: 5 seconds}
+matrix: {: topology_kafka topology [three_queries, single_read]}

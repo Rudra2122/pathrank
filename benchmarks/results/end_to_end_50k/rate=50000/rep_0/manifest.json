@@ -1,8 +1,8 @@
 {
  "experiment": "end_to_end_50k",
  "repetition": 0,
- "started_at": "2026-11-28T00:44:09-0600",
- "git_commit": "d102c34602ccff559477f1a3e8ae3d0230d4edfe",
+ "started_at": "2026-11-28T02:34:12-0600",
+ "git_commit": "b102de2c26715ba4eaa4a7ab318720ae69399854",
  "git_dirty": true,
  "dataset": "data/raw/olx/events.parquet",
  "dataset_sha256": "9dbd4ebf63992935e7a34248c111b2cd3380b4b611a369c37e9a82987739e39e",
@@ -28,7 +28,7 @@
  },
  "command": "bash scripts/stream_bench.sh",
  "env": {
-  "RUN_ID": "end_to_end_50k-rate50000-r0-1795848249",
+  "RUN_ID": "end_to_end_50k-rate50000-r0-1795854852",
   "RATE": "50000",
   "LAG_N": "5000000",
   "PARTITIONS": "12",
@@ -36,6 +36,6 @@
   "SKIP_FULL_PRODUCER": "1",
   "SKIP_BATCH_PARITY": "1",
   "SPARK_MASTER": "local[*]",
-  "STREAM_SET": "streaming.trigger=5 seconds;streaming.instrument=true;streaming.metrics_port=9108;streaming.topology=three_queries"
+  "STREAM_SET": "streaming.trigger=5 seconds;streaming.instrument=true;streaming.metrics_port=9108;streaming.topology=three_queries;streaming.lake_prefix=bench/end_to_end_50k-rate50000-r0-1795854852;streaming.dedup_state=reread"
  }
 }

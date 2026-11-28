@@ -1,0 +1,51 @@
+{
+ "events_parquet": "data/raw/olx/events.parquet",
+ "reference": "rebuild",
+ "cutoff": "2020-02-23 00:00:00",
+ "pairs": 46441920,
+ "pairs_spark": 46441920,
+ "users": 2570548,
+ "jobs": 176644,
+ "jobs_check": {
+  "only_pandas": 0,
+  "only_spark": 0,
+  "pop_all_nan_mismatch": 0,
+  "pop_all_max_abs_diff": 0.0,
+  "pop_7d_nan_mismatch": 0,
+  "pop_7d_max_abs_diff": 0.0
+ },
+ "users_check": {
+  "only_pandas": 0,
+  "only_spark": 0,
+  "n_apps_nan_mismatch": 0,
+  "n_apps_max_abs_diff": 0.0,
+  "last_days_nan_mismatch": 0,
+  "last_days_max_abs_diff": 0.0
+ },
+ "max_abs_diff": 0.0,
+ "row_or_nan_mismatches": 0,
+ "pass": true,
+ "pandas_s": {
+  "read_s": 1.64,
+  "schema_s": 22.58,
+  "asof_s": 16.91,
+  "total_s": 41.4,
+  "write_s": 0.26
+ },
+ "spark_s": 55.83,
+ "spark_s_cold": 55.83,
+ "spark_s_warm": 52.13,
+ "timing_boundary": "read events -> compute the 4 features -> write Parquet, both sides; pandas runs once (no warm-up effect), Spark cold and warm",
+ "pandas_peak_rss": 4860346368,
+ "speedup": 0.74,
+ "spark": {
+  "version": "4.0.1",
+  "master": "local[*]",
+  "cores": 8
+ },
+ "machine": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpus": 8
+ }
+}

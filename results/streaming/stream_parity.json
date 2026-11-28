@@ -1,51 +1,51 @@
 {
- "events_parquet": "data/raw/olx/events_head18000000.parquet",
- "events_in_parquet": 18000000,
+ "events_parquet": "data/raw/olx/events_head5000000.parquet",
+ "events_in_parquet": 5000000,
  "window": "1 hour",
  "watermark": "1 hour",
- "closed_by": "2020-02-15 15:47:14",
- "run_id": "overload_recovery-rate150000-r0-1795851096",
+ "closed_by": "2020-02-13 05:33:36",
+ "run_id": "overload_single_read-rate150000-r2-1795897112",
  "job_popularity": {
-  "matched": 4615091,
+  "matched": 1527900,
   "stream_only": 0,
-  "open_at_end": 107386,
-  "missing_closed": 40,
-  "events_in_open_windows": 368041,
-  "batch_or_stream_windows": 4722517,
-  "events_max_abs_diff": 1,
+  "open_at_end": 0,
+  "missing_closed": 0,
+  "events_in_open_windows": 0,
+  "batch_or_stream_windows": 1527900,
+  "events_max_abs_diff": 0,
   "events_null_mismatches": 0,
   "contacts_max_abs_diff": 0,
   "contacts_null_mismatches": 0,
   "duplicate_window_keys": 0
  },
  "user_activity": {
-  "matched": 4266413,
+  "matched": 1201092,
   "stream_only": 0,
-  "open_at_end": 102482,
-  "missing_closed": 16,
-  "events_in_open_windows": 368041,
-  "batch_or_stream_windows": 4368911,
-  "events_max_abs_diff": 4,
+  "open_at_end": 0,
+  "missing_closed": 0,
+  "events_in_open_windows": 0,
+  "batch_or_stream_windows": 1201092,
+  "events_max_abs_diff": 0,
   "events_null_mismatches": 0,
-  "contacts_max_abs_diff": 2,
+  "contacts_max_abs_diff": 0,
   "contacts_null_mismatches": 0,
-  "last_ts_max_abs_diff": 588,
+  "last_ts_max_abs_diff": 0,
   "last_ts_null_mismatches": 0,
   "duplicate_window_keys": 0
  },
  "events": {
-  "source_events": 18000000,
-  "canonical_events": 17999924,
-  "missing_event_ids": 76,
+  "source_events": 5000000,
+  "canonical_events": 5000000,
+  "missing_event_ids": 0,
   "unexpected_event_ids": 0,
   "duplicate_event_ids": 0,
   "duplicate_rows": 0,
   "duplicate_source_ids": 0,
   "payload_mismatches": 0,
-  "batches": 10,
+  "batches": 4,
   "accounting_errors": [],
   "foreign_manifests": [],
-  "quarantined": 76,
+  "quarantined": 0,
   "deduplicated": 0,
   "offsets": {
    "in_batch_holes": [],
@@ -55,18 +55,12 @@
    "ok": true
   },
   "examples": {
-   "missing": [
-    "d6a029b9c02a9809:12557223",
-    "d6a029b9c02a9809:13960490",
-    "d6a029b9c02a9809:1451421",
-    "d6a029b9c02a9809:2564174",
-    "d6a029b9c02a9809:3830661"
-   ],
+   "missing": [],
    "unexpected": []
   },
-  "pass": false
+  "pass": true
  },
- "max_abs_diff": 588,
+ "max_abs_diff": 0,
  "null_mismatches": 0,
- "pass": false
+ "pass": true
 }

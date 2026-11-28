@@ -1,0 +1,4 @@
+name: instrumentation_kafka instrument [true, false]
+repetitions: 3
+fixed: {events: 2000000, partitions: 12, rate: 50000, trigger: 5 seconds}
+matrix: {: instrumentation_kafka instrument [true, false]}

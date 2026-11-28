@@ -1,0 +1,42 @@
+{
+ "experiment": "dedup_state_kafka",
+ "repetition": 0,
+ "started_at": "2026-11-28T04:51:27-0600",
+ "git_commit": "b102de2c26715ba4eaa4a7ab318720ae69399854",
+ "git_dirty": true,
+ "dataset": "data/raw/olx/events.parquet",
+ "dataset_sha256": "9dbd4ebf63992935e7a34248c111b2cd3380b4b611a369c37e9a82987739e39e",
+ "hardware": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpus": 8,
+  "python": "3.12.7",
+  "machdep.cpu.brand_string": "Apple M3",
+  "hw.memsize": "17179869184",
+  "hw.perflevel0.physicalcpu": "4",
+  "hw.perflevel1.physicalcpu": "4",
+  "java": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)",
+  "docker": "Docker version 29.8.2, build 7fc2dff",
+  "pyspark": "4.0.1"
+ },
+ "config": {
+  "events": 2000000,
+  "partitions": 12,
+  "rate": 50000,
+  "trigger": "5 seconds",
+  "dedup_state": "reread"
+ },
+ "command": "bash scripts/stream_bench.sh",
+ "env": {
+  "RUN_ID": "dedup_state_kafka-dedup_statereread-r0-1795863087",
+  "RATE": "50000",
+  "LAG_N": "2000000",
+  "PARTITIONS": "12",
+  "CFG": "configs/olx_streaming.yaml",
+  "SKIP_FULL_PRODUCER": "1",
+  "SKIP_BATCH_PARITY": "1",
+  "SPARK_MASTER": "local[*]",
+  "STREAM_SET": "streaming.trigger=5 seconds;streaming.instrument=true;streaming.metrics_port=9108;streaming.topology=three_queries;streaming.lake_prefix=bench/dedup_state_kafka-dedup_statereread-r0-1795863087;streaming.dedup_state=reread"
+ }
+}

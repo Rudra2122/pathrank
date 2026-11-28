@@ -9,7 +9,7 @@ java -jar "$JAR" --parquet data/chaos/events.parquet --bootstrap localhost:9092 
 docker exec "$(docker compose -f deploy/docker-compose.cluster.yml ps -q kafka-1)" /opt/kafka/bin/kafka-configs.sh \
   --bootstrap-server localhost:19092 --alter --entity-type topics --entity-name $T --add-config retention.ms=1000,segment.ms=1000
 sleep 90   # let the log cleaner delete the old segments
-python scripts/streaming.py stream --config "$CFG" --run-id "$RUN" --set "streaming.topic=$T" --mode benchmark \
+python scripts/streaming.py stream --config "$CFG" --run-id "$RUN" --set "streaming.topic=$T" "streaming.lake_prefix=chaos/$RUN" --mode benchmark \
   --expect-offsets /tmp/p.json --max-wait 300 > /tmp/retention.log 2>&1
 rc=$?
 if [ $rc -ne 0 ] && grep -qiE "data loss|OffsetOutOfRange|failOnDataLoss" /tmp/retention.log; then

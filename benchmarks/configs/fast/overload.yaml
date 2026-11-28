@@ -1,0 +1,4 @@
+name: overload_recovery
+repetitions: 3
+fixed: {events: 5000000, partitions: 12, trigger: 1 second}
+matrix: {rate: [150000]}

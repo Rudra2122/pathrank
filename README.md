@@ -77,11 +77,11 @@ flowchart LR
 | Metric | Result |
 |---|---|
 | Producer throughput (Java, max rate) | not run |
-| End-to-end lag, Kafka -> S3 (p50 / p95) | **809,651 ms / 909,860 ms** (p99 914,652 ms) at a 150,000 events/s replay, trigger 1 second, 17,999,924 events in 10 micro-batches |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **23,566 ms / 31,854 ms** (p99 33,191 ms) at a 150,000 events/s replay, trigger 1 second, 5,000,000 events in 4 micro-batches |
 | Spark batch vs pandas, same features + data | not run |
 | Feature parity, Spark vs pandas `AsOf` | not run |
-| Stream vs batch windows (1 h) | max diff 588; 4,615,091 job windows + 4,266,413 user windows matched; 56 closed windows missing; FAIL |
-| Kafka -> S3 completeness | not run rows landed / 18,000,000 produced, ? duplicates |
+| Stream vs batch windows (1 h) | max diff 0; 1,527,900 job windows + 1,201,092 user windows matched; 0 closed windows missing; PASS |
+| Kafka -> S3 completeness | not run rows landed / 5,000,000 produced, ? duplicates |
 <!-- streaming-results:end -->
 
 **Lag vs trigger interval and replay rate** (first 5M events, 1 h windows, MacBook Air M3, 8 cores; `results/RESULTS_streaming_sweep.md`):

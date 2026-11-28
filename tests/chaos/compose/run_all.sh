@@ -30,8 +30,10 @@ scenario() {   # name, inject-function
        --topic "job-events-$name" --rate 40000 --replay-run-id "$run" --out "$out/producer.json" \
        --wait-file "results/streaming/stream.$run.ready" > "$out/producer.log" 2>&1 &
   local prod=$!
+  # own lake prefix per scenario: every scenario replays the same file, so a shared lake would
+  # deduplicate everything after the first scenario and nothing would actually be tested
   SPARK_MASTER=${SPARK_MASTER:-local[*]} $PY scripts/streaming.py stream --config "$CFG" --run-id "$run" \
-       --set "streaming.topic=job-events-$name" --mode benchmark --expect-offsets "$out/producer.json" \
+       --set "streaming.topic=job-events-$name" "streaming.lake_prefix=chaos/$run" --mode benchmark --expect-offsets "$out/producer.json" \
        --max-wait 1800 > "$out/stream.log" 2>&1 &
   local st=$!
   sleep 25; $inject; local t_inject=$(date +%s)
@@ -39,6 +41,7 @@ scenario() {   # name, inject-function
   wait $st;   echo "stream rc=$?"   >> "$out/result.txt"
   echo "recovery_s=$(( $(date +%s) - t_inject ))" >> "$out/result.txt"
   if $PY scripts/streaming.py reconcile --config "$CFG" --run-id "$run" --events "$EVENTS" \
+        --set "streaming.lake_prefix=chaos/$run" \
         --expect-offsets "$out/producer.json" > "$out/reconcile.json" 2>"$out/reconcile.log"; then
     echo "PASS $name"; pass=$((pass+1))
   else
@@ -60,7 +63,8 @@ scenario broker_crash kill_broker
 scenario leader_change leader_change
 scenario network_partition net_partition
 scenario minio_outage minio_outage
-scenario worker_crash spark_worker_crash
+# worker_crash is disabled: the stream runs Spark in local mode on the host, so killing a cluster
+# worker container doesn't touch it. Re-enable once the stream runs with SPARK_MASTER=spark://...
 
 # retention removes offsets the stream still needs -> the stream must FAIL loudly (failOnDataLoss),
 # never skip silently. Expected: stream rc != 0 and the log names the lost offsets.

@@ -1,0 +1,137 @@
+{
+ "source": "kafka",
+ "topic": "job-events-leader_change",
+ "trigger": "5 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "mode": "benchmark",
+ "instrument": true,
+ "producer_rate": 150000,
+ "spark": "4.0.1",
+ "master": "local[*]",
+ "cores": 8,
+ "clock": "lag = driver wall clock when data files are durable - Kafka record timestamp (CreateTime, producer clock). Same host in the laptop runs; negative values counted.",
+ "topology": "three_queries",
+ "dedup_state": "reread",
+ "run_id": "chaos-leader_change-1795898939",
+ "batches": 2,
+ "foreign_manifests": [],
+ "counts": {
+  "accepted": 0,
+  "deduplicated": 2000000,
+  "input": 2000000,
+  "quarantined": 0
+ },
+ "events": 0,
+ "reject_reasons": {},
+ "committed_offsets": {
+  "0": [
+   0,
+   147236
+  ],
+  "1": [
+   0,
+   139196
+  ],
+  "10": [
+   0,
+   145223
+  ],
+  "11": [
+   0,
+   184208
+  ],
+  "2": [
+   0,
+   138914
+  ],
+  "3": [
+   0,
+   217783
+  ],
+  "4": [
+   0,
+   145354
+  ],
+  "5": [
+   0,
+   162296
+  ],
+  "6": [
+   0,
+   139980
+  ],
+  "7": [
+   0,
+   234008
+  ],
+  "8": [
+   0,
+   154256
+  ],
+  "9": [
+   0,
+   191534
+  ]
+ },
+ "lag_ms": {},
+ "negative_lag_rows": 0,
+ "sink_window_s": 191.37,
+ "accepted_per_s_in_sink_window": 0,
+ "stage_ms_total": {
+  "dedup": 93855,
+  "lag_hist": 0,
+  "partials": 0,
+  "validate_stats": 91775,
+  "write_bronze": 3350,
+  "write_quarantine": 0
+ },
+ "stage_share": {
+  "dedup": 0.497,
+  "lag_hist": 0.0,
+  "partials": 0.0,
+  "validate_stats": 0.486,
+  "write_bronze": 0.018,
+  "write_quarantine": 0.0
+ },
+ "per_batch": [
+  {
+   "batch_id": 1,
+   "accepted": 0,
+   "deduplicated": 95829,
+   "input": 95829,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 42408,
+    "lag_hist": 0,
+    "partials": 0,
+    "validate_stats": 5020,
+    "write_bronze": 3038,
+    "write_quarantine": 0
+   },
+   "write_s": 50.472,
+   "commit_ms": 1795899000972
+  },
+  {
+   "batch_id": 2,
+   "accepted": 0,
+   "deduplicated": 1904171,
+   "input": 1904171,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 51447,
+    "lag_hist": 0,
+    "partials": 0,
+    "validate_stats": 86755,
+    "write_bronze": 312,
+    "write_quarantine": 0
+   },
+   "write_s": 138.532,
+   "commit_ms": 1795899141860
+  }
+ ],
+ "status": "complete",
+ "wall_since_job_start_s": 211.06
+}

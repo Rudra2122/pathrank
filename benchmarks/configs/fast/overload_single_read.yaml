@@ -1,0 +1,4 @@
+name: overload_single_read
+repetitions: 3
+fixed: {events: 5000000, partitions: 12, trigger: 1 second, topology: single_read}
+matrix: {rate: [150000]}

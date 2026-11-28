@@ -1,0 +1,19 @@
+{
+ "rc": 0,
+ "reconciled": true,
+ "wall_s": 102.35103562503355,
+ "cpu_s": 420.78285292400005,
+ "source_rows_read": 6000000,
+ "queries": 3,
+ "accepted": 2000000,
+ "accepted_per_s": 41000,
+ "mean_batch_write_s": 4.4161,
+ "stage_share": {
+  "dedup": 0.455,
+  "lag_hist": 0.032,
+  "partials": 0.0,
+  "validate_stats": 0.406,
+  "write_bronze": 0.107,
+  "write_quarantine": 0.0
+ }
+}

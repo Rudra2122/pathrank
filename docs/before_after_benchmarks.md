@@ -11,26 +11,28 @@ v1.0-baseline git tag).
 
 | Metric | v1 reported | v1 re-run (same machine) | v2 | Source |
 |---|---|---|---|---|
-| Producer throughput (events/s) | 1,486,816 | not measured yet | not measured yet | — |
-| Spark processing at 150K/s offered (events/s) | 127,900 | not measured yet | not measured yet | — |
-| Processing deficit at 150K/s (events/s) | 22,100 | not measured yet | not measured yet | derived |
-| Kafka→storage p95 at 50K/s (ms) | 8,715 | not measured yet | not measured yet | — |
-| CPU seconds per run | — | not measured yet | not measured yet | psutil process tree |
+| Producer throughput (events/s) | 1,486,816 | 1,768,201 (n=5) | 49,985 (n=5) | `benchmarks/results/end_to_end_50k` |
+| Spark processing at 150K/s offered (events/s) | 127,900 | 128,186 (n=5) | 16,584 (n=3) | `benchmarks/results/overload_recovery` |
+| Processing deficit at 150K/s (events/s) | 22,100 | not measured yet | 133,416 | derived |
+| Kafka→storage p95 at 50K/s (ms) | 8,715 | 6,593 (n=5) | 294,962 (n=5) | `benchmarks/results/end_to_end_50k` |
+| CPU seconds per run | — | 706 (n=5) | 2,459 (n=5) | psutil process tree |
 | Energy per event (µJ) | — | not measured yet | not measured yet | — |
 
 ## 2/5. Topology: three independent queries vs single_read (file source, no Kafka)
 
 Same workload, interleaved repetitions; a run counts only if the stream completed and reconciliation passed.
 
-Environment: not measured yet
+Environment: Apple M3, 8 CPUs, macOS-27.2.1-arm64-arm-64bit
 
 | Metric | three_queries | single_read | change (median, CI95) |
 |---|---|---|---|
-| wall_s | not measured yet | not measured yet | not measured yet |
-| cpu_s | not measured yet | not measured yet | not measured yet |
-| source_rows_read | not measured yet | not measured yet | not measured yet |
-| accepted_per_s | not measured yet | not measured yet | not measured yet |
-| mean_batch_write_s | not measured yet | not measured yet | not measured yet |
+| wall_s | 98.8 s (CI95 96.1–102.4, n=3) | 37.3 s (CI95 37.3–39.3, n=3) | -62.2% [-63.6%, -59.1%] |
+| cpu_s | 398.0 s (CI95 391.9–420.8, n=3) | 99.2 s (CI95 93.8–110.1, n=3) | -75.1% [-77.7%, -71.9%] |
+| source_rows_read | 6,000,000 (CI95 6,000,000–6,000,000, n=3) | 2,000,000 (CI95 2,000,000–2,000,000, n=3) | -66.7% [-66.7%, -66.7%] |
+| accepted_per_s | 42,989/s (CI95 41,000–45,060, n=3) | 70,534/s (CI95 66,227–71,893, n=3) | +64.1% [+47.0%, +75.3%] |
+| mean_batch_write_s | 4.19 s (CI95 4.00–4.42, n=3) | 2.59 s (CI95 2.55–2.79, n=3) | -38.2% [-42.2%, -30.2%] |
+
+Valid runs: {'three_queries': 3, 'single_read': 3} of {'three_queries': 3, 'single_read': 3}. Source: `benchmarks/results/topology/report.json`
 
 ## Topology, container smoke run (harness check, NOT a laptop result)
 
