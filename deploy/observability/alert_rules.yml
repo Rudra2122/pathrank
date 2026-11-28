@@ -1,0 +1,70 @@
+# Thresholds are initial values for the 50K/s laptop workload (docs/metric_catalog.md). Re-derive
+# them from the sustained-load benchmark on the target hardware before trusting them.
+groups:
+- name: pathrank-streaming
+  rules:
+  - alert: StreamStalled
+    expr: time() - max(pathrank_stream_last_progress_timestamp_seconds{query="bronze"}) > 60
+    for: 1m
+    labels: {severity: page}
+    annotations: {summary: "bronze query has reported no progress for >60s (missing data, not zero)"}
+  - alert: StreamMetricsAbsent
+    expr: absent(pathrank_stream_last_progress_timestamp_seconds)
+    for: 5m
+    labels: {severity: ticket}
+    annotations: {summary: "no streaming metrics at all: exporter down or job not running"}
+  - alert: BacklogGrowing
+    expr: avg_over_time(pathrank_stream_backlog_growth_rows_per_second{query="bronze"}[5m]) > 0
+          and avg_over_time(pathrank_kafka_consumer_lag_records_total[5m]) > 100000
+    for: 5m
+    labels: {severity: page}
+    annotations: {summary: "processing capacity below input rate for 5m; lag {{ $value }}"}
+  - alert: ConsumerLagHigh
+    expr: pathrank_kafka_consumer_lag_records_total > 2000000
+    for: 2m
+    labels: {severity: page}
+  - alert: PartitionSkew
+    expr: max(pathrank_kafka_consumer_lag_records) > 5 * (avg(pathrank_kafka_consumer_lag_records) + 1000)
+    for: 10m
+    labels: {severity: ticket}
+  - alert: SinkLatencyP95High
+    expr: histogram_quantile(0.95, sum by (le) (rate(pathrank_sink_lag_ms_bucket[5m]))) > 10000
+    for: 5m
+    labels: {severity: page}
+    annotations: {summary: "Kafka->storage p95 above the 10 s target (merged histogram, not averaged p95s)"}
+  - alert: QuarantineRateHigh
+    expr: sum(rate(pathrank_sink_rows_total{outcome="quarantined"}[5m]))
+          / clamp_min(sum(rate(pathrank_sink_rows_total[5m])), 1) > 0.01
+    for: 5m
+    labels: {severity: ticket}
+  - alert: LateEventsDropped
+    expr: increase(pathrank_stream_rows_dropped_by_watermark_total[15m]) > 0
+    labels: {severity: ticket}
+    annotations: {summary: "events behind the watermark; windows need the reconcile/recompute job"}
+  - alert: ClockSkew
+    expr: increase(pathrank_sink_negative_lag_rows_total[10m]) > 0
+    labels: {severity: ticket}
+  - alert: StateStoreGrowing
+    expr: deriv(pathrank_stream_state_memory_bytes[30m]) > 0 and pathrank_stream_state_memory_bytes > 2e9
+    for: 30m
+    labels: {severity: ticket}
+- name: pathrank-api
+  rules:
+  - alert: ApiNotReady
+    expr: pathrank_ready == 0
+    for: 2m
+    labels: {severity: page}
+  - alert: ApiErrorRate
+    expr: sum(rate(pathrank_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(pathrank_requests_total[5m])), 1) > 0.02
+    for: 5m
+    labels: {severity: page}
+  - alert: ApiLatencyP95
+    expr: histogram_quantile(0.95, sum by (le, endpoint) (rate(pathrank_latency_seconds_bucket[5m]))) > 0.5
+    for: 10m
+    labels: {severity: ticket}
+  - alert: QuotaStoreUnavailable
+    expr: increase(pathrank_quota_ops_total{result="unavailable"}[5m]) > 0
+    labels: {severity: page}
+  - alert: LlmFallbackRate
+    expr: increase(pathrank_agent_runs_total{status!="ready"}[15m]) > 10
+    labels: {severity: ticket}

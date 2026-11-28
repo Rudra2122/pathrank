@@ -1,0 +1,6 @@
+name: scaling                   # cluster profile (deploy/docker-compose.cluster.yml); same input every point
+repetitions: 5
+fixed: {events: 5000000, rate: 0, trigger: 5 seconds, config: configs/olx_streaming_cluster.yaml}
+matrix:
+  partitions: [4, 12, 24]
+  spark_master: ["spark://localhost:7077"]

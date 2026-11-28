@@ -1,0 +1,7 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 23:28:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+23:28:39 INFO spark 4.0.1, master=local[*], packages=-, sink=local
+run 'baseline' has committed batches but its checkpoint (/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/benchmarks/results/observability_proof/baseline/ck/baseline) is missing. Not restarting from offset 0 into the same run (that would re-number batches). Restore the checkpoint or use a new streaming.run_id; event_id dedup keeps a new run from duplicating events. See docs/runbook.md#checkpoint-lost.

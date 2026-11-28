@@ -1,0 +1,4 @@
+name: sustained_30min          # 50K/s x 1800 s = 90M events: replay the 65.5M file plus a second pass (new run_id)
+repetitions: 3
+fixed: {events: 65502201, partitions: 12, trigger: 5 seconds}
+matrix: {rate: [36000]}       # 65.5M / 1800 s; raise once the file is extended

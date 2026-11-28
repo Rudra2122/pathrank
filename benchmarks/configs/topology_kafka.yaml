@@ -1,0 +1,4 @@
+name: topology_kafka            # ADR-004 over real Kafka: Kafka bytes read + CPU + lag per topology
+repetitions: 5
+fixed: {events: 5000000, partitions: 12, rate: 50000, trigger: 5 seconds}
+matrix: {topology: [three_queries, single_read]}

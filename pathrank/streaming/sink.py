@@ -1,0 +1,469 @@
+"""Bronze + quarantine sink with an explicit commit protocol (ADR-003, docs/guarantees.md).
+
+Layout under the lake root:
+  bronze/data/run_id=R/batch_id=B/attempt=A/*.parquet        accepted, deduplicated canonical events
+  quarantine/data/run_id=R/batch_id=B/attempt=A/*.parquet    rejected rows + reason + original payload
+  _commits/run_id=R/B.json                                    one manifest per micro-batch
+
+Write lifecycle for micro-batch B of run R:
+  1. if _commits/R/B.json exists: the batch was committed before a crash, before Spark wrote its own
+     checkpoint commit. Verify its Kafka offset ranges equal this batch's, then return (no rewrite,
+     no duplicate). Different offsets = the checkpoint was deleted or another writer owns this run:
+     raise CommitConflict instead of silently overwriting.
+  2. validate -> accepted / quarantined; drop duplicate event_ids within the batch and against
+     already-committed bronze whose event-time range overlaps [batch_min_ts - horizon, batch_max_ts]
+  3. write bronze + quarantine into a fresh attempt=<uuid> directory (never overwritten)
+  4. write the manifest with an exclusive create (os.link locally; Hadoop create(overwrite=false) on
+     S3A, see the caveat in ADR-003). Readers only read attempt directories a manifest names, so a
+     crash in 3 leaves invisible garbage, never a partially visible batch.
+  5. Spark completes the micro-batch and writes its checkpoint commit.
+
+Per batch the manifest records input = accepted + quarantined + deduplicated, so every input row is
+accounted for. Benchmark summaries are rebuilt from manifests, so they survive a process restart.
+
+Fault injection (tests/chaos): PATHRANK_FAULT=<point>[@<batch_id>] with point in
+  before_write | during_write | before_commit | after_commit   -> process exits (simulated crash)
+  write_error                                                  -> OSError (storage unavailable/disk full)
+PATHRANK_SLOW_WRITE_MS=<n>: sleep n ms inside the write stage of every batch (storage slowdown, used to
+prove the telemetry + investigator can localize it; benchmarks/run_observability_proof.py).
+
+Topology single_read (streaming.topology, ADR-004): the same manifest also commits per-batch window
+PARTIALS (count, contact count, max ts per hourly window and key) computed from the accepted,
+deduplicated rows. Counts and max are additive/associative, so final windows = merge of all partials
+(read_windows), exact across batches, restarts and runs, and late events are included instead of
+dropped by a watermark. Windows whose end is past (max committed ts - watermark) are marked provisional.
+
+Every manifest records stage_ms (validate+stats, dedup, write_bronze, write_quarantine, partials,
+lag_hist; the manifest write itself is the remainder of write_s) so a micro-batch can be profiled stage by stage.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+import uuid
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlparse
+
+from ..utils import log
+from .validation import Rules, validate
+
+BRONZE_COLS = ["event_id", "schema_version", "source", "user", "item", "event", "ts",
+               "ingested_at_ms", "replay_run_id", "kafka_ts", "partition", "offset"]
+BRONZE_DDL = ("event_id STRING, schema_version INT, source STRING, user LONG, item LONG, event STRING, "
+              "ts LONG, ingested_at_ms LONG, replay_run_id STRING, kafka_ts TIMESTAMP, partition INT, "
+              "offset LONG")
+QUAR_DDL = ("partition INT, offset LONG, kafka_ts TIMESTAMP, schema_version INT, reject_reason STRING, "
+            "payload STRING, payload_bytes INT, payload_truncated BOOLEAN, quarantined_at_ms LONG")
+
+
+class CommitConflict(RuntimeError):
+    pass
+
+
+def _fault(point: str, batch_id: int) -> None:
+    f = os.environ.get("PATHRANK_FAULT", "")
+    if not f:
+        return
+    name, _, at = f.partition("@")
+    if name != point or (at and int(at) != batch_id):
+        return
+    log.error("FAULT INJECTION: %s at batch %d", point, batch_id)
+    if point == "write_error":
+        raise OSError(f"injected storage failure at batch {batch_id}")
+    os._exit(77)
+
+
+# ---------------------------------------------------------------------------------------------- store
+
+class CpuSampler:
+    """Per-batch CPU attribution: host busy %, this pipeline's process tree % (python driver + Spark
+    JVM), and external % = host - pipeline (other processes competing for the CPU). A storage stall
+    shows as wall time with an idle CPU; CPU contention shows as high external %. Needs psutil;
+    without it the fields are absent (and the investigator reports them as not checked)."""
+
+    def __init__(self):
+        try:
+            import psutil
+            self.ps, self.me, self.n = psutil, psutil.Process(), psutil.cpu_count() or 1
+        except ImportError:
+            self.ps = None
+
+    def _tree_cpu(self) -> float:
+        tot = 0.0
+        for q in [self.me, *self.me.children(recursive=True)]:
+            try:
+                c = q.cpu_times()
+                tot += c.user + c.system
+            except (self.ps.NoSuchProcess, self.ps.AccessDenied):
+                pass
+        return tot
+
+    def start(self):
+        if not self.ps:
+            return None
+        h = self.ps.cpu_times()
+        return time.time(), h.user + h.system + getattr(h, "nice", 0) + getattr(h, "irq", 0) + getattr(h, "softirq", 0), self._tree_cpu()
+
+    def stop(self, s0) -> dict:
+        if not s0:
+            return {}
+        t1, h1, p1 = self.start()
+        wall = max(t1 - s0[0], 1e-6) * self.n
+        host = 100 * (h1 - s0[1]) / wall
+        pipe = 100 * (p1 - s0[2]) / wall
+        return {"host_busy_pct": round(host, 1), "pipeline_cpu_pct": round(pipe, 1),
+                "external_cpu_pct": round(max(host - pipe, 0.0), 1), "cpus": self.n}
+
+
+class CommitStore:
+    """Manifest files with exclusive-create semantics. file:// or plain paths: os.link (atomic, fails
+    if the target exists). Anything else (s3a://): Hadoop FileSystem.create(overwrite=false)."""
+
+    def __init__(self, root_uri: str, spark=None):
+        self.root = root_uri.rstrip("/") + "/_commits"
+        u = urlparse(self.root)
+        self.local = u.scheme in ("", "file")
+        self.local_root = Path(u.path if u.scheme == "file" else self.root)
+        self.spark = spark
+
+    def _hfs(self):
+        jvm = self.spark._jvm
+        p = jvm.org.apache.hadoop.fs.Path(self.root)
+        return jvm, p.getFileSystem(self.spark._jsc.hadoopConfiguration())
+
+    def _name(self, run_id: str, batch_id: int) -> str:
+        return f"run_id={run_id}/{batch_id:020d}.json"
+
+    def get(self, run_id: str, batch_id: int) -> dict | None:
+        if self.local:
+            p = self.local_root / self._name(run_id, batch_id)
+            return json.loads(p.read_text()) if p.exists() else None
+        jvm, fs = self._hfs()
+        p = jvm.org.apache.hadoop.fs.Path(f"{self.root}/{self._name(run_id, batch_id)}")
+        if not fs.exists(p):
+            return None
+        s = fs.open(p)
+        try:
+            return json.loads(jvm.org.apache.commons.io.IOUtils.toString(s, "UTF-8"))
+        finally:
+            s.close()
+
+    def put_exclusive(self, run_id: str, batch_id: int, obj: dict) -> bool:
+        """True if this call created the manifest, False if one already existed."""
+        data = json.dumps(obj, separators=(",", ":"), sort_keys=True)
+        if self.local:
+            final = self.local_root / self._name(run_id, batch_id)
+            final.parent.mkdir(parents=True, exist_ok=True)
+            tmp = final.parent / f".{final.name}.{uuid.uuid4().hex}.tmp"
+            with open(tmp, "w") as f:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+            try:
+                os.link(tmp, final)
+                return True
+            except FileExistsError:
+                return False
+            finally:
+                tmp.unlink(missing_ok=True)
+        jvm, fs = self._hfs()
+        p = jvm.org.apache.hadoop.fs.Path(f"{self.root}/{self._name(run_id, batch_id)}")
+        try:
+            out = fs.create(p, False)
+        except Exception as e:  # noqa: BLE001  (py4j wraps FileAlreadyExistsException)
+            if "FileAlreadyExists" in str(e) or fs.exists(p):
+                return False
+            raise
+        try:
+            out.write(bytearray(data.encode()))
+        finally:
+            out.close()
+        return True
+
+    def list(self, run_id: str | None = None) -> list[dict]:
+        out = []
+        if self.local:
+            if not self.local_root.exists():
+                return []
+            dirs = [self.local_root / f"run_id={run_id}"] if run_id else sorted(self.local_root.glob("run_id=*"))
+            for d in dirs:
+                for f in sorted(d.glob("*.json")) if d.exists() else []:
+                    out.append(json.loads(f.read_text()))
+            return out
+        jvm, fs = self._hfs()
+        root = jvm.org.apache.hadoop.fs.Path(self.root)
+        if not fs.exists(root):
+            return []
+        for st in fs.globStatus(jvm.org.apache.hadoop.fs.Path(
+                f"{self.root}/run_id={run_id or '*'}/*.json")) or []:
+            s = fs.open(st.getPath())
+            try:
+                out.append(json.loads(jvm.org.apache.commons.io.IOUtils.toString(s, "UTF-8")))
+            finally:
+                s.close()
+        return sorted(out, key=lambda m: (m["run_id"], m["batch_id"]))
+
+
+def read_committed(spark, root_uri: str, table: str = "bronze", run_id: str | None = None,
+                   ts_range: tuple[int, int] | None = None):
+    """Only data that a manifest names. ts_range prunes manifests by their recorded event-time range."""
+    manifests = CommitStore(root_uri, spark).list(run_id)
+    dirs = []
+    for m in manifests:
+        if m.get("format") != "pathrank-commit/1":
+            continue
+        t = m["tables"].get(table)
+        if not t or not t["rows"]:
+            continue
+        if ts_range and m.get("ts_min") is not None and (m["ts_max"] < ts_range[0] or m["ts_min"] > ts_range[1]):
+            continue
+        dirs.append(t["path"])
+    ddl = BRONZE_DDL if table == "bronze" else PARTIAL_DDL.get(table, QUAR_DDL)
+    if not dirs:
+        return spark.createDataFrame([], ddl)
+    return spark.read.schema(ddl).parquet(*dirs)
+
+
+def offsets_equal(a: dict, b: dict) -> bool:
+    return {str(k): v for k, v in a.items()} == {str(k): v for k, v in b.items()}
+
+
+# ----------------------------------------------------------------------------------------------- sink
+
+def percentiles(hist: Counter, qs=(0.5, 0.95, 0.99)) -> dict:
+    """Nearest-rank percentiles from an exact value -> count histogram."""
+    tot = sum(hist.values())
+    if not tot:
+        return {}
+    out, cum, keys = {}, 0, sorted(hist)
+    targets = sorted(qs)
+    i = 0
+    for k in keys:
+        cum += hist[k]
+        while i < len(targets) and cum >= targets[i] * tot:
+            out[f"p{round(targets[i] * 100):d}"] = k
+            i += 1
+    out["max"] = keys[-1]
+    out["min"] = keys[0]
+    out["mean"] = round(sum(k * v for k, v in hist.items()) / tot, 1)
+    return out
+
+
+PARTIAL_DDL = {"jp_partial": "ws LONG, item LONG, events LONG, contacts LONG",
+               "up_partial": "ws LONG, user LONG, events LONG, contacts LONG, last_ts LONG"}
+
+
+class LakeSink:
+    """foreachBatch target for the bronze query (validated + deduplicated + committed)."""
+
+    def __init__(self, root_uri: str, run_id: str, rules: Rules, dedup_horizon_s: int,
+                 instrument: bool = True, metrics=None, partials_window_s: int | None = None):
+        self.root, self.run_id, self.rules = root_uri.rstrip("/"), run_id, rules
+        self.horizon, self.instrument, self.metrics = dedup_horizon_s, instrument, metrics
+        self.partials_window_s = partials_window_s           # set -> single_read topology
+        self.store: CommitStore | None = None
+        self.cpu = CpuSampler()
+
+    def _path(self, table: str, batch_id: int, attempt: str) -> str:
+        return f"{self.root}/{table}/data/run_id={self.run_id}/batch_id={batch_id}/attempt={attempt}"
+
+    def __call__(self, df, batch_id: int) -> None:
+        from pyspark.sql import Window
+        from pyspark.sql import functions as F
+
+        spark = df.sparkSession
+        self.store = self.store or CommitStore(self.root, spark)
+        t0 = time.time()
+        cpu0 = self.cpu.start()
+        stage: dict[str, int] = {}
+        mark = [time.time()]
+
+        def lap(name):
+            now = time.time()
+            stage[name] = int((now - mark[0]) * 1000)
+            mark[0] = now
+        _fault("before_write", batch_id)
+        df = validate(df, self.rules).persist()
+        try:
+            stats = df.groupBy("partition").agg(F.min("offset").alias("lo"), F.max("offset").alias("hi"),
+                                                F.count(F.lit(1)).alias("n")).collect()
+            if not stats:
+                return
+            offsets = {str(r["partition"]): [int(r["lo"]), int(r["hi"]), int(r["n"])] for r in stats}
+            n_in = sum(v[2] for v in offsets.values())
+
+            prev = self.store.get(self.run_id, batch_id)
+            if prev is not None:                      # replay after crash-after-commit
+                if offsets_equal(prev["offsets"], offsets):
+                    log.info("batch %d already committed (replay after restart): skipping write", batch_id)
+                    if self.metrics:
+                        self.metrics.replayed_batches.inc()
+                    return
+                raise CommitConflict(
+                    f"run {self.run_id!r} batch {batch_id} is already committed with different Kafka offsets. "
+                    "The checkpoint was deleted/reset or a second writer uses this run_id. Not overwriting. "
+                    "Recovery (docs/runbook.md): restore the checkpoint, or start a new run_id; event_id "
+                    "dedup against committed bronze keeps the new run from duplicating events.")
+
+            lap("validate_stats")
+            reasons = {r["reject_reason"]: int(r["count"]) for r in
+                       df.where(F.col("reject_reason").isNotNull()).groupBy("reject_reason").count().collect()}
+            valid = df.where(F.col("reject_reason").isNull())
+            # within-batch: keep the first (partition, offset) copy of each event_id
+            w = Window.partitionBy("event_id").orderBy("partition", "offset")
+            ranked = valid.withColumn("_rk", F.row_number().over(w))
+            first = ranked.where(F.col("_rk") == 1).drop("_rk")
+            rng = first.agg(F.min("ts"), F.max("ts")).first()
+            ts_min, ts_max = (int(rng[0]), int(rng[1])) if rng[0] is not None else (None, None)
+            # across batches/runs: anti-join committed bronze whose ts range can overlap
+            if ts_min is not None:
+                seen = read_committed(spark, self.root, "bronze",
+                                      ts_range=(ts_min - self.horizon, ts_max)).select("event_id")
+                accepted = first.join(seen, "event_id", "left_anti")
+            else:
+                accepted = first
+            accepted = accepted.select(*BRONZE_COLS).persist()
+            n_acc = accepted.count()
+            n_quar = sum(reasons.values())
+            n_dedup = n_in - n_quar - n_acc
+            lap("dedup")
+
+            attempt = uuid.uuid4().hex[:12]
+            bronze_p, quar_p = self._path("bronze", batch_id, attempt), self._path("quarantine", batch_id, attempt)
+            _fault("write_error", batch_id)
+            accepted.write.mode("errorifexists").parquet(bronze_p)
+            slow = int(os.environ.get("PATHRANK_SLOW_WRITE_MS", "0") or 0)
+            if slow:
+                time.sleep(slow / 1000)                # injected storage slowdown
+            lap("write_bronze")
+            _fault("during_write", batch_id)          # bronze files exist, quarantine + manifest don't
+            now_ms = int(time.time() * 1000)
+            limit = self.rules.max_payload_bytes
+            if n_quar:
+                (df.where(F.col("reject_reason").isNotNull())
+                   .select("partition", "offset", "kafka_ts", "schema_version", "reject_reason",
+                           F.substring("payload", 1, limit).alias("payload"),
+                           F.length(F.col("payload").cast("binary")).cast("int").alias("payload_bytes"),
+                           (F.length(F.col("payload").cast("binary")) > limit).alias("payload_truncated"),
+                           F.lit(now_ms).alias("quarantined_at_ms"))
+                   .write.mode("errorifexists").parquet(quar_p))
+            lap("write_quarantine")
+            partial_tables = {}
+            if self.partials_window_s and n_acc:
+                from . import CONTACT_EVENTS
+                size = self.partials_window_s
+                ev = accepted.withColumn("ws", (F.col("ts") / size).cast("long") * size) \
+                    .withColumn("c", F.col("event").isin(list(CONTACT_EVENTS)).cast("long"))
+                for name, key, extra in (("jp_partial", "item", []), ("up_partial", "user", [F.max("ts").alias("last_ts")])):
+                    path = self._path(name, batch_id, attempt)
+                    n = (ev.groupBy("ws", key).agg(F.count(F.lit(1)).alias("events"), F.sum("c").alias("contacts"), *extra))
+                    n.write.mode("errorifexists").parquet(path)
+                    partial_tables[name] = {"path": path, "rows": 1}
+            lap("partials")
+            durable_ms = int(time.time() * 1000)      # data files are in storage now
+
+            hist: dict[str, int] = {}
+            neg = 0
+            if self.instrument and n_acc:
+                for r in (accepted.select((F.lit(durable_ms) - F.unix_millis("kafka_ts")).alias("lag"))
+                          .groupBy("lag").count().collect()):
+                    lag, c = int(r["lag"]), int(r["count"])
+                    if lag < 0:
+                        neg += c                       # clock skew producer vs driver: counted, not hidden
+                    hist[str(lag)] = c
+            lap("lag_hist")
+            cpu = self.cpu.stop(cpu0)
+            manifest = {
+                "run_id": self.run_id, "batch_id": batch_id, "attempt": attempt, "format": "pathrank-commit/1",
+                "started_ms": int(t0 * 1000), "durable_ms": durable_ms, "offsets": offsets,
+                "ts_min": ts_min, "ts_max": ts_max,
+                "counts": {"input": n_in, "accepted": n_acc, "quarantined": n_quar, "deduplicated": n_dedup},
+                "reject_reasons": reasons, "lag_hist_ms": hist, "negative_lag_rows": neg,
+                "tables": {"bronze": {"path": bronze_p, "rows": n_acc},
+                           "quarantine": {"path": quar_p if n_quar else None, "rows": n_quar}, **partial_tables},
+                "stage_ms": stage, "cpu": cpu, "injected_slow_write_ms": slow,
+            }
+            _fault("before_commit", batch_id)
+            manifest["commit_ms"] = int(time.time() * 1000)
+            if not self.store.put_exclusive(self.run_id, batch_id, manifest):
+                other = self.store.get(self.run_id, batch_id)
+                if not offsets_equal(other["offsets"], offsets):
+                    raise CommitConflict(f"concurrent writer committed run {self.run_id!r} batch {batch_id} "
+                                         "with different offsets")
+                log.warning("batch %d: another writer committed the same offsets first; ours is garbage "
+                            "(attempt %s) and will be ignored by readers", batch_id, attempt)
+                return
+            _fault("after_commit", batch_id)
+            accepted.unpersist()
+            if self.metrics:
+                self.metrics.observe_batch(manifest)
+            log.info("batch %d committed: in %s, accepted %s, quarantined %s, dedup %s (%.1fs)", batch_id,
+                     f"{n_in:,}", f"{n_acc:,}", n_quar, n_dedup, time.time() - t0)
+        finally:
+            df.unpersist()
+
+
+def read_windows(spark, root_uri: str, size_s: int, run_id: str | None = None):
+    """single_read topology: merge committed partials into final windows (same schema as the stream)."""
+    from pyspark.sql import functions as F
+    out = {}
+    for name, key, extra in (("jp_partial", "item", []), ("up_partial", "user", [F.max("last_ts").alias("last_ts")])):
+        p = read_committed(spark, root_uri, name, run_id)
+        w = (p.groupBy("ws", key).agg(F.sum("events").alias("events"), F.sum("contacts").alias("contacts"), *extra)
+             .withColumn("window_start", F.timestamp_seconds("ws"))
+             .withColumn("window_end", F.timestamp_seconds(F.col("ws") + size_s)).drop("ws"))
+        out["job_popularity" if key == "item" else "user_activity"] = w
+    return out
+
+
+def materialize_windows(spark, root_uri: str, size_s: int, paths: dict, run_id: str | None = None) -> None:
+    for name, df in read_windows(spark, root_uri, size_s, run_id).items():
+        cols = ["window_start", "window_end", "item", "events", "contacts"] if name == "job_popularity" else \
+            ["window_start", "window_end", "user", "events", "contacts", "last_ts"]
+        df.select(*cols).write.mode("overwrite").parquet(paths[name])
+
+
+def summarize(spark, root_uri: str, run_id: str, meta: dict | None = None) -> dict:
+    """Run summary rebuilt from durable manifests (survives restarts)."""
+    ms = CommitStore(root_uri, spark).list(run_id)
+    hist: Counter = Counter()
+    tot = Counter()
+    reasons: Counter = Counter()
+    offsets: dict[str, list[int]] = {}
+    neg = 0
+    foreign = [m.get("batch_id") for m in ms if m.get("format") != "pathrank-commit/1"]
+    ms = [m for m in ms if m.get("format") == "pathrank-commit/1"]
+    for m in ms:
+        hist.update({int(k): v for k, v in m.get("lag_hist_ms", {}).items()})
+        tot.update(m["counts"])
+        reasons.update(m.get("reject_reasons", {}))
+        neg += m.get("negative_lag_rows", 0)
+        for p, (lo, hi, _n) in m["offsets"].items():
+            cur = offsets.get(p)
+            offsets[p] = [min(cur[0], lo), max(cur[1], hi)] if cur else [lo, hi]
+    sink_window = (ms[-1]["commit_ms"] - ms[0]["started_ms"]) / 1000 if ms else 0.0
+    stages: Counter = Counter()
+    for m in ms:
+        stages.update(m.get("stage_ms", {}))
+    return {**(meta or {}), "run_id": run_id, "batches": len(ms), "foreign_manifests": foreign,
+            "counts": dict(tot),
+            "events": tot.get("accepted", 0), "reject_reasons": dict(reasons),
+            "committed_offsets": offsets, "lag_ms": percentiles(hist), "negative_lag_rows": neg,
+            # first batch start -> last commit: NOT producer-to-storage wall time (benchmarks/ measures that)
+            "sink_window_s": round(sink_window, 2),
+            "accepted_per_s_in_sink_window": round(tot.get("accepted", 0) / sink_window) if sink_window > 0 else None,
+            "stage_ms_total": dict(stages),
+            "stage_share": {k: round(v / max(sum(stages.values()), 1), 3) for k, v in stages.items()},
+            "per_batch": [{"batch_id": m["batch_id"], **m["counts"], "stage_ms": m.get("stage_ms", {}), "write_s": round(
+                (m["durable_ms"] - m["started_ms"]) / 1000, 3), "commit_ms": m["commit_ms"]} for m in ms]}
+
+
+def offsets_complete(committed: dict, expected: dict) -> bool:
+    """expected: {partition: last_offset} (inclusive), e.g. from the producer's acks."""
+    for p, last in expected.items():
+        c = committed.get(str(p))
+        if c is None or c[1] < int(last):
+            return False
+    return True

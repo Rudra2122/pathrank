@@ -1,0 +1,9 @@
+{
+  "samples": 2009,
+  "p50_ms": 2573.0,
+  "p95_ms": 6570.6,
+  "p99_ms": 9606.52,
+  "late_events": 0,
+  "malformed_events": 0,
+  "duplicate_windows": 0
+}

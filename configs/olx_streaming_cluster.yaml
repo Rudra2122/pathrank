@@ -1,0 +1,15 @@
+# Streaming against deploy/docker-compose.cluster.yml. Checkpoints go to object storage, not the
+# laptop disk, so the driver can be restarted elsewhere. SPARK_MASTER=spark://localhost:7077.
+data: {source: olx, max_users: null, olx_events: null, processed_dir: data/processed_full}
+artifacts_dir: artifacts_full
+text: {backend: none}
+streaming:
+  events_parquet: data/raw/olx/events.parquet
+  bootstrap: localhost:9092,localhost:9094,localhost:9096
+  topic: job-events
+  partitions: 12
+  sink: s3
+  bucket: pathrank
+  checkpoint_dir: s3a://pathrank/_checkpoints
+  mode: benchmark
+  metrics_port: 9108

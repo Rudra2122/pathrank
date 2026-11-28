@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Container-level failure injection (needs Docker + the producer jar). NOT run in this repo's CI
+# yet and NOT executed when these scripts were written (no container registry access there):
+# treat every scenario as unverified until you run it and keep its evidence directory.
+#
+#   docker compose -f deploy/docker-compose.cluster.yml up -d --wait
+#   bash tests/chaos/compose/run_all.sh            # evidence -> results/chaos/<scenario>/
+#
+# Each scenario: replay N events with a unique run_id, inject the failure mid-run, let the
+# benchmark-mode stream finish (it only stops when every ACKED offset is committed), then require
+# `streaming.py reconcile` to PASS. A restart that "works" but loses or duplicates data FAILS.
+set -uo pipefail
+cd "$(dirname "$0")/../../.."
+CFG=configs/olx_streaming_cluster.yaml
+JAR=streaming/producer/target/olx-replay-producer.jar
+EVENTS=${EVENTS:-data/chaos/events.parquet}
+N=${N:-2000000}
+PY=${PY:-python}
+C="docker compose -f deploy/docker-compose.cluster.yml"
+mkdir -p results/chaos data/chaos
+[ -f "$EVENTS" ] || $PY scripts/streaming.py synth --config "$CFG" --n "$N" --out "$EVENTS"
+pass=0; fail=0
+
+scenario() {   # name, inject-function
+  local name=$1 inject=$2 run="chaos-$1-$(date +%s)" out="results/chaos/$1"
+  mkdir -p "$out"
+  java -jar "$JAR" --bootstrap localhost:9092,localhost:9094,localhost:9096 --topic "job-events-$name" \
+       --partitions 12 --replication 3 --min-isr 2 --recreate-topic --create-only
+  java -jar "$JAR" --parquet "$EVENTS" --bootstrap localhost:9092,localhost:9094,localhost:9096 \
+       --topic "job-events-$name" --rate 40000 --replay-run-id "$run" --out "$out/producer.json" \
+       --wait-file "results/streaming/stream.$run.ready" > "$out/producer.log" 2>&1 &
+  local prod=$!
+  SPARK_MASTER=${SPARK_MASTER:-local[*]} $PY scripts/streaming.py stream --config "$CFG" --run-id "$run" \
+       --set "streaming.topic=job-events-$name" --mode benchmark --expect-offsets "$out/producer.json" \
+       --max-wait 1800 > "$out/stream.log" 2>&1 &
+  local st=$!
+  sleep 25; $inject; local t_inject=$(date +%s)
+  wait $prod; echo "producer rc=$?" >> "$out/result.txt"
+  wait $st;   echo "stream rc=$?"   >> "$out/result.txt"
+  echo "recovery_s=$(( $(date +%s) - t_inject ))" >> "$out/result.txt"
+  if $PY scripts/streaming.py reconcile --config "$CFG" --run-id "$run" --events "$EVENTS" \
+        --expect-offsets "$out/producer.json" > "$out/reconcile.json" 2>"$out/reconcile.log"; then
+    echo "PASS $name"; pass=$((pass+1))
+  else
+    echo "FAIL $name (see $out)"; fail=$((fail+1))
+  fi
+}
+
+kill_broker()     { $C kill kafka-2; sleep 20; $C start kafka-2; }
+leader_change()   { docker exec "$($C ps -q kafka-1)" /opt/kafka/bin/kafka-leader-election.sh \
+                      --bootstrap-server localhost:19092 --election-type preferred --all-topic-partitions || true; \
+                    $C restart kafka-1; }
+net_partition()   { local n; n=$(docker network ls --format '{{.Name}}' | grep -m1 deploy_default); \
+                    docker network disconnect "$n" "$($C ps -q kafka-3)"; sleep 30; \
+                    docker network connect "$n" "$($C ps -q kafka-3)"; }
+minio_outage()    { $C pause minio; sleep 40; $C unpause minio; }
+spark_worker_crash() { $C kill spark-worker-1; sleep 10; $C start spark-worker-1; }
+
+scenario broker_crash kill_broker
+scenario leader_change leader_change
+scenario network_partition net_partition
+scenario minio_outage minio_outage
+scenario worker_crash spark_worker_crash
+
+# retention removes offsets the stream still needs -> the stream must FAIL loudly (failOnDataLoss),
+# never skip silently. Expected: stream rc != 0 and the log names the lost offsets.
+echo "retention scenario: see tests/chaos/compose/retention_loss.sh (expects a failure, not a pass)"
+echo "passed=$pass failed=$fail"
+[ "$fail" = 0 ]

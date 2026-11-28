@@ -1,0 +1,4 @@
+name: trigger_sweep
+repetitions: 5
+fixed: {events: 5000000, partitions: 12}
+matrix: {trigger: [1 second, 5 seconds, 10 seconds], rate: [50000, 100000, 150000]}

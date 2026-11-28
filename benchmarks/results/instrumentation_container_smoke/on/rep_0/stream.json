@@ -1,0 +1,119 @@
+{
+ "source": "files",
+ "topic": "job-events",
+ "trigger": "2 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "local",
+ "mode": "benchmark",
+ "instrument": true,
+ "producer_rate": null,
+ "spark": "4.0.1",
+ "master": "local[*]",
+ "cores": 2,
+ "clock": "lag = driver wall clock when data files are durable - Kafka record timestamp (CreateTime, producer clock). Same host in the laptop runs; negative values counted.",
+ "run_id": "bench0",
+ "batches": 3,
+ "foreign_manifests": [],
+ "counts": {
+  "accepted": 300000,
+  "deduplicated": 0,
+  "input": 300000,
+  "quarantined": 0
+ },
+ "events": 300000,
+ "reject_reasons": {},
+ "committed_offsets": {
+  "0": [
+   0,
+   18785
+  ],
+  "1": [
+   0,
+   35929
+  ],
+  "10": [
+   0,
+   32917
+  ],
+  "11": [
+   0,
+   22694
+  ],
+  "2": [
+   0,
+   22345
+  ],
+  "3": [
+   0,
+   27319
+  ],
+  "4": [
+   0,
+   21759
+  ],
+  "5": [
+   0,
+   23203
+  ],
+  "6": [
+   0,
+   23390
+  ],
+  "7": [
+   0,
+   21185
+  ],
+  "8": [
+   0,
+   29504
+  ],
+  "9": [
+   0,
+   20958
+  ]
+ },
+ "lag_ms": {
+  "p50": 57229,
+  "p95": 62045,
+  "p99": 62045,
+  "max": 62045,
+  "min": 50391,
+  "mean": 56555.0
+ },
+ "negative_lag_rows": 0,
+ "sink_window_s": 50.03,
+ "accepted_per_s_in_sink_window": 5996,
+ "per_batch": [
+  {
+   "batch_id": 0,
+   "accepted": 100000,
+   "deduplicated": 0,
+   "input": 100000,
+   "quarantined": 0,
+   "write_s": 38.189,
+   "commit_ms": 1795825481607
+  },
+  {
+   "batch_id": 1,
+   "accepted": 100000,
+   "deduplicated": 0,
+   "input": 100000,
+   "quarantined": 0,
+   "write_s": 5.337,
+   "commit_ms": 1795825487625
+  },
+  {
+   "batch_id": 2,
+   "accepted": 100000,
+   "deduplicated": 0,
+   "input": 100000,
+   "quarantined": 0,
+   "write_s": 4.386,
+   "commit_ms": 1795825492410
+  }
+ ],
+ "status": "complete",
+ "wall_since_job_start_s": 55.29
+}

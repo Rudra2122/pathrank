@@ -1,0 +1,26 @@
+/data/
+artifacts*/
+mlruns/
+mlflow.db
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+mlartifacts/
+.evalwright/
+streaming/producer/target/
+data/streaming*/
+ads/**/target/
+ads/data/
+logs/
+deploy/secrets/
+labeling/.answer_key_do_not_open.json
+# benchmark evidence: keep reports, manifests, logs and commit manifests; drop regenerable data
+benchmarks/results/**/kafka/
+benchmarks/results/**/ck/
+benchmarks/results/**/lake/bronze/
+benchmarks/results/**/lake/quarantine/
+benchmarks/results/**/lake/jp_partial/
+benchmarks/results/**/lake/up_partial/
+benchmarks/results/**/lake/features/
+*.crc

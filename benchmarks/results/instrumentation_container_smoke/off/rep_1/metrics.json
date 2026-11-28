@@ -1,0 +1,8 @@
+{
+ "rc": 0,
+ "accepted": 300000,
+ "sink_window_s": 78.91,
+ "accepted_per_s": 3802,
+ "wall_s": 84.56,
+ "mean_batch_write_s": 25.858333333333334
+}

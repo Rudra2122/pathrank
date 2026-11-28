@@ -1,0 +1,57 @@
+# Production-LIKE profile: what changes vs the dev compose. Not a hardened production deployment and
+# not exercised in CI (docs/threat_model.md lists what is still missing). Secrets come from files in
+# deploy/secrets/ (git-ignored) via Docker secrets, never from the compose file.
+secrets:
+  kafka_keystore_pw: {file: ./secrets/kafka_keystore_pw}
+  kafka_jaas: {file: ./secrets/kafka_server_jaas.conf}
+  minio_root_password: {file: ./secrets/minio_root_password}
+  redis_password: {file: ./secrets/redis_password}
+networks:
+  internal: {internal: true}        # Kafka, MinIO, Redis unreachable from outside
+  edge: {}
+services:
+  kafka:
+    image: apache/kafka:3.9.0
+    user: "1000:1000"
+    networks: [internal]
+    secrets: [kafka_keystore_pw, kafka_jaas]
+    environment:
+      KAFKA_LISTENERS: SASL_SSL://:9093,CONTROLLER://:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: SASL_SSL:SASL_SSL,CONTROLLER:SSL
+      KAFKA_SASL_ENABLED_MECHANISMS: SCRAM-SHA-512
+      KAFKA_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/broker.keystore.p12
+      KAFKA_SSL_KEYSTORE_PASSWORD_FILE: /run/secrets/kafka_keystore_pw
+      KAFKA_OPTS: -Djava.security.auth.login.config=/run/secrets/kafka_jaas
+      KAFKA_AUTHORIZER_CLASS_NAME: org.apache.kafka.metadata.authorizer.StandardAuthorizer
+      KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND: "false"        # producer: write job-events only; spark: read
+    deploy: {resources: {limits: {cpus: "2", memory: 2g}}}
+    read_only: true
+    tmpfs: [/tmp]
+  minio:
+    image: cgr.dev/chainguard/minio:latest            # runs non-root by default
+    networks: [internal]
+    secrets: [minio_root_password]
+    environment:
+      MINIO_ROOT_USER: pathrank-admin
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_root_password
+    command: ["server", "/data", "--certs-dir", "/certs"]
+    deploy: {resources: {limits: {cpus: "2", memory: 2g}}}
+  redis:
+    image: redis:7
+    user: "999:999"
+    networks: [internal]
+    secrets: [redis_password]
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$(cat /run/secrets/redis_password)\""]
+  api:
+    build: ..
+    user: "10001:10001"
+    networks: [internal, edge]
+    ports: ["8080:8080"]
+    environment:
+      PATHRANK_CONFIG: configs/careerbuilder.yaml
+      PATHRANK_SET: notify.quota_backend=redis notify.quota_redis_url=redis:6379
+      PATHRANK_API_TOKEN_FILE: /run/secrets/api_token      # bearer token for /notify (see threat model)
+    read_only: true
+    tmpfs: [/tmp]
+    deploy: {resources: {limits: {cpus: "2", memory: 3g}}}
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8080/health/ready')"], interval: 10s}

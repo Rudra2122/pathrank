@@ -1,0 +1,369 @@
+{
+ "config": "configs/ci.yaml",
+ "cutoff": "2012-06-25 00:00:00",
+ "cold_users": 296,
+ "warm_users": 290,
+ "note": "popularity-style retrievers give every user the same list; the warm segment shows how much history-based retrieval (two-tower/LightGCN, in the main results) adds on top",
+ "rows": [
+  {
+   "retriever": "popularity (baseline)",
+   "k": 100,
+   "latency_ms_first_call": 0.18,
+   "cold": {
+    "ndcg@10": 0.02648585263837506,
+    "cand_recall@100": 0.19884590684513284,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.024393728516714928,
+    "cand_recall@100": 0.17379511421629215,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "popularity (baseline)",
+   "k": 200,
+   "latency_ms_first_call": 0.19,
+   "cold": {
+    "ndcg@10": 0.02648585263837506,
+    "cand_recall@200": 0.2938490201406223,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.024393728516714928,
+    "cand_recall@200": 0.26227493991498985,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "popularity (baseline)",
+   "k": 500,
+   "latency_ms_first_call": 0.19,
+   "cold": {
+    "ndcg@10": 0.02648585263837506,
+    "cand_recall@500": 0.5583604871714392,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.024393728516714928,
+    "cand_recall@500": 0.5192731101359774,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "popularity (baseline)",
+   "k": 1000,
+   "latency_ms_first_call": 0.22,
+   "cold": {
+    "ndcg@10": 0.02648585263837506,
+    "cand_recall@1000": 0.7762117127142282,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.024393728516714928,
+    "cand_recall@1000": 0.7600818134243283,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=1d",
+   "k": 100,
+   "latency_ms_first_call": 1.16,
+   "cold": {
+    "ndcg@10": 0.019810242565044642,
+    "cand_recall@100": 0.16679349782484457,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.0209050306040902,
+    "cand_recall@100": 0.15955537939899783,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=1d",
+   "k": 200,
+   "latency_ms_first_call": 0.12,
+   "cold": {
+    "ndcg@10": 0.019810242565044642,
+    "cand_recall@200": 0.2624131488682572,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.0209050306040902,
+    "cand_recall@200": 0.25644504019894965,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=1d",
+   "k": 500,
+   "latency_ms_first_call": 0.13,
+   "cold": {
+    "ndcg@10": 0.019810242565044642,
+    "cand_recall@500": 0.5139067231201518,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.0209050306040902,
+    "cand_recall@500": 0.4653282803814469,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=1d",
+   "k": 1000,
+   "latency_ms_first_call": 0.12,
+   "cold": {
+    "ndcg@10": 0.019810242565044642,
+    "cand_recall@1000": 0.7644095188686907,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.0209050306040902,
+    "cand_recall@1000": 0.7371284874455151,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=3d",
+   "k": 100,
+   "latency_ms_first_call": 1.13,
+   "cold": {
+    "ndcg@10": 0.022344757095220963,
+    "cand_recall@100": 0.19294480140358622,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.020044459435096057,
+    "cand_recall@100": 0.17873075941221164,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=3d",
+   "k": 200,
+   "latency_ms_first_call": 0.12,
+   "cold": {
+    "ndcg@10": 0.022344757095220963,
+    "cand_recall@200": 0.3010517320105168,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.020044459435096057,
+    "cand_recall@200": 0.2812086669963931,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=3d",
+   "k": 500,
+   "latency_ms_first_call": 0.12,
+   "cold": {
+    "ndcg@10": 0.022344757095220963,
+    "cand_recall@500": 0.549612695978795,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.020044459435096057,
+    "cand_recall@500": 0.5043451863038421,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=3d",
+   "k": 1000,
+   "latency_ms_first_call": 0.14,
+   "cold": {
+    "ndcg@10": 0.022344757095220963,
+    "cand_recall@1000": 0.7756751467364857,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.020044459435096057,
+    "cand_recall@1000": 0.7435846448023076,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=7d",
+   "k": 100,
+   "latency_ms_first_call": 1.16,
+   "cold": {
+    "ndcg@10": 0.021929909802670074,
+    "cand_recall@100": 0.18912586493662345,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.02237372134069668,
+    "cand_recall@100": 0.17031210285637366,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=7d",
+   "k": 200,
+   "latency_ms_first_call": 0.21,
+   "cold": {
+    "ndcg@10": 0.021929909802670074,
+    "cand_recall@200": 0.30161829333075457,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.02237372134069668,
+    "cand_recall@200": 0.2799300959928289,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=7d",
+   "k": 500,
+   "latency_ms_first_call": 0.13,
+   "cold": {
+    "ndcg@10": 0.021929909802670074,
+    "cand_recall@500": 0.5662961504225048,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.02237372134069668,
+    "cand_recall@500": 0.512469656841356,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "decayed hl=7d",
+   "k": 1000,
+   "latency_ms_first_call": 0.12,
+   "cold": {
+    "ndcg@10": 0.021929909802670074,
+    "cand_recall@1000": 0.7820173412404449,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.02237372134069668,
+    "cand_recall@1000": 0.7503763931523724,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "trending 1d/7d",
+   "k": 100,
+   "latency_ms_first_call": 0.98,
+   "cold": {
+    "ndcg@10": 0.020469760202281403,
+    "cand_recall@100": 0.12932625835392864,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.019430846504675,
+    "cand_recall@100": 0.11871558200046045,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "trending 1d/7d",
+   "k": 200,
+   "latency_ms_first_call": 0.07,
+   "cold": {
+    "ndcg@10": 0.020469760202281403,
+    "cand_recall@200": 0.20785086419567841,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.019430846504675,
+    "cand_recall@200": 0.18778118087687995,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "trending 1d/7d",
+   "k": 500,
+   "latency_ms_first_call": 0.09,
+   "cold": {
+    "ndcg@10": 0.020469760202281403,
+    "cand_recall@500": 0.45127369366726944,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.019430846504675,
+    "cand_recall@500": 0.4198164637231098,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "trending 1d/7d",
+   "k": 1000,
+   "latency_ms_first_call": 0.07,
+   "cold": {
+    "ndcg@10": 0.020469760202281403,
+    "cand_recall@1000": 0.6630471973602778,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.019430846504675,
+    "cand_recall@1000": 0.6354186285086983,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "blend 70% decayed3d + 30% trending",
+   "k": 100,
+   "latency_ms_first_call": 0.35,
+   "cold": {
+    "ndcg@10": 0.028421899699958918,
+    "cand_recall@100": 0.17338220615987643,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.024409701681692483,
+    "cand_recall@100": 0.17384666971609683,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "blend 70% decayed3d + 30% trending",
+   "k": 200,
+   "latency_ms_first_call": 0.37,
+   "cold": {
+    "ndcg@10": 0.022344757095220963,
+    "cand_recall@200": 0.29310231771919076,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.020044459435096057,
+    "cand_recall@200": 0.27185834756538796,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "blend 70% decayed3d + 30% trending",
+   "k": 500,
+   "latency_ms_first_call": 0.47,
+   "cold": {
+    "ndcg@10": 0.022344757095220963,
+    "cand_recall@500": 0.5282284969659196,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.020044459435096057,
+    "cand_recall@500": 0.4962856634257552,
+    "users": 290
+   }
+  },
+  {
+   "retriever": "blend 70% decayed3d + 30% trending",
+   "k": 1000,
+   "latency_ms_first_call": 0.77,
+   "cold": {
+    "ndcg@10": 0.022344757095220963,
+    "cand_recall@1000": 0.7492631261497361,
+    "users": 296
+   },
+   "warm": {
+    "ndcg@10": 0.020044459435096057,
+    "cand_recall@1000": 0.7257859191710083,
+    "users": 290
+   }
+  }
+ ]
+}

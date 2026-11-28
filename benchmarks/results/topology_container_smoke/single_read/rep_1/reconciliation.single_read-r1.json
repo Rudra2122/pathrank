@@ -1,0 +1,69 @@
+{
+ "run_id": "single_read-r1",
+ "source_events": 300000,
+ "canonical_events": 300000,
+ "missing_event_ids": 0,
+ "unexpected_event_ids": 0,
+ "duplicate_event_ids": 0,
+ "duplicate_rows": 0,
+ "duplicate_source_ids": 0,
+ "payload_mismatches": 0,
+ "batches": 3,
+ "accounting_errors": [],
+ "foreign_manifests": [],
+ "quarantined": 0,
+ "deduplicated": 0,
+ "offsets": {
+  "in_batch_holes": [],
+  "gaps_between_batches": [],
+  "overlaps": [],
+  "uncovered_expected": {},
+  "ok": true
+ },
+ "examples": {
+  "missing": [],
+  "unexpected": []
+ },
+ "pass": true,
+ "windows": {
+  "closed_by": 1582671597,
+  "job_popularity": {
+   "reference_windows": 40578,
+   "output_windows": 40578,
+   "duplicate_window_keys": 0,
+   "missing_closed": 0,
+   "open_at_end": 0,
+   "events_in_open_windows": 0,
+   "unexpected": 0,
+   "matched": 40578,
+   "events_null_mismatches": 0,
+   "events_max_abs_diff": 0.0,
+   "contacts_null_mismatches": 0,
+   "contacts_max_abs_diff": 0.0,
+   "value_mismatches": 0,
+   "events_deficit_in_mismatches": 0,
+   "pass": true
+  },
+  "user_activity": {
+   "reference_windows": 241657,
+   "output_windows": 241657,
+   "duplicate_window_keys": 0,
+   "missing_closed": 0,
+   "open_at_end": 0,
+   "events_in_open_windows": 0,
+   "unexpected": 0,
+   "matched": 241657,
+   "events_null_mismatches": 0,
+   "events_max_abs_diff": 0.0,
+   "contacts_null_mismatches": 0,
+   "contacts_max_abs_diff": 0.0,
+   "last_ts_null_mismatches": 0,
+   "last_ts_max_abs_diff": 0.0,
+   "value_mismatches": 0,
+   "events_deficit_in_mismatches": 0,
+   "pass": true
+  },
+  "pass": true
+ },
+ "pass_events": true
+}

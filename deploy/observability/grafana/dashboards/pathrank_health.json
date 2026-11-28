@@ -1,0 +1,369 @@
+{
+ "title": "PathRank pipeline health",
+ "uid": "pathrank-health",
+ "schemaVersion": 39,
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "refresh": "10s",
+ "panels": [
+  {
+   "type": "timeseries",
+   "title": "Input vs processed rate",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "rowsps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "pathrank_stream_input_rows_per_second{query=\"bronze\"}",
+     "legendFormat": "input"
+    },
+    {
+     "refId": "B",
+     "expr": "pathrank_stream_processed_rows_per_second{query=\"bronze\"}",
+     "legendFormat": "processed"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Kafka consumer lag",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "pathrank_kafka_consumer_lag_records",
+     "legendFormat": "p{{partition}}"
+    },
+    {
+     "refId": "B",
+     "expr": "pathrank_kafka_consumer_lag_records_total",
+     "legendFormat": "total"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Kafka -> storage latency (merged histogram)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(pathrank_sink_lag_ms_bucket[2m])))",
+     "legendFormat": "p50"
+    },
+    {
+     "refId": "B",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(pathrank_sink_lag_ms_bucket[2m])))",
+     "legendFormat": "p95"
+    },
+    {
+     "refId": "C",
+     "expr": "histogram_quantile(0.99, sum by (le) (rate(pathrank_sink_lag_ms_bucket[2m])))",
+     "legendFormat": "p99"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Micro-batch phases",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "pathrank_stream_trigger_phase_seconds{query=\"bronze\"}",
+     "legendFormat": "{{phase}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Rows by outcome",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "rowsps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (outcome) (rate(pathrank_sink_rows_total[1m]))",
+     "legendFormat": "{{outcome}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Rejects by reason",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "rowsps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (reason) (rate(pathrank_sink_rejects_total[5m]))",
+     "legendFormat": "{{reason}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Watermark delay / late drops",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 24,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "pathrank_stream_watermark_delay_seconds",
+     "legendFormat": "{{query}} delay"
+    },
+    {
+     "refId": "B",
+     "expr": "increase(pathrank_stream_rows_dropped_by_watermark_total[5m])",
+     "legendFormat": "{{query}} dropped/5m"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "State store",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 24,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "pathrank_stream_state_memory_bytes",
+     "legendFormat": "{{query}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Driver JVM",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 32,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "pathrank_jvm_heap_used_bytes",
+     "legendFormat": "heap"
+    },
+    {
+     "refId": "B",
+     "expr": "rate(pathrank_jvm_gc_seconds_total[1m])",
+     "legendFormat": "gc {{collector}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Freshness (seconds since last progress)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 32,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "time() - pathrank_stream_last_progress_timestamp_seconds",
+     "legendFormat": "{{query}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "API latency p95 by endpoint",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 40,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, endpoint) (rate(pathrank_latency_seconds_bucket[5m])))",
+     "legendFormat": "{{endpoint}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "API requests by status",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 40,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (status) (rate(pathrank_requests_total[1m]))",
+     "legendFormat": "{{status}}"
+    }
+   ]
+  }
+ ],
+ "tags": [
+  "pathrank"
+ ]
+}

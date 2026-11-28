@@ -1,0 +1,24 @@
+name: perf-gate
+# Performance regressions are gated only on dedicated, controlled hardware (a self-hosted runner on
+# the M3 labeled `pathrank-perf`): shared GitHub runners vary too much for a 10% threshold.
+# Baseline: benchmarks/baselines/topology_<topology>.json, written from a validated run with
+#   python benchmarks/gate.py --baseline ... --candidate ... --write-baseline
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+jobs:
+  gate:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'perf'
+    runs-on: [self-hosted, pathrank-perf]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python benchmarks/run_topology.py --events data/raw/olx/events_head5000000.parquet --reps 5 --out benchmarks/results/gate
+      - run: |
+          for t in single_read three_queries; do
+            python benchmarks/gate.py --baseline benchmarks/baselines/topology_$t.json --candidate benchmarks/results/gate/$t
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: perf-gate, path: benchmarks/results/gate}

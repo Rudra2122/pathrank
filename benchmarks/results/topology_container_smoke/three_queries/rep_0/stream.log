@@ -1,0 +1,38 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34073 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=34073 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/27 19:37:45 WARN Utils: Your hostname, vm, resolves to a loopback address: 127.0.0.1; using 192.0.2.2 instead (on interface eth0)
+26/11/27 19:37:45 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/27 19:37:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+19:37:48 INFO spark 4.0.1, master=local[*], packages=-, sink=local
+26/11/27 19:37:50 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/27 19:37:51 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/27 19:37:51 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+19:37:51 INFO streaming run three_queries-r0 started (files, mode=benchmark)
+26/11/27 19:38:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 16524 milliseconds
+26/11/27 19:38:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 18457 milliseconds
+26/11/27 19:38:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 11429 milliseconds
+26/11/27 19:38:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 10904 milliseconds
+26/11/27 19:38:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 10616 milliseconds
+26/11/27 19:38:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 10744 milliseconds
+26/11/27 19:38:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 3181 milliseconds
+26/11/27 19:38:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 3177 milliseconds
+19:38:35 INFO batch 0 committed: in 100,000, accepted 100,000, quarantined 0, dedup 0 (41.8s)
+26/11/27 19:38:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 44333 milliseconds
+19:38:40 INFO batch 1 committed: in 100,000, accepted 100,000, quarantined 0, dedup 0 (5.4s)
+26/11/27 19:38:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 5613 milliseconds
+19:38:45 INFO batch 2 committed: in 100,000, accepted 100,000, quarantined 0, dedup 0 (4.5s)
+26/11/27 19:38:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000} milliseconds, but spent 4698 milliseconds
+26/11/27 19:38:48 WARN DAGScheduler: Failed to cancel job group 48cea2f6-6d89-45d7-b1de-dd620ed8326d. Cannot find active jobs for it.
+26/11/27 19:38:48 WARN DAGScheduler: Failed to cancel job group 48cea2f6-6d89-45d7-b1de-dd620ed8326d. Cannot find active jobs for it.
+26/11/27 19:38:48 WARN DAGScheduler: Failed to cancel job group 91e8dd59-441f-4b37-9cb2-8a3b6ab7da49. Cannot find active jobs for it.
+26/11/27 19:38:48 WARN DAGScheduler: Failed to cancel job group 91e8dd59-441f-4b37-9cb2-8a3b6ab7da49. Cannot find active jobs for it.
+26/11/27 19:38:48 WARN DAGScheduler: Failed to cancel job group 45a3980f-ba3e-4a01-b7c5-f8e786f38098. Cannot find active jobs for it.
+26/11/27 19:38:48 WARN DAGScheduler: Failed to cancel job group 45a3980f-ba3e-4a01-b7c5-f8e786f38098. Cannot find active jobs for it.
+19:38:50 INFO stream three_queries-r0: complete, 300,000 accepted, lag {'p50': 58596, 'p95': 63422, 'p99': 63422, 'max': 63422, 'min': 53018, 'mean': 58345.3}

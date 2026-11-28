@@ -1,0 +1,26 @@
+{
+ "experiment": "instrumentation",
+ "repetition": 2,
+ "started_at": "2026-11-27T18:29:23-0600",
+ "git_commit": "6548c9251f9bb3094e2567f8904c3ee8ddafb2e9",
+ "git_dirty": true,
+ "dataset": "/tmp/bench/events.parquet",
+ "dataset_sha256": "1c70f3f4e79b673028ad8287227fe439c93875780ad0923659452e3ae6cb9923",
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpus": 2,
+  "python": "3.13.18",
+  "mem_total": "MemTotal:        8216208 kB",
+  "java": "OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+  "docker": "Docker version 29.9.3, build 5457199",
+  "pyspark": "4.0.1"
+ },
+ "config": {
+  "instrument": true,
+  "chunk": 100000,
+  "config": "configs/streaming_smoke.yaml"
+ },
+ "command": "/usr/local/bin/python3 scripts/streaming.py stream --config configs/streaming_smoke.yaml --source files --files-dir /tmp/prbench-iyqlsgn3/kafka --mode benchmark --expect-offsets /tmp/prbench-iyqlsgn3/kafka_expected_offsets.json --settle 3 --set streaming.local_lake=/tmp/prbench-iyqlsgn3/lake streaming.results_dir=/tmp/prbench-iyqlsgn3/results streaming.checkpoint_dir=/tmp/prbench-iyqlsgn3/ck streaming.instrument=true streaming.sink=local streaming.run_id=bench2"
+}
