@@ -95,7 +95,10 @@ def batch_parity(cfg, events_path: str, reference: str = "rebuild") -> dict:
             pd.DataFrame({"user": users.user_id.to_numpy()}).to_parquet(users_path, index=False)
         del users, jobs
         spark = session(cfg, "pathrank-batch-parity", shuffle=s.batch_shuffle_partitions)
-        out_j, out_u = lake(cfg, "batch", "asof_jobs"), lake(cfg, "batch", "asof_users")
+        # both sides write to LOCAL disk inside the timed region. v2.0 wrote Spark's output to the lake
+        # (MinIO on the laptop) and pandas' to a local temp dir, so "Spark 55.8 s vs pandas 41.4 s"
+        # partly measured S3A vs local writes, not the engines.
+        out_j, out_u = f"file://{tmp}/asof_jobs", f"file://{tmp}/asof_users"
         runs = []
         for _ in range(2):                    # cold (first JIT/scan) then warm; both reported
             t3 = time.perf_counter()
@@ -136,8 +139,10 @@ def batch_parity(cfg, events_path: str, reference: str = "rebuild") -> dict:
            and n_pairs == sp_pairs,
            "pandas_s": {k: round(v, 2) for k, v in tm.items()}, "spark_s": round(spark_s, 2),
            "spark_s_cold": round(runs[0], 2), "spark_s_warm": round(runs[1], 2),
-           "timing_boundary": "read events -> compute the 4 features -> write Parquet, both sides; "
-                              "pandas runs once (no warm-up effect), Spark cold and warm",
+           "timing_boundary": "read events -> compute the 4 features -> write Parquet to local disk, both "
+                              "sides; pandas runs once (no warm-up effect), Spark cold and warm",
+           "output_storage": "local disk (both)",
+           "speedup_warm": round(tm["total_s"] / runs[1], 2) if runs[1] else None,
            "pandas_peak_rss": pandas_peak_rss,
            "speedup": round(tm["total_s"] / spark_s, 2) if spark_s else None,
            "spark": spark_meta, "machine": _machine()}

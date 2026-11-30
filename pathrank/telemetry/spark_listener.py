@@ -52,7 +52,9 @@ def apply_progress(m, p: dict) -> dict:
             m.phase.labels(q, phase).set(d[phase] / 1000)
     et = p.get("eventTime") or {}
     wm, mx = _ts(et.get("watermark")), _ts(et.get("max"))
-    if wm is not None and mx is not None:
+    # Spark reports the watermark as 1970-01-01 until the first batch with event times: skip it, or the
+    # panel shows a ~1.5 billion second "delay" at every query start
+    if wm is not None and mx is not None and wm > 0:
         m.watermark_delay.labels(q).set(mx - wm)
     rows = mem = dropped = 0
     for so in p.get("stateOperators") or []:
@@ -66,6 +68,8 @@ def apply_progress(m, p: dict) -> dict:
     lag = {}
     for src in p.get("sources") or []:
         lag.update(kafka_lag(src))
+        if q == "bronze":
+            _remember_end_offsets(src)
     if lag and q == "bronze":
         for part, v in lag.items():
             m.kafka_lag.labels(part).set(v)
@@ -80,7 +84,64 @@ def apply_progress(m, p: dict) -> dict:
             "dropped_by_watermark": dropped, "kafka_lag": lag}
 
 
-def attach(spark, metrics, progress_log: Path, sample_every_s: float = 5.0):
+_END: dict[str, int] = {}          # last processed end offset per partition (bronze), for broker lag
+
+
+def _remember_end_offsets(source: dict) -> None:
+    try:
+        end = json.loads(source.get("endOffset") or "{}")
+    except (TypeError, ValueError):
+        return
+    for _topic, parts in end.items():
+        for p, o in parts.items():
+            _END[str(p)] = int(o)
+
+
+def broker_lag(broker_end: dict[str, int], processed_end: dict[str, int]) -> dict[str, int]:
+    """Per partition: broker end offset - processed end offset (Spark's endOffset is exclusive, like
+    Kafka's endOffsets, so both count 'next offset'). Partitions the stream hasn't read yet count fully."""
+    return {p: max(int(e) - int(processed_end.get(p, 0)), 0) for p, e in broker_end.items()}
+
+
+def _broker_end_offsets(spark, bootstrap: str, topic: str) -> dict[str, int]:
+    """endOffsets from the broker via the Kafka client already on Spark's driver classpath."""
+    jvm = spark._jvm
+    props = jvm.java.util.Properties()
+    props.put("bootstrap.servers", bootstrap)
+    props.put("key.deserializer", "org.apache.kafka.common.serialization.ByteArrayDeserializer")
+    props.put("value.deserializer", "org.apache.kafka.common.serialization.ByteArrayDeserializer")
+    props.put("request.timeout.ms", "5000")
+    props.put("default.api.timeout.ms", "5000")
+    c = jvm.org.apache.kafka.clients.consumer.KafkaConsumer(props)
+    try:
+        tps = jvm.java.util.ArrayList()
+        for info in c.partitionsFor(topic):
+            tps.add(jvm.org.apache.kafka.common.TopicPartition(topic, info.partition()))
+        ends = c.endOffsets(tps)
+        return {str(tp.partition()): int(ends.get(tp)) for tp in ends.keySet()}
+    finally:
+        c.close()
+
+
+def _sample_broker_lag(spark, m, bootstrap: str, topic: str, every: float) -> None:
+    warned = False
+    while True:
+        try:
+            if _END:
+                lag = broker_lag(_broker_end_offsets(spark, bootstrap, topic), _END)
+                for p, v in lag.items():
+                    m.broker_lag.labels(p).set(v)
+                m.broker_lag_total.set(sum(lag.values()))
+        except Exception as e:  # noqa: BLE001  (telemetry must never kill the stream)
+            if "SparkContext" in str(e) or "stopped" in str(e):
+                return
+            if not warned:
+                log.warning("broker lag sampler: %s (keeps retrying quietly)", e)
+                warned = True
+        time.sleep(every)
+
+
+def attach(spark, metrics, progress_log: Path, sample_every_s: float = 5.0, kafka: tuple[str, str] | None = None):
     from pyspark.sql.streaming import StreamingQueryListener
 
     progress_log.parent.mkdir(parents=True, exist_ok=True)
@@ -107,6 +168,8 @@ def attach(spark, metrics, progress_log: Path, sample_every_s: float = 5.0):
     spark.streams.addListener(Listener())
     t = threading.Thread(target=_sample_jvm, args=(spark, metrics, sample_every_s), daemon=True)
     t.start()
+    if kafka:
+        threading.Thread(target=_sample_broker_lag, args=(spark, metrics, *kafka, sample_every_s), daemon=True).start()
 
 
 def _sample_jvm(spark, m, every: float) -> None:

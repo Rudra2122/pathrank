@@ -30,6 +30,7 @@ class SplitCfg:
     val: float = 0.80    # ranker trained as-of here, labels in [val, test)
     test: float = 0.90   # final eval as-of here, labels in [test, end]
     end: float = 1.0     # end of the label window (< 1.0 for rolling-origin windows, scripts/rolling_eval.py)
+    shift_days: int = 0  # move every cutoff (ctx, val, test, end) this many whole days earlier (rolling_eval)
 
 
 @dataclass
@@ -106,9 +107,10 @@ class NotifyCfg:
 
 @dataclass
 class AgentCfg:
-    provider: str = "auto"                 # auto | anthropic | openai | template
+    provider: str = "auto"                 # auto | anthropic | openai | nvidia_nim | template
     model: str = "claude-sonnet-5-5"       # used when provider resolves to anthropic
     openai_model: str = "gpt-4o-mini"      # used when provider resolves to openai (OPENAI_MODEL env overrides)
+    nvidia_model: str | None = None        # nvidia_nim model id from build.nvidia.com (NVIDIA_MODEL env if unset)
     eval_users: int = 50
     max_retries: int = 1
     max_concurrency: int = 4               # agent eval cases in flight (LLM latency-bound)
@@ -169,7 +171,9 @@ class StreamingCfg:
     # --- correctness (docs/guarantees.md) ---
     run_id: str = "default"                # isolates checkpoints + commits; one run never overwrites another
     mode: str = "continuous"               # continuous (runs until stopped) | benchmark (stops when complete)
-    dedup_horizon_s: int = 2 * 86400       # cross-batch event_id dedup looks back this far in event time
+    dedup_horizon_s: int = 0               # extra event-time slack for cross-batch dedup. 0 = exact: a duplicate
+                                           # carries its source row's event time, so only committed manifests
+                                           # containing the batch's own event seconds are read (sink.py)
     max_future_skew_s: int = 300           # event ts this far past ingest time -> quarantine
     min_valid_ts: int = 946_684_800        # 2000-01-01; older -> quarantine
     max_payload_bytes: int = 4096
@@ -180,7 +184,8 @@ class StreamingCfg:
                                            # | cached (recent ids kept in executor memory; benchmark before using)
     lake_prefix: str = ""                  # "" = one shared lake (production: dedup across runs). Benchmarks set
                                            # a per-run prefix so repetitions of the same file don't dedup each other
-    topology: str = "three_queries"        # three_queries (v1: bronze + 2 windowed queries) | single_read (ADR-004)
+    topology: str = "single_read"          # single_read (default since v2.1, ADR-004: one Kafka read, window
+                                           # partials committed with bronze) | three_queries (v1/v2.0 layout)
 
 
 @dataclass

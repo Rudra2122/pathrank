@@ -445,7 +445,7 @@ def stage_agent(cfg):
     from pathrank.serve.service import Service
 
     svc = Service.from_artifacts(cfg)
-    llm = get_llm(cfg.agent.provider, cfg.agent.model, cfg.agent.openai_model)
+    llm = get_llm(cfg.agent.provider, cfg.agent.model, cfg.agent.openai_model, cfg.agent.nvidia_model)
     cap = FrequencyCap(cfg.notify.weekly_cap)
     users = svc.eval_users(cfg.agent.eval_users, cfg.seed + 7)
     user_ids = [int(u) for u in svc.store.users.user_id.to_numpy()[users]]
@@ -533,13 +533,24 @@ def stage_monitor(cfg):
     tab.to_csv(d / "drift_psi.csv", index=False)
     ev = evidently_report(ref[RANKER_V2].sample(min(20_000, len(ref)), random_state=0),
                           cur[RANKER_V2].sample(min(20_000, len(cur)), random_state=0), str(d / "drift_report.html"))
-    n_over = int((tab.psi > cfg.mlops.drift_psi_retrain).sum())
+    # features that drift BY CONSTRUCTION between the reference and current windows: they are computed
+    # as of each window's cutoff and the current cutoff is later. Reported, but not counted toward the
+    # retrain decision (the M3 run flagged job_age_days PSI 2.29 next to retrain_required=False with no
+    # explanation, which read like a bug).
+    expected = {"job_age_days": "as-of age of each job: the current cutoff is later, so every age grows by the gap",
+                "user_days_since_last": "as-of recency: shifts with the cutoff gap"}
+    tab["expected_shift"] = tab.feature.map(expected).fillna("")
+    over = tab[(tab.psi > cfg.mlops.drift_psi_retrain) & (tab.expected_shift == "")]
+    n_over = int(len(over))
     flag = {"retrain_required": n_over > cfg.mlops.max_drifting_features, "features_over_threshold": n_over,
-            "threshold_psi": cfg.mlops.drift_psi_retrain, "drifting": tab[tab.psi > cfg.mlops.drift_psi_retrain].feature.tolist()}
+            "threshold_psi": cfg.mlops.drift_psi_retrain, "drifting": over.feature.tolist(),
+            "expected_shift_not_counted": {f: expected[f] for f in tab[(tab.psi > cfg.mlops.drift_psi_retrain)
+                                                                     & (tab.expected_shift != "")].feature}}
     save_json(flag, d / "retrain_flag.json")
     m = {"retrain_required": flag["retrain_required"],
          "n_drifting": int((tab.status == "drift").sum()), "n_watch": int((tab.status == "watch").sum()),
-         "top_psi": tab.head(5)[["feature", "psi", "status"]].to_dict("records"), "evidently_html": ev is not None}
+         "top_psi": tab.head(5)[["feature", "psi", "status", "expected_shift"]].to_dict("records"),
+         "expected_shift_not_counted": flag["expected_shift_not_counted"], "evidently_html": ev is not None}
     if ev is not None:
         m["evidently"] = {k: ev[k] for k in ("version", "drifted_columns", "drifted_share") if k in ev}
         m["evidently"]["n_columns"] = len(ev["columns"])

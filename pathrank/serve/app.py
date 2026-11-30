@@ -60,7 +60,7 @@ def _load():
     cfg = load_config(os.environ.get("PATHRANK_CONFIG", "configs/careerbuilder.yaml"),
                       os.environ.get("PATHRANK_SET", "").split())   # e.g. "featurestore.online=redis"
     s = Service.from_artifacts(cfg)
-    llm = ResilientLLM(get_llm(cfg.agent.provider, cfg.agent.model, cfg.agent.openai_model),
+    llm = ResilientLLM(get_llm(cfg.agent.provider, cfg.agent.model, cfg.agent.openai_model, cfg.agent.nvidia_model),
                        timeout_s=min(10.0, cfg.notify.agent_timeout_s / 2))
     # The reservation is made by Service.notify_decision before the agent runs. The graph's check_cap
     # node verifies that THIS request (CURRENT_OP) still holds a live slot, so an expired/released

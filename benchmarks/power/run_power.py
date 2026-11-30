@@ -56,8 +56,15 @@ def main():
     rc = subprocess.run(cmd, cwd=ROOT).returncode
     time.sleep(2)
     sampler.terminate()
-    sampler.wait()
-    s = json.loads((ROOT / "results/streaming" / f"stream.{run_id}.json").read_text())
+    sampler.wait(timeout=30)
+    csv_path = out / "power.csv"
+    if not csv_path.exists() or csv_path.stat().st_size < 64:
+        raise SystemExit(f"no power samples in {csv_path}: powermetrics did not run (sudo? macOS version?). "
+                         f"workload rc={rc}")
+    run_json = ROOT / "results/streaming" / f"stream.{run_id}.json"
+    if rc != 0 or not run_json.exists():
+        raise SystemExit(f"workload failed (rc={rc}); power samples kept in {csv_path}, no efficiency computed")
+    s = json.loads(run_json.read_text())
     pb = s["per_batch"]
     start, end = (min(b["commit_ms"] - b["write_s"] * 1000 for b in pb) / 1000, max(b["commit_ms"] for b in pb) / 1000)
     t, p = read(out / "power.csv", a.domain)

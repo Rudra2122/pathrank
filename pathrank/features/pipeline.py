@@ -40,8 +40,9 @@ def index_entities(users: pd.DataFrame, jobs: pd.DataFrame, apps: pd.DataFrame):
 def time_cutoffs(apps: pd.DataFrame, split) -> dict[str, pd.Timestamp]:
     """Time cutoffs from quantiles of the application timeline."""
     q = apps["ts"].quantile([0.0, split.ctx, split.val, split.test, getattr(split, "end", 1.0)])
-    return {"start": q.iloc[0], "ctx": q.iloc[1].floor("D"), "val": q.iloc[2].floor("D"),
-            "test": q.iloc[3].floor("D"), "end": q.iloc[4]}
+    sh = pd.Timedelta(days=int(getattr(split, "shift_days", 0) or 0))
+    return {"start": q.iloc[0], "ctx": q.iloc[1].floor("D") - sh, "val": q.iloc[2].floor("D") - sh,
+            "test": q.iloc[3].floor("D") - sh, "end": q.iloc[4] - sh}
 
 
 def build_store(cfg) -> Path:

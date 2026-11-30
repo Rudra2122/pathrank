@@ -15,16 +15,16 @@ groups:
     annotations: {summary: "no streaming metrics at all: exporter down or job not running"}
   - alert: BacklogGrowing
     expr: avg_over_time(pathrank_stream_backlog_growth_rows_per_second{query="bronze"}[5m]) > 0
-          and avg_over_time(pathrank_kafka_consumer_lag_records_total[5m]) > 100000
+          and avg_over_time(pathrank_kafka_broker_lag_records_total[5m]) > 100000
     for: 5m
     labels: {severity: page}
     annotations: {summary: "processing capacity below input rate for 5m; lag {{ $value }}"}
   - alert: ConsumerLagHigh
-    expr: pathrank_kafka_consumer_lag_records_total > 2000000
+    expr: pathrank_kafka_broker_lag_records_total > 2000000
     for: 2m
     labels: {severity: page}
   - alert: PartitionSkew
-    expr: max(pathrank_kafka_consumer_lag_records) > 5 * (avg(pathrank_kafka_consumer_lag_records) + 1000)
+    expr: max(pathrank_kafka_broker_lag_records) > 5 * (avg(pathrank_kafka_broker_lag_records) + 1000)
     for: 10m
     labels: {severity: ticket}
   - alert: SinkLatencyP95High

@@ -1,0 +1,29 @@
+{
+ "experiment": "power",
+ "repetition": 0,
+ "started_at": "2026-11-28T18:10:41-0600",
+ "git_commit": "ebdc3ebc8642b11f332f96a0b1d18d697a31642b",
+ "git_dirty": true,
+ "dataset": null,
+ "dataset_sha256": null,
+ "hardware": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpus": 8,
+  "python": "3.12.7",
+  "machdep.cpu.brand_string": "Apple M3",
+  "hw.memsize": "17179869184",
+  "hw.perflevel0.physicalcpu": "4",
+  "hw.perflevel1.physicalcpu": "4",
+  "java": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)",
+  "docker": "Docker version 29.8.2, build 7fc2dff",
+  "pyspark": "4.0.1"
+ },
+ "config": {
+  "domain": "soc_combined",
+  "idle_s": 60.0,
+  "collector": "collect_macos.py"
+ },
+ "command": "bash scripts/stream_bench.sh"
+}

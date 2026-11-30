@@ -1,0 +1,28 @@
+{
+ "rc": 0,
+ "domain": "soc_combined",
+ "duration_s": 102.61500000953674,
+ "events": 1000000,
+ "energy_j": 658.192261000765,
+ "mean_power_w": 6.4141915016283635,
+ "energy_per_event_uj": 658.192261000765,
+ "events_per_s": 9745.16396147798,
+ "events_per_s_per_w": 1519.3129109107495,
+ "energy_per_million_events_j": 658.192261000765,
+ "idle_power_w": 0.9291559998862666,
+ "dynamic_energy_j": 562.8469180635747,
+ "dynamic_energy_per_event_uj": 562.8469180635747,
+ "thermal": {
+  "first_window_w": 6.9503942184873955,
+  "last_window_w": 5.692382470588236,
+  "relative_change": -0.180998617970901
+ },
+ "lag_ms": {
+  "p50": 4549,
+  "p95": 6730,
+  "p99": 7049,
+  "max": 7658,
+  "min": 1783,
+  "mean": 4501.4
+ }
+}

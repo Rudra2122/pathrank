@@ -77,11 +77,11 @@ flowchart LR
 | Metric | Result |
 |---|---|
 | Producer throughput (Java, max rate) | not run |
-| End-to-end lag, Kafka -> S3 (p50 / p95) | **23,566 ms / 31,854 ms** (p99 33,191 ms) at a 150,000 events/s replay, trigger 1 second, 5,000,000 events in 4 micro-batches |
-| Spark batch vs pandas, same features + data | not run |
-| Feature parity, Spark vs pandas `AsOf` | not run |
-| Stream vs batch windows (1 h) | max diff 0; 1,527,900 job windows + 1,201,092 user windows matched; 0 closed windows missing; PASS |
-| Kafka -> S3 completeness | not run rows landed / 5,000,000 produced, ? duplicates |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **5,067 ms / 7,483 ms** (p99 8,585 ms) at a 36,000 events/s replay, trigger 5 seconds, 65,502,201 events in 364 micro-batches |
+| Spark batch vs pandas, same features + data | **Spark 78.3 s vs pandas 47.8 s** (0.61x; 46,441,920 user-job pairs, Spark local[*] on 8 cores) |
+| Feature parity, Spark vs pandas `AsOf` | **max diff 0** over job_pop_all, job_pop_7d, user_n_apps, user_last (2,570,548 users, 176,644 jobs, cutoff 2020-02-23 00:00:00); PASS |
+| Stream vs batch windows (1 h) | max diff 0; 17,284,050 job windows + 16,874,174 user windows matched; 0 closed windows missing; PASS |
+| Kafka -> S3 completeness | not run rows landed / 65,502,201 produced, ? duplicates |
 <!-- streaming-results:end -->
 
 **Lag vs trigger interval and replay rate** (first 5M events, 1 h windows, MacBook Air M3, 8 cores; `results/RESULTS_streaming_sweep.md`):
@@ -96,7 +96,7 @@ flowchart LR
 - **Lag:** at a load Spark can handle, lag is set by the trigger interval. Going from 5 s to 1 s cut p50 by 4×. p95 only halved, because the tail is now per-batch work (three queries plus an S3 write), not waiting for the next trigger.
 - **Ceiling:** about 128K events/s on the laptop. At 150K/s, Spark batches grow (8 batches of ~625K rows) and lag climbs.
 - **Spark vs pandas:** Spark is 2.2× slower on one machine. 46M pairs fit in RAM, so pandas has no shuffle cost, while Spark local mode pays for shuffles, the JVM and an S3 write. The point of this check is the parity: Spark produces the same features with max diff 0, so it can take over when the data stops fitting on one box, without changing a single value.
-- **Correctness (v1 claim, corrected):** stream and batch windows match exactly, and Spark matches the pandas `AsOf` features on 2.57M users. The v1 "every acked event landed in S3 once" check compared row counts and unique `(partition, offset)` pairs. That misses a replayed producer (same events, new offsets), and it can pass with one event missing and another one extra. v2 below replaces it with id-level reconciliation. The v1 numbers above were measured before the v2 changes and haven't been re-run.
+- **Correctness (v1 claim, corrected):** stream and batch windows match exactly, and Spark matches the pandas `AsOf` features on 2.57M users. The v1 "every acked event landed in S3 once" check compared row counts and unique `(partition, offset)` pairs. That misses a replayed producer (same events, new offsets), and it can pass with one event missing and another one extra. v2 below replaces it with id-level reconciliation. I re-ran v1 on the same M3 before measuring v2: 1.5–1.84M events/s from the producer, p95 6.5–7.8 s at 50K/s and ~128K/s at 150K/s, in line with the table.
 
 Reproduce with `make stream-bench` (MacBook Air M3, Docker Desktop, Java 17). Both parity checks also run in `make stream-smoke`, `tests/test_streaming.py` and the `streaming` CI workflow on synthetic data.
 
@@ -117,42 +117,138 @@ After a design review I went back through the streaming path and the API and ask
 - **Analytics + investigator:** a read-only analytics API (exact percentiles from merged histograms, bootstrap regression checks, an honest click → bookmark → contact funnel), a React/TypeScript console, and an investigator where Python computes every number and an LLM may only reword. Any number not in the evidence gets the draft rejected.
 - **Benchmarks:** a harness with a manifest per run (commit, dataset sha256, hardware, versions, exact command), ≥5 repetitions, bootstrap CIs, instrumentation on/off, and the backpressure model. Spark-vs-pandas timers now cover the same work (read → compute → write). Also power tooling (`powermetrics`/RAPL, µJ per committed event).
 
-**Engineering scorecard: V1 → V2.** The full record per improvement (initial limitation, root cause, alternatives, results, remaining trade-offs) is in [`docs/engineering_evolution.md`](docs/engineering_evolution.md). Measured numbers live in [`docs/before_after_benchmarks.md`](docs/before_after_benchmarks.md), which is generated from result files.
+**Engineering scorecard: V1 → V2.** The full record per improvement (initial limitation, root cause, alternatives, results, remaining trade-offs) is in [`docs/engineering_evolution.md`](docs/engineering_evolution.md).
 
 | Dimension | V1 | V2 | Status |
 |---|---|---|---|
-| Event identity | Kafka offsets | stable source ids (Java = Python bytes) | verified (container) |
-| Storage | Parquet batch overwrite | write-once attempts + exclusive manifest commits | verified (container crash tests) |
-| Correctness | count + offset checks | id joins, payloads, offsets, independent window reference | verified, incl. corrupted-data tests |
-| Recovery | checkpoint only | crash at 4 points + storage error + lost checkpoint + 2nd writer | verified (container); Kafka/MinIO failures not run |
-| Streaming topology | three independent queries | option: single_read (one read, additive window partials) | container n=3: −42% CPU, −35% wall; **laptop not measured** |
-| Benchmarking | one run per number, mixed boundaries | manifests, ≥5 interleaved reps, bootstrap CIs, must reconcile | harness verified; **laptop runs pending** |
-| Observability | benchmark JSON + API metrics | listener metrics, per-batch stage + CPU attribution, alerts, Grafana | proof: 2/2 injected causes attributed (container); Grafana not run |
-| Analytics | static HTML | API + React console (percentiles, compare, quality, cohorts, funnel, export) | tested; no laptop demo yet |
-| AI | notification generation | evidence-checked investigator | synthetic + 2 real incidents; no human labels yet |
-| Power | none | powermetrics/RAPL, µJ per committed event | **not measured** |
-| Deployment | local single broker | 3-broker RF3 + Spark cluster profile, prod-like profile | config validated only |
-| Testing | functional | + chaos, regression gate, Spark/Python and Java/Python parity | 130+ tests pass in the container |
-| Documentation | architecture + results | guarantees, failure modes, ADRs, evolution record | done |
+| Event identity | Kafka offsets | stable source ids (Java = Python bytes) | verified |
+| Storage | Parquet batch overwrite | write-once attempts + exclusive manifest commits | verified (crash tests + 4 Kafka/MinIO faults on a 3-broker cluster) |
+| Correctness | count + offset checks | id joins, payloads, offsets, independent window reference | verified; caught a wrong validation rule on real data |
+| Recovery | checkpoint only | 4 crash points, storage error, lost checkpoint, 2nd writer, retention loss | verified; Kafka/MinIO faults n=1 each |
+| Streaming topology | three independent queries | single_read (one Kafka read, additive window partials), **default since v2.1** | measured on the M3 (below) |
+| Benchmarking | one run per number | manifests, interleaved reps, bootstrap CIs, must reconcile | used for every M3 number below |
+| Observability | benchmark JSON + API metrics | listener metrics, per-batch stage + CPU attribution, alerts, Grafana | proof passed on the M3; Grafana found 3 of my own metric bugs |
+| Analytics | static HTML | API + React console (local lake, MinIO, or the run summary) | used on M3 runs; 5 bugs found and fixed |
+| AI | notification generation | evidence-checked investigator | synthetic + 2 real incidents; **no human labels** |
+| Power | none | powermetrics/RAPL, µJ per committed event | measured on the M3 |
+| GPU | A100 training (v1) | ONNX / TensorRT parity + latency benchmark | measured on a Colab **T4** |
 
-**Verified here** (Spark local mode, Kafka-shaped file source, real `redis-server`; 2-core Linux container):
+### What I measured on real hardware (MacBook Air M3, 3-broker Docker cluster, Colab T4)
 
-| Check | Result |
-|---|---|
-| Crash at before_write / during_write / before_commit / after_commit, then restart | reconciles exactly (0 missing, 0 duplicate) for all 4 |
-| Storage error mid-run; lost checkpoint; conflicting writer; reset without permission | visible failure, then exact recovery / refusal |
-| Malformed + duplicate + future + late events in one batch | 6 quarantined with the right reasons, 3 deduplicated, canonical = source |
-| Producer replay of 2,500 events at new offsets | 2,500 deduplicated, 0 duplicates |
-| Reconciler on corrupted output (delete / duplicate / modify / replace) | fails every time |
-| Quota: 100 concurrent requests for one user, two API processes | exactly 2 granted (weekly cap = 2) |
-| Investigator: 72 synthetic incidents | 0 false root causes, 0 unsupported numbers, 36/36 hallucinated drafts rejected, 6/6 injections flagged |
-| Single-read topology vs three queries (container, n=3, all reconciled) | CPU −42% (CI −48% to −34%), wall −35%, 3× fewer source rows read; late events counted exactly |
-| Observability proof: storage slowdown vs CPU contention, same +81% batch time | both attributed correctly from per-batch CPU attribution (external CPU 1.9% → 50.7% only under contention) |
-| Tests | see the scorecard |
+I wrote v2 in a container that couldn't pull Docker images, so none of the Kafka, cluster, power
+or GPU code had ever run when I first wrote this section. Then I ran all of it. Most of what's
+interesting below is what broke.
 
-The investigator's 100% hypothesis accuracy is on scenarios my own generator labeled, with large injected effects. I treat it as a regression test for the rules and guardrails, not as an accuracy claim.
+**v2.0 made the pipeline slower, and it took a sustained run to see why.** [M3, 50K events/s offered]
 
-**Not verified yet:** Kafka broker crash, leader change, network partition, retention loss, MinIO outage, the 3-broker cluster profile, scaling, sustained/soak/burst load, instrumentation overhead on the M3, power numbers, and the prod-like profile. The scripts and configs are in `tests/chaos/compose/`, `benchmarks/configs/` and `deploy/`, but the container I built v2 in couldn't pull Docker images, so none of them have run. The throughput and lag numbers in the tables above are still the v1 measurements.
+| | v1 rerun | v2.0 three_queries | v2.0 single_read |
+|---|---|---|---|
+| p95 Kafka → storage lag | 6.5–7.8 s | **235–426 s** | 10.5–13.8 s |
+| Throughput under overload | ~128K/s | ~16.6K/s | ~106K/s median (≈83% of v1) |
+
+v2 does a lot more per batch than v1 (validation, quarantine, cross-batch dedup, a commit
+protocol), so some cost was expected, but not 50×. Two causes:
+1. three_queries reads and parses Kafka three times. single_read reads it once, so it's the
+   default now.
+2. Cross-batch dedup re-read every committed batch from the last 2 days of event time. On a
+   time-ordered replay that's *the whole run so far*, so dedup went from 1–5 s to **37 s per batch**
+   over a sustained run. My first guess ("re-reading ids from MinIO is slow") had looked wrong in the
+   container because those runs were too short for the growth to show.
+
+The v2.1 fix: a duplicate carries its source row's event time (that's how `event_id` is built), so
+a batch only needs the committed batches that contain *its own* event seconds. That's exact for
+duplicates of any age and the work per batch no longer grows with the run (a test with 500
+committed batches reads 1 manifest instead of 500).
+
+**Before and after, the same 30-minute sustained run** [M3; the full 65.5M-event OLX file replayed at
+36K events/s; v2.0 = three_queries + old dedup, v2.1 = single_read + new dedup, so two changes at once]:
+
+| | v2.0 (2 reps) | v2.1 (3 reps) |
+|---|---|---|
+| finished? | 1 of 2 (the other hit the time limit at 20.8M events) | 3 of 3, all 65,502,201 events accepted |
+| throughput | 15.6K/s and 5.4K/s | 34.2–36.0K/s (kept up with the 36K/s input) |
+| p95 Kafka → storage lag | 50 min and 53 min | **7.5 s**, 12.5 s, 109 s |
+| dedup, largest batch | 237 s and 485 s | 3.1 s, 3.9 s, 33.7 s |
+| dedup cost per event | 29 µs | 4.1–6.2 µs |
+
+The 109 s rep had a cause I could see in the per-batch CPU attribution: something outside the
+pipeline was using 73–82% of the CPU near the end (21–49% in the other reps), the host was at
+95–99% busy, the stream fell behind, and batches grew from ~180K rows to the 2M cap. Dedup per
+*row* stayed about the same (~6.5 µs vs ~5 µs), so dedup now scales with batch size, not with how
+long the run has been going, which is what the fix was for. p95 under 10 s happened in 1 rep of 3;
+the median rep was 12.5 s.
+
+**Failure tests on a 3-broker Kafka cluster** (RF 3, min ISR 2, MinIO, Spark local mode; M3, one run each):
+
+| Fault | Result | Resume |
+|---|---|---|
+| Broker killed for 20 s | reconciled: 0 missing, 0 duplicate | stream kept committing; finished 145 s after the broker returned |
+| Preferred leader election + broker restart | reconciled | finished 207 s after |
+| One broker off the network for 30 s | reconciled | finished 213 s after; ~55K rows/s burst when the backlog arrived |
+| MinIO paused 40 s | reconciled | batches stretched to ~2.3 min, then caught up; finished 130 s after |
+| Kafka deletes records the stream hasn't read yet | **detected**: exit 3, `DATA LOSS ... missing [0, 9999]` per partition | — |
+
+The "finished N s after" numbers are mostly the time to drain the rest of the replay, not recovery
+time (I misnamed them `recovery_s` at first; the script now also records time-to-first-commit and
+the longest commit gap). The retention test failed on the first two attempts: Spark's
+`failOnDataLoss` only fires when offsets vanish under an existing checkpoint, and a fresh run just
+starts at whatever's left. The stream now compares what it committed with the offsets the producer
+says Kafka acknowledged.
+
+**Energy per event** [M3, `powermetrics` SoC power, 10K events/s offered, 1M events, 3 interleaved reps each]:
+
+| | single_read | three_queries |
+|---|---|---|
+| µJ per committed event (median, range) | **777** (658–789) | 932 (919–1203) |
+| events/s per W | 1,287 | 1,073 |
+| kept up with 10K/s? | yes (9.4–9.7K/s) | no (6.9–8.9K/s) |
+
+About 17% less energy per event, ranges not overlapping, but n=3, so I'd call it suggestive. It's
+SoC power, which includes Kafka and MinIO in Docker's VM but not the display, SSD or power supply.
+
+**GPU: Colab T4** (I couldn't get an A100 that day; everything is labeled T4). Same OLX config as the M3 run:
+
+| | M3 CPU | T4 | |
+|---|---|---|---|
+| LightGCN, 10 epochs | 4,809 s | **212 s** | 22.7× |
+| Two-tower, 3 epochs | 105 s | 28 s | 3.8× |
+
+User tower, batch 1024, T4: PyTorch FP32 1.11 ms, ONNX Runtime CUDA 0.96 ms, **TensorRT FP16
+0.61 ms (1.8×, 1.67M rows/s; 2.97M rows/s at batch 4096)**. All 9 backends that ran match PyTorch
+(max abs diff ≤ 0.00099, cosine ≥ 0.999999), and the exported model's top-10 lists were 100%
+identical. Two things I didn't expect: at batch 1 ONNX Runtime *on the CPU* is fastest (0.10 ms vs
+0.3–0.7 ms on the GPU, because launch overhead dominates a model this small), and plain PyTorch FP16
+was *slower* than FP32 (0.83×); FP16 only paid off inside TensorRT's fused engine. ONNX Runtime's own
+TensorRT provider didn't activate on Colab (probably a TensorRT version mismatch; not confirmed).
+
+**ML on the M3 and the T4** (OLX, 300K users): ranker v2 NDCG@10 0.0194 (M3) / 0.0206 (T4), about
+10× popularity; v2 beats v1 by +0.0075 NDCG (95% CI [0.0049, 0.0100], T4 run). Notification
+classifier AUC 0.865 vs 0.815 for a recency baseline. **Cold start isn't solved:** cold users get
+0.0011 vs 0.0256 for warm users, and none of the cold-start retrievers (decayed popularity,
+trending, blends) beat plain popularity. OLX has no job text or profiles (100% empty descriptions in
+data validation), so there's nothing to match a new user on.
+
+**Things I'm not claiming:**
+- *Investigator accuracy.* I started hand-labeling the 72 synthetic incidents and stopped after 13:
+  every one is decided by three mechanical rules, so my labels would just confirm the generator. I
+  added 24 hard incidents with no generator label (`labeling/GUIDE.md`); nobody has labeled them yet.
+- *An LLM judge score.* The default agent backend is a template, so its judge score (0.875 with a
+  zero-width CI) means nothing. v2.1 adds NVIDIA's hosted models as a backend (`NVIDIA_API_KEY`), not
+  run yet.
+- *That Spark is faster than pandas for the batch features.* On the M3, with both writing to local
+  disk, pandas took 47.8 s and Spark 75.0 s (warm) on the full OLX file (46.4M user-job pairs), with
+  identical output. Spark is here for parity with the stream, not single-machine speed.
+- *Instrumentation overhead.* Not measurable at n=3 on either machine.
+- *A p95 under 10 s as a stable number.* It was 7.5 s in one sustained rep, 12.5 s in another, and
+  109 s in the rep where the CPU was contended. The 50K/s table above is still v2.0's (not re-run).
+- *Rolling evaluation.* 0.0183 ± 0.0010 over 3 windows, but two of them had the same test day (my
+  bug, fixed, not re-run).
+
+Every bug the real runs found, with root cause and fix, is in the "Findings" table of
+[`docs/engineering_evolution.md`](docs/engineering_evolution.md#findings-from-the-laptop-cluster-and-gpu-runs-m3--colab-t4-2026-11-27-to-11-29)
+(25 rows). The checklist with an honest status per failure scenario is
+[`docs/failure_modes.md`](docs/failure_modes.md): 32 of 44 verified, 4 of them on the cluster with n=1.
+
 ---
 
 ## Sponsored jobs (ads): Spring Boot auction + Flink CTR loop
@@ -210,20 +306,21 @@ A tracing and evaluation SDK in Python and TypeScript with one shared wire proto
 
 ## Limitations
 
-- Interactions-only data: cold-start users score NDCG 0.0009 vs 0.0242 for users with history.
+- Interactions-only data: cold-start users score NDCG ~0.001 vs ~0.026 for users with history, and nothing I tried beat popularity for them.
 - Two-week window with a ~3-day test period.
 - Notification results measure targeting, not causal uplift (no randomized sends in the data).
-- Triton/TensorRT are validated against a local test server but not benchmarked on a GPU; the Cloud Run deploy script has not been run.
+- v2.1's streaming fixes are tested but not yet re-timed on the M3; the M3 streaming numbers above are v2.0's.
+- GPU numbers are from one Colab T4 session; Triton isn't benchmarked (Colab can't run Docker); the Cloud Run deploy script has not been run.
+- Full list: [`docs/remaining_limitations.md`](docs/remaining_limitations.md).
 
 ## Next steps
 
-1. Cold-start handling: trending jobs and a separate retrieval path for new users.
-2. Raise retrieval recall above 17%: filter already-seen jobs, allocate more LightGCN candidates.
-3. Use a separate judge model and human-labeled examples for the agent eval.
-4. Benchmark Triton + TensorRT on a GPU.
-5. Streaming: run the v2 benchmark suite and the container chaos suite on the M3 and the cluster profile, then replace the v1 numbers above.
-6. Streaming topology: derive the hourly windows from committed bronze (one Kafka read) and measure it against today's three queries (ADR-004). A naive merge into one `foreachBatch` would break the windows across batches.
-7. Energy: µJ per committed event across trigger intervals and replay rates (`benchmarks/configs/power_matrix.yaml`).
+1. Re-time v2.1 on the M3 (50K/s end-to-end, overload, a sustained run) and check that dedup time per batch stays flat.
+2. Get the 24 hard investigator incidents labeled by two people who didn't build this, and report Cohen's kappa before any accuracy number.
+3. Run the agent and the investigator against a real model (`NVIDIA_API_KEY`), with a judge model different from the writer.
+4. Cold start needs content features: a dataset with job text (or OLX category metadata if I can get it).
+5. Raise retrieval recall above 17%: filter already-seen jobs, allocate more LightGCN candidates.
+6. Energy across rates and triggers instead of one operating point; an A100 run when one is available.
 
 ---
 
@@ -237,8 +334,8 @@ A tracing and evaluation SDK in Python and TypeScript with one shared wire proto
 | Ads | Java 17, Spring Boot 3.3, Apache Flink 1.20, Kafka, Redis, Micrometer/Prometheus, JUnit 5, Mockito, Testcontainers, k6 |
 | Serving | FastAPI, ONNX Runtime, Triton, TensorRT, Prometheus |
 | Experiment tracking / MLOps | MLflow, PSI + Evidently, GitHub Actions, Docker, Cloud Run (script) |
-| Agent | LangGraph, OpenAI / Anthropic APIs, evalwright |
-| Hardware | MacBook Air M3, NVIDIA A100 40 GB (Colab) |
+| Agent | LangGraph, OpenAI / Anthropic / NVIDIA hosted (OpenAI-compatible) APIs, evalwright |
+| Hardware | MacBook Air M3, NVIDIA A100 40 GB and Tesla T4 (Colab) |
 
 ---
 
@@ -264,7 +361,7 @@ make olx
 uv pip install -r requirements-extra.txt
 make tf-baseline CFG=configs/olx.yaml                                              # Keras baseline
 python scripts/run_pipeline.py --config configs/olx.yaml --stages monitor,report   # Evidently report
-export OPENAI_API_KEY=...                                                          # or ANTHROPIC_API_KEY
+export OPENAI_API_KEY=...          # or ANTHROPIC_API_KEY, or NVIDIA_API_KEY + NVIDIA_MODEL (build.nvidia.com)
 make agent-eval CFG=configs/olx.yaml                                               # LLM agent eval
 ```
 
@@ -282,6 +379,14 @@ make stream-bench          # producer throughput, Kafka -> S3 lag, Spark vs pand
 make stream-smoke          # no Docker: synthetic events, both parity checks + reconciliation
 make chaos                 # failure injection (crash points, replays, corruption), no Docker
 make chaos-kafka           # broker / network / MinIO failures against the cluster profile
+bash tests/chaos/compose/retention_loss.sh   # Kafka deletes unread records -> the stream must exit 3
+```
+
+**Analytics console** (any run in `results/streaming/`, including Kafka runs after `make stream-down`):
+
+```bash
+uvicorn pathrank.analytics.api:app --port 8090 &
+cd dashboard && npm install && npm run dev       # http://localhost:5173
 ```
 
 **API:**

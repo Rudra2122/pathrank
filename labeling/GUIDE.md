@@ -17,3 +17,25 @@ Allowed labels (see `labels_allowed`): pick the single most likely cause.
 Ideally two people label independently. Then report Cohen's kappa between them alongside the
 investigator's accuracy against each labeler. A kappa below 0.6 means the labels themselves are
 unreliable.
+
+## The hard set (v2.1)
+
+When I started labeling the 72 synthetic incidents myself, every one was decided by the same three
+mechanical rules (is p95 up >10% and significant? which single metric moved a lot? is one partition
+far above the rest?). Human labels on those only confirm that the rules match the generator. I
+stopped after 13 and did not report those labels.
+
+The hard set is built to need judgment and has **no generator label at all**:
+
+```
+python -m pathrank.agent.investigator.labeling export --hard --out labeling/hard_incidents.json
+python labeling/label_cli.py --name <you> --incidents labeling/hard_incidents.json
+python -m pathrank.agent.investigator.labeling score --out labeling/hard_incidents.json \
+       --labels labeling/labels_<you>.csv [labeling/labels_<friend>.csv]
+```
+
+24 incidents (8 kinds x 3 seeds): two causes of different strength, a significant-but-tiny change,
+a deployment note that points at the wrong component, p95 just above the 10% line, lag caused by an
+input surge, mild partition skew, two moderate causes, GC time up without memory growth. Ideally
+labeled by two people who did not build the project, so Cohen's kappa says whether the labels
+themselves are reliable before the investigator is scored against them.

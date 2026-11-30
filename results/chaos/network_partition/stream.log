@@ -1,13 +1,13 @@
 WARNING: Using incubator modules: jdk.incubator.vector
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/11/28 14:53:18 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
-26/11/28 14:53:18 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/11/28 15:39:03 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/28 15:39:03 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
 :: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
 Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
 The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
 org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
 org.apache.hadoop#hadoop-aws added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-508cf1f9-98cd-47df-b9dd-4d4d29fae5db;1.0
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-955739d0-7a59-42b4-b50b-19410514b3da;1.0
 	confs: [default]
 	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
 	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
@@ -23,7 +23,7 @@ org.apache.hadoop#hadoop-aws added as a dependency
 	found org.apache.hadoop#hadoop-aws;3.4.1 in central
 	found software.amazon.awssdk#bundle;2.24.6 in central
 	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
-:: resolution report :: resolve 241ms :: artifacts dl 6ms
+:: resolution report :: resolve 224ms :: artifacts dl 8ms
 	:: modules in use:
 	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
 	org.apache.commons#commons-pool2;2.12.0 from central in [default]
@@ -45,38 +45,43 @@ org.apache.hadoop#hadoop-aws added as a dependency
 	---------------------------------------------------------------------
 	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
 	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-508cf1f9-98cd-47df-b9dd-4d4d29fae5db
+:: retrieving :: org.apache.spark#spark-submit-parent-955739d0-7a59-42b4-b50b-19410514b3da
 	confs: [default]
 	0 artifacts copied, 14 already retrieved (0kB/4ms)
-26/11/28 14:53:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/28 15:39:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-14:53:21 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
-26/11/28 14:53:21 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+15:39:07 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 15:39:07 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
-26/11/28 14:53:23 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/11/28 14:53:23 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/11/28 14:53:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-14:53:24 INFO streaming run chaos-network_partition-1795899196 started (kafka, mode=benchmark)
-26/11/28 14:53:29 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to features/user_activity_1h/run_id=chaos-network_partition-1795899196/part-00000-db5c0fa4-a2fb-4bd4-8c44-182b131de1d2-c000.snappy.parquet. This is Unsupported
-26/11/28 14:53:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6380 milliseconds
-26/11/28 14:53:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6712 milliseconds
-26/11/28 14:53:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 16712 milliseconds
-14:53:50 INFO batch 1 committed: in 81,920, accepted 0, quarantined 0, dedup 81920 (22.5s)
-26/11/28 14:53:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 23097 milliseconds
-26/11/28 14:54:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 60245 milliseconds
-26/11/28 14:54:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 49332 milliseconds
-26/11/28 14:55:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 46621 milliseconds
-14:55:26 INFO batch 2 committed: in 1,918,080, accepted 0, quarantined 0, dedup 1918080 (69.6s)
-26/11/28 14:55:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 96391 milliseconds
-26/11/28 14:55:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 54280 milliseconds
-26/11/28 14:55:44 WARN DAGScheduler: Failed to cancel job group 295bb93b-14c2-417d-ba9d-adeafb402c96. Cannot find active jobs for it.
-26/11/28 14:55:44 WARN DAGScheduler: Failed to cancel job group 295bb93b-14c2-417d-ba9d-adeafb402c96. Cannot find active jobs for it.
-26/11/28 14:55:44 WARN DAGScheduler: Failed to cancel job group c4a7f2fd-2f11-479a-a427-669763d13664. Cannot find active jobs for it.
-26/11/28 14:55:44 WARN DAGScheduler: Failed to cancel job group c4a7f2fd-2f11-479a-a427-669763d13664. Cannot find active jobs for it.
-26/11/28 14:55:44 WARN DAGScheduler: Failed to cancel job group 48e617f8-fd4a-4863-83cb-8847e143e206. Cannot find active jobs for it.
-26/11/28 14:55:44 WARN DAGScheduler: Failed to cancel job group 48e617f8-fd4a-4863-83cb-8847e143e206. Cannot find active jobs for it.
-14:55:45 INFO stream chaos-network_partition-1795899196: complete, 0 accepted, lag {}
+26/11/28 15:39:08 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 15:39:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 15:39:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+15:39:09 INFO streaming run chaos-network_partition-1795901941 started (kafka, mode=benchmark)
+26/11/28 15:39:14 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to chaos/chaos-network_partition-1795901941/features/job_popularity_1h/run_id=chaos-network_partition-1795901941/part-00000-9437bc14-c9cb-40ab-8a1a-a90d98dd6344-c000.snappy.parquet. This is Unsupported
+26/11/28 15:39:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5466 milliseconds
+26/11/28 15:39:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5349 milliseconds
+26/11/28 15:39:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 17183 milliseconds
+26/11/28 15:39:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 18502 milliseconds
+26/11/28 15:39:37 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor-33, groupId=spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor] Bootstrap broker localhost:9096 (id: -3 rack: null) disconnected
+26/11/28 15:39:37 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor-34, groupId=spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor] Bootstrap broker localhost:9096 (id: -3 rack: null) disconnected
+26/11/28 15:39:37 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor-35, groupId=spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor] Bootstrap broker localhost:9096 (id: -3 rack: null) disconnected
+26/11/28 15:39:37 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor-32, groupId=spark-kafka-source-36176276-9551-48f8-9c55-f8532651ae5d-1314382870-executor] Bootstrap broker localhost:9096 (id: -3 rack: null) disconnected
+15:40:22 INFO batch 1 committed: in 197,946, accepted 197,946, quarantined 0, dedup 0 (66.1s)
+26/11/28 15:40:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 67828 milliseconds
+26/11/28 15:40:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 49387 milliseconds
+26/11/28 15:41:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 93585 milliseconds
+26/11/28 15:42:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 53183 milliseconds
+15:43:12 INFO batch 2 committed: in 1,802,054, accepted 1,802,054, quarantined 0, dedup 0 (169.7s)
+26/11/28 15:43:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 170033 milliseconds
+26/11/28 15:43:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 226903 milliseconds
+26/11/28 15:43:32 WARN DAGScheduler: Failed to cancel job group 78627918-4b20-4641-8e5c-2d81bb77dc82. Cannot find active jobs for it.
+26/11/28 15:43:32 WARN DAGScheduler: Failed to cancel job group 78627918-4b20-4641-8e5c-2d81bb77dc82. Cannot find active jobs for it.
+26/11/28 15:43:32 WARN DAGScheduler: Failed to cancel job group 7ada123f-46cc-4c10-b104-f503b8e0cd08. Cannot find active jobs for it.
+26/11/28 15:43:32 WARN DAGScheduler: Failed to cancel job group 7ada123f-46cc-4c10-b104-f503b8e0cd08. Cannot find active jobs for it.
+26/11/28 15:43:32 WARN DAGScheduler: Failed to cancel job group e0d61b98-db5c-4e8c-a993-6e3f7701d235. Cannot find active jobs for it.
+26/11/28 15:43:32 WARN DAGScheduler: Failed to cancel job group e0d61b98-db5c-4e8c-a993-6e3f7701d235. Cannot find active jobs for it.
+15:43:33 INFO stream chaos-network_partition-1795901941: complete, 2,000,000 accepted, lag {'p50': 211179, 'p95': 233682, 'p99': 235680, 'max': 236242, 'min': 64812, 'mean': 199149.4}

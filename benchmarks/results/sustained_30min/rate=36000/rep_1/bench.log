@@ -1,0 +1,1043 @@
+== 2/5 lag run: 65502201 events at 36000 events/s, Kafka -> Spark -> MinIO
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+created topic job-events with 12 partitions, rf=1
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+topic job-events exists with 12 partitions
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/29 19:57:27 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/29 19:57:27 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-f591b7b2-5ec0-41d2-b7c5-be049eec2087;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+dataset_version fe33661113ee6314, replay_run_id sustained_30min-rate36000-r1-1796003844, start_row 0
+waiting for results/streaming/stream.sustained_30min-rate36000-r1-1796003844.ready
+	found org.lz4#lz4-java;1.8.0 in local-m2-cache
+	found org.xerial.snappy#snappy-java;1.1.10.7 in central
+	found org.slf4j#slf4j-api;2.0.16 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.1 in local-m2-cache
+	found org.apache.hadoop#hadoop-client-api;3.4.1 in local-m2-cache
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.0 in central
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 226ms :: artifacts dl 5ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.0 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.1 from local-m2-cache in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.1 from local-m2-cache in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from local-m2-cache in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.16 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-f591b7b2-5ec0-41d2-b7c5-be049eec2087
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/4ms)
+26/11/29 19:57:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+19:57:30 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/29 19:57:31 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/29 19:57:32 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/29 19:57:32 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/29 19:57:32 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+19:57:32 INFO streaming run sustained_30min-rate36000-r1-1796003844 started (kafka, mode=benchmark)
+26/11/29 19:57:35 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to bench/sustained_30min-rate36000-r1-1796003844/features/job_popularity_1h/run_id=sustained_30min-rate36000-r1-1796003844/part-00000-1aa1466d-b999-4756-9e8d-40795814ee13-c000.snappy.parquet. This is Unsupported
+sent 181,248  acked 181,248  errors 0  36178 events/s
+26/11/29 19:57:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5974 milliseconds
+sent 361,472  acked 361,472  errors 0  36095 events/s
+26/11/29 19:57:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 9294 milliseconds
+sent 541,696  acked 541,696  errors 0  36049 events/s
+26/11/29 19:57:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8229 milliseconds
+sent 721,920  acked 721,174  errors 0  36022 events/s
+19:57:55 INFO batch 1 committed: in 70,656, accepted 70,656, quarantined 0, dedup 0 (20.5s)
+26/11/29 19:57:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 10062 milliseconds
+26/11/29 19:57:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 20880 milliseconds
+sent 903,168  acked 902,719  errors 0  36020 events/s
+sent 1,084,416  acked 1,084,416  errors 0  36031 events/s
+26/11/29 19:58:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 12475 milliseconds
+sent 1,264,640  acked 1,263,616  errors 0  36016 events/s
+26/11/29 19:58:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 16682 milliseconds
+sent 1,444,864  acked 1,443,872  errors 0  35948 events/s
+sent 1,628,160  acked 1,627,136  errors 0  36019 events/s
+sent 1,808,384  acked 1,807,360  errors 0  36015 events/s
+26/11/29 19:58:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 22677 milliseconds
+sent 1,988,608  acked 1,987,584  errors 0  36013 events/s
+sent 2,168,832  acked 2,164,736  errors 0  36010 events/s
+sent 2,348,032  acked 2,347,008  errors 0  35974 events/s
+sent 2,531,328  acked 2,531,328  errors 0  36013 events/s
+sent 2,711,552  acked 2,711,552  errors 0  36011 events/s
+sent 2,891,776  acked 2,891,776  errors 0  36011 events/s
+26/11/29 19:58:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 43676 milliseconds
+sent 3,072,000  acked 3,070,976  errors 0  36007 events/s
+sent 3,252,224  acked 3,251,200  errors 0  36007 events/s
+sent 3,432,448  acked 3,431,424  errors 0  36006 events/s
+sent 3,613,696  acked 3,612,672  errors 0  36008 events/s
+sent 3,793,920  acked 3,792,896  errors 0  36006 events/s
+sent 3,975,168  acked 3,974,144  errors 0  36004 events/s
+sent 4,156,416  acked 4,156,416  errors 0  36006 events/s
+sent 4,336,640  acked 4,335,616  errors 0  36007 events/s
+26/11/29 19:59:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 69961 milliseconds
+sent 4,516,864  acked 4,515,840  errors 0  36006 events/s
+sent 4,697,088  acked 4,696,064  errors 0  36005 events/s
+sent 4,877,312  acked 4,876,288  errors 0  36004 events/s
+sent 5,057,536  acked 5,057,536  errors 0  36004 events/s
+sent 5,237,760  acked 5,237,760  errors 0  36005 events/s
+sent 5,417,984  acked 5,417,984  errors 0  36004 events/s
+sent 5,598,208  acked 5,597,184  errors 0  36005 events/s
+sent 5,778,432  acked 5,778,432  errors 0  36004 events/s
+sent 5,958,656  acked 5,956,608  errors 0  36005 events/s
+sent 6,138,880  acked 6,138,880  errors 0  36004 events/s
+sent 6,319,104  acked 6,317,056  errors 0  36003 events/s
+sent 6,499,328  acked 6,499,328  errors 0  36004 events/s
+20:00:36 INFO batch 2 committed: in 751,616, accepted 751,616, quarantined 0, dedup 0 (160.2s)
+26/11/29 20:00:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 160995 milliseconds
+26/11/29 20:00:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 100758 milliseconds
+sent 6,679,552  acked 6,676,480  errors 0  36001 events/s
+sent 6,860,800  acked 6,860,800  errors 0  36004 events/s
+sent 7,041,024  acked 7,034,888  errors 0  36003 events/s
+sent 7,222,272  acked 7,222,272  errors 0  36005 events/s
+sent 7,402,496  acked 7,402,496  errors 0  36004 events/s
+sent 7,582,720  acked 7,581,696  errors 0  36003 events/s
+sent 7,762,944  acked 7,760,896  errors 0  36003 events/s
+sent 7,943,168  acked 7,943,168  errors 0  36004 events/s
+sent 8,123,392  acked 8,116,336  errors 0  36004 events/s
+sent 8,303,616  acked 8,303,616  errors 0  36004 events/s
+sent 8,483,840  acked 8,481,792  errors 0  36003 events/s
+sent 8,664,064  acked 8,664,064  errors 0  36003 events/s
+sent 8,844,288  acked 8,842,240  errors 0  36002 events/s
+sent 9,024,512  acked 9,023,488  errors 0  36002 events/s
+26/11/29 20:01:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 128624 milliseconds
+sent 9,204,736  acked 9,203,712  errors 0  36003 events/s
+sent 9,384,960  acked 9,383,936  errors 0  36003 events/s
+sent 9,565,184  acked 9,558,016  errors 0  36003 events/s
+sent 9,745,408  acked 9,742,336  errors 0  36003 events/s
+sent 9,925,632  acked 9,921,536  errors 0  36003 events/s
+sent 10,104,832  acked 10,103,808  errors 0  35996 events/s
+sent 10,287,104  acked 10,284,032  errors 0  36003 events/s
+sent 10,467,328  acked 10,466,304  errors 0  36001 events/s
+26/11/29 20:02:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 111583 milliseconds
+sent 10,648,576  acked 10,643,540  errors 0  36002 events/s
+sent 10,828,800  acked 10,827,776  errors 0  36002 events/s
+sent 11,009,024  acked 11,002,680  errors 0  36001 events/s
+sent 11,190,272  acked 11,189,248  errors 0  36002 events/s
+sent 11,370,496  acked 11,368,448  errors 0  36003 events/s
+sent 11,549,696  acked 11,548,695  errors 0  35999 events/s
+sent 11,730,944  acked 11,729,920  errors 0  36002 events/s
+sent 11,911,168  acked 11,911,168  errors 0  36002 events/s
+sent 12,091,392  acked 12,087,296  errors 0  36001 events/s
+sent 12,272,640  acked 12,272,640  errors 0  36002 events/s
+sent 12,452,864  acked 12,452,864  errors 0  36003 events/s
+sent 12,633,088  acked 12,633,088  errors 0  36003 events/s
+sent 12,813,312  acked 12,813,312  errors 0  36002 events/s
+sent 12,993,536  acked 12,993,536  errors 0  36003 events/s
+sent 13,173,760  acked 13,171,712  errors 0  36002 events/s
+sent 13,353,984  acked 13,352,960  errors 0  36002 events/s
+sent 13,534,208  acked 13,534,208  errors 0  36002 events/s
+sent 13,714,432  acked 13,714,432  errors 0  36002 events/s
+sent 13,894,656  acked 13,892,156  errors 0  36002 events/s
+sent 14,074,880  acked 14,074,880  errors 0  36002 events/s
+sent 14,255,104  acked 14,255,104  errors 0  36002 events/s
+sent 14,435,328  acked 14,434,304  errors 0  36002 events/s
+sent 14,615,552  acked 14,613,504  errors 0  36001 events/s
+sent 14,796,800  acked 14,795,776  errors 0  36002 events/s
+sent 14,977,024  acked 14,977,024  errors 0  36002 events/s
+sent 15,157,248  acked 15,157,248  errors 0  36002 events/s
+sent 15,337,472  acked 15,337,472  errors 0  36002 events/s
+sent 15,517,696  acked 15,516,672  errors 0  36002 events/s
+26/11/29 20:04:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 183159 milliseconds
+sent 15,697,920  acked 15,696,896  errors 0  36001 events/s
+sent 15,879,168  acked 15,878,144  errors 0  36000 events/s
+sent 16,060,416  acked 16,060,416  errors 0  36002 events/s
+sent 16,240,640  acked 16,239,159  errors 0  36000 events/s
+sent 16,421,888  acked 16,421,888  errors 0  36002 events/s
+sent 16,602,112  acked 16,602,112  errors 0  36002 events/s
+sent 16,782,336  acked 16,778,996  errors 0  36002 events/s
+sent 16,960,512  acked 16,959,494  errors 0  35996 events/s
+sent 17,143,808  acked 17,142,784  errors 0  36001 events/s
+sent 17,324,032  acked 17,324,032  errors 0  36001 events/s
+sent 17,504,256  acked 17,500,000  errors 0  36001 events/s
+sent 17,684,480  acked 17,684,480  errors 0  36001 events/s
+sent 17,864,704  acked 17,863,680  errors 0  36002 events/s
+26/11/29 20:05:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 205060 milliseconds
+sent 18,044,928  acked 18,043,904  errors 0  36002 events/s
+sent 18,225,152  acked 18,225,152  errors 0  36002 events/s
+sent 18,405,376  acked 18,405,376  errors 0  36001 events/s
+sent 18,585,600  acked 18,582,528  errors 0  36001 events/s
+sent 18,765,824  acked 18,765,824  errors 0  36001 events/s
+sent 18,946,048  acked 18,945,024  errors 0  36001 events/s
+26/11/29 20:06:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 94960 milliseconds
+sent 19,126,272  acked 19,125,248  errors 0  36001 events/s
+sent 19,307,520  acked 19,307,520  errors 0  36002 events/s
+sent 19,487,744  acked 19,486,720  errors 0  36002 events/s
+sent 19,667,968  acked 19,667,968  errors 0  36002 events/s
+sent 19,848,192  acked 19,848,192  errors 0  36001 events/s
+sent 20,028,416  acked 20,028,416  errors 0  36002 events/s
+sent 20,208,640  acked 20,208,640  errors 0  36001 events/s
+sent 20,389,888  acked 20,389,888  errors 0  36002 events/s
+sent 20,570,112  acked 20,570,112  errors 0  36002 events/s
+sent 20,750,336  acked 20,750,336  errors 0  36001 events/s
+20:07:10 INFO batch 3 committed: in 1,999,994, accepted 1,999,994, quarantined 0, dedup 0 (393.5s)
+26/11/29 20:07:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 394343 milliseconds
+26/11/29 20:07:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 77690 milliseconds
+sent 20,930,560  acked 20,929,536  errors 0  36001 events/s
+sent 21,110,784  acked 21,109,760  errors 0  36001 events/s
+sent 21,292,032  acked 21,292,032  errors 0  36001 events/s
+sent 21,472,256  acked 21,472,256  errors 0  36001 events/s
+sent 21,652,480  acked 21,651,456  errors 0  36001 events/s
+sent 21,832,704  acked 21,831,680  errors 0  36001 events/s
+sent 22,012,928  acked 22,011,904  errors 0  36001 events/s
+sent 22,194,176  acked 22,193,152  errors 0  36001 events/s
+sent 22,375,424  acked 22,373,376  errors 0  36001 events/s
+sent 22,556,672  acked 22,556,672  errors 0  36001 events/s
+sent 22,736,896  acked 22,736,896  errors 0  36001 events/s
+26/11/29 20:08:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 103743 milliseconds
+sent 22,917,120  acked 22,916,096  errors 0  36001 events/s
+sent 23,097,344  acked 23,097,344  errors 0  36001 events/s
+sent 23,278,592  acked 23,278,592  errors 0  36001 events/s
+sent 23,458,816  acked 23,458,816  errors 0  36001 events/s
+sent 23,639,040  acked 23,635,968  errors 0  36001 events/s
+sent 23,819,264  acked 23,818,240  errors 0  36001 events/s
+sent 24,000,512  acked 24,000,000  errors 0  36000 events/s
+sent 24,181,760  acked 24,181,010  errors 0  36001 events/s
+sent 24,361,984  acked 24,359,936  errors 0  36001 events/s
+26/11/29 20:08:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 101935 milliseconds
+sent 24,543,232  acked 24,542,208  errors 0  36001 events/s
+sent 24,723,456  acked 24,723,456  errors 0  36001 events/s
+sent 24,903,680  acked 24,902,656  errors 0  36001 events/s
+sent 25,083,904  acked 25,082,880  errors 0  36001 events/s
+sent 25,264,128  acked 25,264,128  errors 0  36001 events/s
+sent 25,444,352  acked 25,444,352  errors 0  36001 events/s
+sent 25,625,600  acked 25,624,576  errors 0  36001 events/s
+26/11/29 20:09:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 81388 milliseconds
+sent 25,805,824  acked 25,805,824  errors 0  36001 events/s
+sent 25,986,048  acked 25,986,048  errors 0  36001 events/s
+sent 26,166,272  acked 26,166,272  errors 0  36001 events/s
+sent 26,346,496  acked 26,345,608  errors 0  36001 events/s
+sent 26,526,720  acked 26,526,720  errors 0  36001 events/s
+sent 26,706,944  acked 26,705,920  errors 0  36001 events/s
+26/11/29 20:09:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 64449 milliseconds
+sent 26,888,192  acked 26,888,192  errors 0  36001 events/s
+sent 27,068,416  acked 27,068,416  errors 0  36001 events/s
+sent 27,247,616  acked 27,246,592  errors 0  35999 events/s
+sent 27,428,864  acked 27,428,864  errors 0  36000 events/s
+sent 27,609,088  acked 27,607,040  errors 0  36001 events/s
+sent 27,790,336  acked 27,790,336  errors 0  36001 events/s
+sent 27,970,560  acked 27,970,560  errors 0  36001 events/s
+sent 28,150,784  acked 28,150,784  errors 0  36001 events/s
+sent 28,331,008  acked 28,331,008  errors 0  36001 events/s
+sent 28,511,232  acked 28,510,208  errors 0  36001 events/s
+20:10:48 INFO batch 4 committed: in 1,999,993, accepted 1,999,993, quarantined 0, dedup 0 (217.5s)
+26/11/29 20:10:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 81195 milliseconds
+26/11/29 20:10:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 217891 milliseconds
+sent 28,691,456  acked 28,691,456  errors 0  36001 events/s
+sent 28,871,680  acked 28,870,656  errors 0  36001 events/s
+sent 29,051,904  acked 29,051,904  errors 0  36001 events/s
+sent 29,232,128  acked 29,231,104  errors 0  36001 events/s
+sent 29,412,352  acked 29,411,499  errors 0  36001 events/s
+sent 29,593,600  acked 29,592,576  errors 0  36001 events/s
+sent 29,773,824  acked 29,771,776  errors 0  36001 events/s
+sent 29,954,048  acked 29,953,024  errors 0  36000 events/s
+sent 30,135,296  acked 30,135,296  errors 0  36001 events/s
+sent 30,315,520  acked 30,314,496  errors 0  36001 events/s
+sent 30,495,744  acked 30,495,744  errors 0  36001 events/s
+sent 30,675,968  acked 30,674,944  errors 0  36000 events/s
+sent 30,857,216  acked 30,857,216  errors 0  36001 events/s
+sent 31,037,440  acked 31,036,416  errors 0  36001 events/s
+sent 31,217,664  acked 31,212,544  errors 0  36001 events/s
+sent 31,396,864  acked 31,395,851  errors 0  36000 events/s
+sent 31,578,112  acked 31,577,088  errors 0  36000 events/s
+sent 31,759,360  acked 31,759,360  errors 0  36001 events/s
+sent 31,939,584  acked 31,936,512  errors 0  36001 events/s
+sent 32,119,808  acked 32,119,808  errors 0  36001 events/s
+26/11/29 20:12:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 151389 milliseconds
+sent 32,300,032  acked 32,296,960  errors 0  36001 events/s
+sent 32,480,256  acked 32,480,256  errors 0  36001 events/s
+sent 32,660,480  acked 32,660,180  errors 0  36001 events/s
+sent 32,840,704  acked 32,839,680  errors 0  36001 events/s
+sent 33,020,928  acked 33,019,904  errors 0  36001 events/s
+sent 33,202,176  acked 33,202,176  errors 0  36001 events/s
+26/11/29 20:12:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 127783 milliseconds
+sent 33,382,400  acked 33,381,376  errors 0  36001 events/s
+sent 33,562,624  acked 33,562,624  errors 0  36001 events/s
+sent 33,742,848  acked 33,741,824  errors 0  36001 events/s
+sent 33,923,072  acked 33,923,072  errors 0  36001 events/s
+sent 34,103,296  acked 34,103,296  errors 0  36001 events/s
+sent 34,283,520  acked 34,283,520  errors 0  36001 events/s
+sent 34,463,744  acked 34,463,744  errors 0  36001 events/s
+sent 34,643,968  acked 34,642,944  errors 0  36000 events/s
+sent 34,825,216  acked 34,825,216  errors 0  36001 events/s
+sent 35,005,440  acked 35,004,416  errors 0  36001 events/s
+sent 35,185,664  acked 35,185,664  errors 0  36001 events/s
+sent 35,365,888  acked 35,365,888  errors 0  36001 events/s
+sent 35,546,112  acked 35,546,112  errors 0  36001 events/s
+26/11/29 20:14:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 91735 milliseconds
+sent 35,726,336  acked 35,726,029  errors 0  36001 events/s
+sent 35,906,560  acked 35,905,536  errors 0  36001 events/s
+sent 36,086,784  acked 36,086,784  errors 0  36001 events/s
+sent 36,268,032  acked 36,267,008  errors 0  36001 events/s
+sent 36,448,256  acked 36,448,256  errors 0  36001 events/s
+sent 36,628,480  acked 36,628,480  errors 0  36001 events/s
+sent 36,808,704  acked 36,808,704  errors 0  36001 events/s
+sent 36,988,928  acked 36,988,928  errors 0  36000 events/s
+26/11/29 20:14:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 104061 milliseconds
+sent 37,169,152  acked 37,168,128  errors 0  36001 events/s
+sent 37,349,376  acked 37,349,376  errors 0  36001 events/s
+sent 37,529,600  acked 37,528,971  errors 0  36001 events/s
+sent 37,709,824  acked 37,709,824  errors 0  36001 events/s
+sent 37,890,048  acked 37,889,036  errors 0  36001 events/s
+26/11/29 20:15:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 69064 milliseconds
+sent 38,070,272  acked 38,070,272  errors 0  36001 events/s
+sent 38,250,496  acked 38,249,472  errors 0  36000 events/s
+sent 38,431,744  acked 38,431,744  errors 0  36001 events/s
+sent 38,611,968  acked 38,611,968  errors 0  36001 events/s
+sent 38,792,192  acked 38,792,192  errors 0  36001 events/s
+sent 38,972,416  acked 38,971,392  errors 0  36001 events/s
+sent 39,153,664  acked 39,152,640  errors 0  36001 events/s
+sent 39,333,888  acked 39,332,864  errors 0  36000 events/s
+sent 39,515,136  acked 39,515,136  errors 0  36001 events/s
+sent 39,695,360  acked 39,695,360  errors 0  36001 events/s
+20:15:59 INFO batch 5 committed: in 1,999,993, accepted 1,999,993, quarantined 0, dedup 0 (310.5s)
+26/11/29 20:16:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 311129 milliseconds
+26/11/29 20:16:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 79535 milliseconds
+sent 39,875,584  acked 39,875,584  errors 0  36001 events/s
+sent 40,055,808  acked 40,055,808  errors 0  36001 events/s
+sent 40,236,032  acked 40,234,730  errors 0  35999 events/s
+sent 40,417,280  acked 40,417,280  errors 0  36000 events/s
+sent 40,598,528  acked 40,597,504  errors 0  36001 events/s
+sent 40,778,752  acked 40,778,752  errors 0  36001 events/s
+sent 40,958,976  acked 40,957,952  errors 0  36001 events/s
+sent 41,140,224  acked 41,140,224  errors 0  36000 events/s
+sent 41,321,472  acked 41,319,424  errors 0  36001 events/s
+sent 41,500,672  acked 41,500,000  errors 0  36000 events/s
+sent 41,681,920  acked 41,680,896  errors 0  36001 events/s
+sent 41,862,144  acked 41,861,120  errors 0  36000 events/s
+sent 42,043,392  acked 42,042,368  errors 0  36000 events/s
+sent 42,223,616  acked 42,222,724  errors 0  36000 events/s
+sent 42,404,864  acked 42,404,864  errors 0  36001 events/s
+sent 42,586,112  acked 42,586,112  errors 0  36000 events/s
+sent 42,767,360  acked 42,767,360  errors 0  36001 events/s
+sent 42,947,584  acked 42,946,560  errors 0  36000 events/s
+sent 43,128,832  acked 43,128,832  errors 0  36001 events/s
+26/11/29 20:17:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 141922 milliseconds
+sent 43,309,056  acked 43,309,056  errors 0  36001 events/s
+sent 43,489,280  acked 43,488,256  errors 0  36000 events/s
+sent 43,670,528  acked 43,669,504  errors 0  36001 events/s
+sent 43,850,752  acked 43,849,728  errors 0  36000 events/s
+sent 44,032,000  acked 44,032,000  errors 0  36001 events/s
+26/11/29 20:17:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 117968 milliseconds
+sent 44,212,224  acked 44,212,224  errors 0  36001 events/s
+sent 44,392,448  acked 44,392,448  errors 0  36001 events/s
+sent 44,572,672  acked 44,572,672  errors 0  36001 events/s
+sent 44,752,896  acked 44,752,896  errors 0  36000 events/s
+sent 44,933,120  acked 44,932,096  errors 0  36000 events/s
+sent 45,114,368  acked 45,113,344  errors 0  36000 events/s
+sent 45,295,616  acked 45,295,616  errors 0  36001 events/s
+sent 45,475,840  acked 45,475,840  errors 0  36001 events/s
+sent 45,656,064  acked 45,656,064  errors 0  36001 events/s
+sent 45,836,288  acked 45,834,240  errors 0  36001 events/s
+sent 46,016,512  acked 46,016,512  errors 0  36001 events/s
+sent 46,196,736  acked 46,196,736  errors 0  36001 events/s
+sent 46,376,960  acked 46,376,960  errors 0  36001 events/s
+26/11/29 20:19:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 93023 milliseconds
+sent 46,557,184  acked 46,557,184  errors 0  36001 events/s
+sent 46,737,408  acked 46,737,408  errors 0  36001 events/s
+sent 46,917,632  acked 46,917,632  errors 0  36001 events/s
+sent 47,097,856  acked 47,096,832  errors 0  36001 events/s
+sent 47,278,080  acked 47,278,080  errors 0  36000 events/s
+sent 47,458,304  acked 47,457,812  errors 0  36001 events/s
+sent 47,638,528  acked 47,638,528  errors 0  36000 events/s
+26/11/29 20:19:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 102776 milliseconds
+sent 47,818,752  acked 47,817,728  errors 0  36000 events/s
+sent 48,000,000  acked 48,000,000  errors 0  36001 events/s
+sent 48,180,224  acked 48,177,152  errors 0  36000 events/s
+sent 48,360,448  acked 48,359,424  errors 0  36000 events/s
+sent 48,540,672  acked 48,540,672  errors 0  36000 events/s
+sent 48,721,920  acked 48,721,920  errors 0  36001 events/s
+sent 48,902,144  acked 48,898,048  errors 0  36000 events/s
+26/11/29 20:20:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 67347 milliseconds
+sent 49,083,392  acked 49,083,392  errors 0  36000 events/s
+sent 49,264,640  acked 49,264,640  errors 0  36001 events/s
+sent 49,444,864  acked 49,444,864  errors 0  36001 events/s
+sent 49,625,088  acked 49,624,064  errors 0  36001 events/s
+sent 49,805,312  acked 49,804,288  errors 0  36000 events/s
+sent 49,986,560  acked 49,986,281  errors 0  36000 events/s
+sent 50,167,808  acked 50,167,808  errors 0  36000 events/s
+sent 50,348,032  acked 50,347,008  errors 0  36001 events/s
+sent 50,528,256  acked 50,528,256  errors 0  36000 events/s
+sent 50,709,504  acked 50,709,504  errors 0  36001 events/s
+20:21:05 INFO batch 6 committed: in 1,999,995, accepted 1,999,995, quarantined 0, dedup 0 (305.2s)
+26/11/29 20:21:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 84695 milliseconds
+26/11/29 20:21:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 305633 milliseconds
+sent 50,889,728  acked 50,888,704  errors 0  36001 events/s
+sent 51,069,952  acked 51,069,952  errors 0  36001 events/s
+sent 51,250,176  acked 51,249,152  errors 0  36000 events/s
+sent 51,431,424  acked 51,431,424  errors 0  36001 events/s
+sent 51,611,648  acked 51,610,624  errors 0  36001 events/s
+sent 51,791,872  acked 51,791,872  errors 0  36001 events/s
+sent 51,972,096  acked 51,972,096  errors 0  36001 events/s
+sent 52,152,320  acked 52,152,320  errors 0  36001 events/s
+sent 52,330,496  acked 52,330,180  errors 0  35999 events/s
+sent 52,513,792  acked 52,513,792  errors 0  36001 events/s
+sent 52,694,016  acked 52,694,016  errors 0  36000 events/s
+sent 52,874,240  acked 52,873,216  errors 0  36000 events/s
+sent 53,054,464  acked 53,054,464  errors 0  36001 events/s
+sent 53,234,688  acked 53,233,664  errors 0  36001 events/s
+sent 53,414,912  acked 53,413,888  errors 0  36001 events/s
+sent 53,595,136  acked 53,594,112  errors 0  36000 events/s
+sent 53,776,384  acked 53,775,360  errors 0  36001 events/s
+sent 53,956,608  acked 53,956,608  errors 0  36000 events/s
+sent 54,136,832  acked 54,135,808  errors 0  36000 events/s
+sent 54,317,056  acked 54,316,032  errors 0  36001 events/s
+sent 54,497,280  acked 54,497,280  errors 0  36000 events/s
+26/11/29 20:22:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 155231 milliseconds
+sent 54,677,504  acked 54,676,480  errors 0  36000 events/s
+sent 54,857,728  acked 54,856,704  errors 0  36001 events/s
+sent 55,037,952  acked 55,037,952  errors 0  36001 events/s
+sent 55,218,176  acked 55,218,176  errors 0  36001 events/s
+sent 55,398,400  acked 55,389,184  errors 0  36001 events/s
+26/11/29 20:23:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 130503 milliseconds
+sent 55,578,624  acked 55,578,624  errors 0  36001 events/s
+sent 55,756,800  acked 55,754,752  errors 0  35999 events/s
+sent 55,939,072  acked 55,938,048  errors 0  36001 events/s
+sent 56,119,296  acked 56,119,296  errors 0  36001 events/s
+sent 56,299,520  acked 56,299,520  errors 0  36001 events/s
+sent 56,479,744  acked 56,479,744  errors 0  36000 events/s
+sent 56,659,968  acked 56,658,944  errors 0  36001 events/s
+sent 56,840,192  acked 56,840,192  errors 0  36001 events/s
+sent 57,020,416  acked 57,020,416  errors 0  36000 events/s
+sent 57,200,640  acked 57,200,640  errors 0  36000 events/s
+sent 57,380,864  acked 57,380,864  errors 0  36000 events/s
+sent 57,561,088  acked 57,561,088  errors 0  36001 events/s
+sent 57,741,312  acked 57,740,288  errors 0  36001 events/s
+sent 57,921,536  acked 57,921,536  errors 0  36001 events/s
+26/11/29 20:24:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 94863 milliseconds
+sent 58,101,760  acked 58,101,760  errors 0  36001 events/s
+sent 58,281,984  acked 58,279,936  errors 0  36000 events/s
+sent 58,462,208  acked 58,462,208  errors 0  36000 events/s
+sent 58,642,432  acked 58,642,432  errors 0  36000 events/s
+sent 58,823,680  acked 58,823,680  errors 0  36001 events/s
+sent 59,003,904  acked 59,003,904  errors 0  36001 events/s
+sent 59,184,128  acked 59,184,128  errors 0  36001 events/s
+26/11/29 20:25:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 105700 milliseconds
+sent 59,364,352  acked 59,363,328  errors 0  36000 events/s
+sent 59,544,576  acked 59,543,552  errors 0  36000 events/s
+sent 59,725,824  acked 59,725,824  errors 0  36000 events/s
+sent 59,906,048  acked 59,906,048  errors 0  36000 events/s
+sent 60,086,272  acked 60,085,248  errors 0  36000 events/s
+sent 60,265,472  acked 60,263,424  errors 0  36000 events/s
+sent 60,446,720  acked 60,444,672  errors 0  36000 events/s
+26/11/29 20:25:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 73024 milliseconds
+sent 60,626,944  acked 60,626,944  errors 0  36000 events/s
+sent 60,807,168  acked 60,807,168  errors 0  36000 events/s
+sent 60,987,392  acked 60,986,368  errors 0  36000 events/s
+sent 61,168,640  acked 61,168,640  errors 0  36000 events/s
+sent 61,348,864  acked 61,348,864  errors 0  36000 events/s
+sent 61,530,112  acked 61,530,112  errors 0  36000 events/s
+sent 61,710,336  acked 61,710,336  errors 0  36000 events/s
+sent 61,890,560  acked 61,889,536  errors 0  36001 events/s
+sent 62,070,784  acked 62,070,784  errors 0  36000 events/s
+sent 62,251,008  acked 62,251,008  errors 0  36000 events/s
+20:26:26 INFO batch 7 committed: in 1,999,993, accepted 1,999,993, quarantined 0, dedup 0 (320.6s)
+26/11/29 20:26:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 320995 milliseconds
+26/11/29 20:26:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 84903 milliseconds
+sent 62,431,232  acked 62,431,232  errors 0  36000 events/s
+sent 62,611,456  acked 62,610,432  errors 0  36000 events/s
+sent 62,790,656  acked 62,789,650  errors 0  36000 events/s
+sent 62,971,904  acked 62,969,856  errors 0  36000 events/s
+sent 63,152,128  acked 63,150,924  errors 0  36000 events/s
+sent 63,332,352  acked 63,332,352  errors 0  36000 events/s
+sent 63,512,576  acked 63,512,576  errors 0  36000 events/s
+sent 63,692,800  acked 63,692,800  errors 0  36000 events/s
+sent 63,873,024  acked 63,870,976  errors 0  36000 events/s
+sent 64,053,248  acked 64,053,248  errors 0  36000 events/s
+sent 64,233,472  acked 64,232,448  errors 0  36000 events/s
+sent 64,413,696  acked 64,413,696  errors 0  36000 events/s
+sent 64,593,920  acked 64,592,896  errors 0  36000 events/s
+sent 64,774,144  acked 64,774,144  errors 0  36000 events/s
+sent 64,954,368  acked 64,953,344  errors 0  36000 events/s
+sent 65,135,616  acked 65,135,616  errors 0  36000 events/s
+sent 65,315,840  acked 65,314,816  errors 0  36000 events/s
+sent 65,496,064  acked 65,495,216  errors 0  36000 events/s
+{
+  "parquet": "data/raw/olx/events_head65502201.parquet",
+  "dataset_version": "fe33661113ee6314",
+  "replay_run_id": "sustained_30min-rate36000-r1-1796003844",
+  "start_row": 0,
+  "last_offsets": {
+  "0": 5468238,
+  "1": 5429698,
+  "10": 5448089,
+  "11": 5446652,
+  "2": 5509765,
+  "3": 5453239,
+  "4": 5459183,
+  "5": 5475500,
+  "6": 5441889,
+  "7": 5491499,
+  "8": 5470050,
+  "9": 5408387
+},
+  "first_offsets": {
+  "0": 0,
+  "1": 0,
+  "10": 0,
+  "11": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0
+},
+  "topic": "job-events",
+  "partitions": 12,
+  "dry_run": false,
+  "acks": "all",
+  "idempotence": true,
+  "compression": "lz4",
+  "linger_ms": 10,
+  "batch_size": 262144,
+  "rate_limit": 36000,
+  "sent": 65502201,
+  "acked": 65502201,
+  "errors": 0,
+  "first_error": null,
+  "interrupted": false,
+  "seconds": 1819.557,
+  "send_loop_seconds": 1819.552,
+  "events_per_sec": 35999,
+  "mb_per_sec": 8.3,
+  "payload_bytes": 15098163455,
+  "min_event_ts": 1581465600,
+  "max_event_ts": 1582675199,
+  "producer_metrics": {
+  "request-latency-avg": 23.65780014378145,
+  "record-retry-total": 0.0,
+  "compression-rate-avg": 0.18471178923006212,
+  "records-per-request-avg": 1006.0132616487455,
+  "request-latency-max": 369.0,
+  "batch-size-avg": 3588.7996425975284,
+  "record-send-rate": 35982.93655372229
+},
+  "java": "17.0.21.1",
+  "cpus": 8
+}
+26/11/29 20:28:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 149167 milliseconds
+26/11/29 20:28:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 118456 milliseconds
+26/11/29 20:29:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 80235 milliseconds
+26/11/29 20:29:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 94483 milliseconds
+26/11/29 20:30:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 62587 milliseconds
+26/11/29 20:31:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 74615 milliseconds
+20:31:15 INFO batch 8 committed: in 1,999,993, accepted 1,999,993, quarantined 0, dedup 0 (288.1s)
+26/11/29 20:31:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 288541 milliseconds
+26/11/29 20:32:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 110802 milliseconds
+26/11/29 20:32:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 84649 milliseconds
+26/11/29 20:33:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 79077 milliseconds
+26/11/29 20:34:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 92324 milliseconds
+26/11/29 20:34:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 66495 milliseconds
+20:35:32 INFO batch 9 committed: in 1,999,991, accepted 1,999,991, quarantined 0, dedup 0 (256.9s)
+26/11/29 20:35:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 257348 milliseconds
+26/11/29 20:35:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 81428 milliseconds
+26/11/29 20:37:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 142051 milliseconds
+26/11/29 20:37:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 110765 milliseconds
+26/11/29 20:38:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 87101 milliseconds
+26/11/29 20:38:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 82674 milliseconds
+26/11/29 20:39:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 62554 milliseconds
+26/11/29 20:40:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 100960 milliseconds
+20:40:27 INFO batch 10 committed: in 1,999,991, accepted 1,999,991, quarantined 0, dedup 0 (295.0s)
+26/11/29 20:40:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 295377 milliseconds
+26/11/29 20:41:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 137871 milliseconds
+26/11/29 20:42:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 106593 milliseconds
+26/11/29 20:43:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 79944 milliseconds
+26/11/29 20:43:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 84939 milliseconds
+26/11/29 20:44:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 66000 milliseconds
+26/11/29 20:45:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 89679 milliseconds
+20:45:11 INFO batch 11 committed: in 1,999,991, accepted 1,999,991, quarantined 0, dedup 0 (282.9s)
+26/11/29 20:45:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 283351 milliseconds
+26/11/29 20:46:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 138323 milliseconds
+26/11/29 20:47:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 112894 milliseconds
+26/11/29 20:50:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 205859 milliseconds
+26/11/29 20:53:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 379148 milliseconds
+26/11/29 20:56:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 387552 milliseconds
+26/11/29 21:01:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 496226 milliseconds
+21:01:41 INFO batch 12 committed: in 1,999,991, accepted 1,999,991, quarantined 0, dedup 0 (989.3s)
+26/11/29 21:01:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 990744 milliseconds
+26/11/29 21:06:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 606406 milliseconds
+26/11/30 01:22:27 WARN BlockManager: Putting block rdd_2233_4 failed due to exception org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-9 could be determined.
+26/11/30 01:22:27 WARN BlockManager: Putting block rdd_2233_2 failed due to exception org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-4 could be determined.
+26/11/30 01:22:27 WARN BlockManager: Putting block rdd_2233_7 failed due to exception org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-3 could be determined.
+26/11/30 01:22:27 WARN BlockManager: Putting block rdd_2233_3 failed due to exception org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-8 could be determined.
+26/11/30 01:22:27 WARN BlockManager: Putting block rdd_2233_6 failed due to exception org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-2 could be determined.
+26/11/30 01:22:27 WARN BlockManager: Block rdd_2233_2 could not be removed as it was not found on disk or in memory
+26/11/30 01:22:27 WARN BlockManager: Block rdd_2233_3 could not be removed as it was not found on disk or in memory
+26/11/30 01:22:27 WARN BlockManager: Block rdd_2233_4 could not be removed as it was not found on disk or in memory
+26/11/30 01:22:27 WARN BlockManager: Block rdd_2233_7 could not be removed as it was not found on disk or in memory
+26/11/30 01:22:27 WARN BlockManager: Block rdd_2233_6 could not be removed as it was not found on disk or in memory
+26/11/30 01:22:27 ERROR Executor: Exception in task 7.0 in stage 433.0 (TID 3390)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-3 could be determined
+26/11/30 01:22:27 ERROR Executor: Exception in task 3.0 in stage 433.0 (TID 3386)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-8 could be determined
+26/11/30 01:22:27 ERROR Executor: Exception in task 4.0 in stage 433.0 (TID 3387)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-9 could be determined
+26/11/30 01:22:27 ERROR Executor: Exception in task 6.0 in stage 433.0 (TID 3389)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-2 could be determined
+26/11/30 01:22:27 ERROR Executor: Exception in task 2.0 in stage 433.0 (TID 3385)
+org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-4 could be determined
+26/11/30 01:22:36 WARN TaskSetManager: Lost task 7.0 in stage 433.0 (TID 3390) (172.21.19.36 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-3 could be determined
+
+26/11/30 01:22:36 ERROR TaskSetManager: Task 7 in stage 433.0 failed 1 times; aborting job
+26/11/30 01:22:36 WARN TaskSetManager: Lost task 2.0 in stage 433.0 (TID 3385) (172.21.19.36 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-4 could be determined
+
+26/11/30 01:22:36 WARN TaskSetManager: Lost task 4.0 in stage 433.0 (TID 3387) (172.21.19.36 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-9 could be determined
+
+26/11/30 01:22:36 WARN TaskSetManager: Lost task 3.0 in stage 433.0 (TID 3386) (172.21.19.36 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-8 could be determined
+
+26/11/30 01:22:36 WARN TaskSetManager: Lost task 6.0 in stage 433.0 (TID 3389) (172.21.19.36 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-2 could be determined
+
+26/11/30 01:22:45 ERROR MicroBatchExecution: Query bronze [id = ca1b046d-e323-43ea-ae2d-355c2b76b3f5, runId = a4f41067-45fc-498f-94b1-63bd9a01938c] terminated with error
+org.apache.spark.sql.execution.streaming.sources.ForeachBatchUserFuncException: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/streaming/sink.py", line 300, in __call__
+    F.count(F.lit(1)).alias("n")).collect()
+                                  ^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/errors/exceptions/captured.py", line 282, in deco
+    return f(*a, **kw)
+           ^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o74068.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 7 in stage 433.0 failed 1 times, most recent failure: Lost task 7.0 in stage 433.0 (TID 3390) (172.21.19.36 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-3 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:2935)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2935)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2927)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2927)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1295)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1295)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1295)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3207)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3141)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3130)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1009)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2484)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2505)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2524)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2549)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2057)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2234)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2232)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2232)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2054)
+	at jdk.internal.reflect.GeneratedMethodAccessor200.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy45.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:879)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:394)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:364)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch(TriggerExecutor.scala:39)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:37)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:70)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:82)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:337)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:311)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:226)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-3 could be determined
+
+ SQLSTATE: 39000
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:60)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:879)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:394)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:364)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch(TriggerExecutor.scala:39)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:37)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:70)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:82)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:337)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:311)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:226)
+Caused by: py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/clientserver.py", line 644, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/sql/utils.py", line 165, in call
+    raise e
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/sql/utils.py", line 162, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/streaming/sink.py", line 300, in __call__
+    F.count(F.lit(1)).alias("n")).collect()
+                                  ^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/errors/exceptions/captured.py", line 282, in deco
+    return f(*a, **kw)
+           ^^^^^^^^^^^
+  File "/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o74068.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 7 in stage 433.0 failed 1 times, most recent failure: Lost task 7.0 in stage 433.0 (TID 3390) (172.21.19.36 executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-3 could be determined
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:2935)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2935)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2927)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2927)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1295)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1295)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1295)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3207)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3141)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3130)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1009)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2484)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2505)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2524)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2549)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1057)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:417)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1056)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:462)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2057)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2234)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+	at org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2232)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+	at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2232)
+	at org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2054)
+	at jdk.internal.reflect.GeneratedMethodAccessor200.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:246)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy45.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:879)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:394)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:364)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch(TriggerExecutor.scala:39)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:37)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:70)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:82)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:337)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:311)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:226)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition job-events-3 could be determined
+
+
+	at py4j.Protocol.getReturnValue(Protocol.java:476)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:108)
+	at jdk.proxy3/jdk.proxy3.$Proxy45.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	... 34 more
+26/11/30 01:22:47 ERROR FileFormatWriter: Aborting job cf7ab100-538d-4f0f-9463-2aafd3bb188f.
+java.lang.InterruptedException
+	at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1048)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:243)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:255)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:104)
+	at org.apache.spark.util.ThreadUtils$.awaitReady(ThreadUtils.scala:374)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:998)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2484)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.$anonfun$executeWrite$1(FileFormatWriter.scala:240)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.writeAndCommit(FileFormatWriter.scala:270)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeWrite(FileFormatWriter.scala:211)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.write(FileFormatWriter.scala:192)
+	at org.apache.spark.sql.execution.streaming.FileStreamSink.addBatch(FileStreamSink.scala:176)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:879)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:394)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:364)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch(TriggerExecutor.scala:39)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:37)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:70)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:82)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:337)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:311)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:226)
+26/11/30 01:22:47 ERROR FileFormatWriter: Aborting job b18ca8bf-4826-408e-aa13-7aa1d8be3bd5.
+java.lang.InterruptedException
+	at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1048)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:243)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:255)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:104)
+	at org.apache.spark.util.ThreadUtils$.awaitReady(ThreadUtils.scala:374)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:998)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2484)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.$anonfun$executeWrite$1(FileFormatWriter.scala:240)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.writeAndCommit(FileFormatWriter.scala:270)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeWrite(FileFormatWriter.scala:211)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.write(FileFormatWriter.scala:192)
+	at org.apache.spark.sql.execution.streaming.FileStreamSink.addBatch(FileStreamSink.scala:176)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:879)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:876)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:394)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.ProgressContext.reportTimeTaken(ProgressReporter.scala:186)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:364)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch(TriggerExecutor.scala:39)
+	at org.apache.spark.sql.execution.streaming.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:37)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:70)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:82)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:344)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:337)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:311)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:226)
+26/11/30 01:22:48 WARN DAGScheduler: Failed to cancel job group ac9beef5-b472-47b0-bf43-8fd36d46f99e. Cannot find active jobs for it.
+26/11/30 01:22:48 WARN DAGScheduler: Failed to cancel job group 47da2fb9-7c49-4434-a452-1a0c2452c882. Cannot find active jobs for it.
+26/11/30 01:22:48 WARN TaskSetManager: Lost task 7.0 in stage 431.0 (TID 3398) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 147 cancelled Query job_popularity [id = 7edad5df-f4d7-4f5b-a4ef-ec25b3e44d9c, runId = ac9beef5-b472-47b0-bf43-8fd36d46f99e] was stopped SQLSTATE: XXKDA)
+26/11/30 01:22:48 WARN TaskSetManager: Lost task 4.0 in stage 431.0 (TID 3395) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 147 cancelled Query job_popularity [id = 7edad5df-f4d7-4f5b-a4ef-ec25b3e44d9c, runId = ac9beef5-b472-47b0-bf43-8fd36d46f99e] was stopped SQLSTATE: XXKDA)
+26/11/30 01:22:48 WARN TaskSetManager: Lost task 2.0 in stage 431.0 (TID 3393) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 147 cancelled Query job_popularity [id = 7edad5df-f4d7-4f5b-a4ef-ec25b3e44d9c, runId = ac9beef5-b472-47b0-bf43-8fd36d46f99e] was stopped SQLSTATE: XXKDA)
+26/11/30 01:22:48 WARN TaskSetManager: Lost task 6.0 in stage 431.0 (TID 3397) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 147 cancelled Query job_popularity [id = 7edad5df-f4d7-4f5b-a4ef-ec25b3e44d9c, runId = ac9beef5-b472-47b0-bf43-8fd36d46f99e] was stopped SQLSTATE: XXKDA)
+26/11/30 01:22:48 WARN TaskSetManager: Lost task 3.0 in stage 431.0 (TID 3394) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 147 cancelled Query job_popularity [id = 7edad5df-f4d7-4f5b-a4ef-ec25b3e44d9c, runId = ac9beef5-b472-47b0-bf43-8fd36d46f99e] was stopped SQLSTATE: XXKDA)
+26/11/30 01:22:48 WARN TaskSetManager: Lost task 5.0 in stage 431.0 (TID 3396) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 147 cancelled Query job_popularity [id = 7edad5df-f4d7-4f5b-a4ef-ec25b3e44d9c, runId = ac9beef5-b472-47b0-bf43-8fd36d46f99e] was stopped SQLSTATE: XXKDA)
+26/11/30 01:22:48 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-55aa9528-a814-42dc-8bc3-87ad9867c288/05/temp_shuffle_32f38a8e-068f-4c42-a33b-8dcd0cd60e9b
+26/11/30 01:22:48 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-55aa9528-a814-42dc-8bc3-87ad9867c288/2b/temp_shuffle_32d76ff9-8722-4af9-9a70-478a4d660a13
+26/11/30 01:22:48 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-55aa9528-a814-42dc-8bc3-87ad9867c288/23/temp_shuffle_bed13879-d7b4-4f01-8edc-280b0731f13d
+26/11/30 01:22:48 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-55aa9528-a814-42dc-8bc3-87ad9867c288/1a/temp_shuffle_1ec75a5a-a0fb-4ff7-b9b9-afc1a0e3a705
+26/11/30 01:22:48 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-55aa9528-a814-42dc-8bc3-87ad9867c288/2d/temp_shuffle_b98f4bbc-791a-480b-add0-a0acbae5c226
+26/11/30 01:22:48 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-55aa9528-a814-42dc-8bc3-87ad9867c288/27/temp_shuffle_f1ca2b4f-1339-4797-898c-4754bb3cf79f
+26/11/30 01:22:48 WARN DiskBlockObjectWriter: Error deleting /private/var/folders/zj/8fnl8j6j7s73tqw99r9fl2r00000gn/T/blockmgr-55aa9528-a814-42dc-8bc3-87ad9867c288/0f/temp_shuffle_efa41082-0d2e-403b-b156-03ae652d9b73
+26/11/30 01:22:48 WARN TaskSetManager: Lost task 0.0 in stage 435.0 (TID 3399) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 149 cancelled Query user_activity [id = a273bf73-f654-420e-b33e-1b147deb86e1, runId = 47da2fb9-7c49-4434-a452-1a0c2452c882] was stopped SQLSTATE: XXKDA)
+26/11/30 01:22:49 WARN TaskSetManager: Lost task 1.0 in stage 431.0 (TID 3392) (172.21.19.36 executor driver): TaskKilled (Stage cancelled: [SPARK_JOB_CANCELLED] Job 147 cancelled Query job_popularity [id = 7edad5df-f4d7-4f5b-a4ef-ec25b3e44d9c, runId = ac9beef5-b472-47b0-bf43-8fd36d46f99e] was stopped SQLSTATE: XXKDA)
+01:22:54 INFO stream sustained_30min-rate36000-r1-1796003844: incomplete, 20,822,197 accepted, lag {'p50': 1453463, 'p95': 3155641, 'p99': 3178763, 'max': 3187095, 'min': 18814, 'mean': 1527057.7}
+INCOMPLETE: run sustained_30min-rate36000-r1-1796003844 timed out after 7200.0s before expected offsets were committed
+stream run FAILED/INCOMPLETE
+26/11/30 01:22:58 WARN StateStore: Error running maintenance thread
+java.lang.IllegalStateException: SparkEnv not active, cannot do maintenance on StateStores
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.doMaintenance(StateStore.scala:971)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$startMaintenanceIfNeeded$1(StateStore.scala:945)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$MaintenanceTask$$anon$1.run(StateStore.scala:746)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)

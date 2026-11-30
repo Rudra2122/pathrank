@@ -11,7 +11,14 @@ Write lifecycle for micro-batch B of run R:
      no duplicate). Different offsets = the checkpoint was deleted or another writer owns this run:
      raise CommitConflict instead of silently overwriting.
   2. validate -> accepted / quarantined; drop duplicate event_ids within the batch and against
-     already-committed bronze whose event-time range overlaps [batch_min_ts - horizon, batch_max_ts]
+     already-committed bronze rows with the SAME event times as this batch's rows. A duplicate carries
+     its original event time (event_id is derived from the source row), so this is exact for
+     duplicates of any age, and the work per batch depends on the batch, not on how long the run
+     has been going: only manifests whose [ts_min, ts_max] contains one of the batch's event
+     seconds are read. (v2.0 read everything in [batch_min_ts - 2 days, batch_max_ts], which on a
+     time-ordered replay is the whole run so far: dedup went from 1-5 s to 37 s per batch over a
+     sustained run on the M3.) dedup_horizon_s > 0 widens each second by that much, for producers
+     that re-stamp event time.
   3. write bronze + quarantine into a fresh attempt=<uuid> directory (never overwritten)
   4. write the manifest with an exclusive create (os.link locally; Hadoop create(overwrite=false) on
      S3A, see the caveat in ADR-003). Readers only read attempt directories a manifest names, so a
@@ -38,6 +45,7 @@ lag_hist; the manifest write itself is the remainder of write_s) so a micro-batc
 """
 from __future__ import annotations
 
+import bisect
 import json
 import os
 import time
@@ -117,6 +125,18 @@ class CpuSampler:
                 "external_cpu_pct": round(max(host - pipe, 0.0), 1), "cpus": self.n}
 
 
+_MANIFESTS: dict[tuple, dict] = {}
+MAX_TS_POINTS = 20_000          # distinct event seconds in one batch beyond which dedup prunes by range only
+CACHED_HORIZON_S = 2 * 86400    # dedup_state=cached keeps this much event time when dedup_horizon_s is 0
+
+
+def _cached_manifest(key: tuple, read) -> dict:
+    m = _MANIFESTS.get(key)
+    if m is None:
+        m = _MANIFESTS[key] = json.loads(read())
+    return m
+
+
 class CommitStore:
     """Manifest files with exclusive-create semantics. file:// or plain paths: os.link (atomic, fails
     if the target exists). Anything else (s3a://): Hadoop FileSystem.create(overwrite=false)."""
@@ -183,6 +203,10 @@ class CommitStore:
         return True
 
     def list(self, run_id: str | None = None) -> list[dict]:
+        """All manifests (of one run). Manifests are write-once, so each file is parsed once per process
+        and cached by (path, size, mtime): listing stays one directory/LIST call, but the per-batch cost
+        no longer includes re-opening every earlier manifest (on S3A that was one GET per manifest per
+        call, and the stream's benchmark loop calls this every second)."""
         out = []
         if self.local:
             if not self.local_root.exists():
@@ -190,7 +214,8 @@ class CommitStore:
             dirs = [self.local_root / f"run_id={run_id}"] if run_id else sorted(self.local_root.glob("run_id=*"))
             for d in dirs:
                 for f in sorted(d.glob("*.json")) if d.exists() else []:
-                    out.append(json.loads(f.read_text()))
+                    st = f.stat()
+                    out.append(_cached_manifest((str(f), st.st_size, st.st_mtime_ns), f.read_text))
             return out
         jvm, fs = self._hfs()
         root = jvm.org.apache.hadoop.fs.Path(self.root)
@@ -198,32 +223,58 @@ class CommitStore:
             return []
         for st in fs.globStatus(jvm.org.apache.hadoop.fs.Path(
                 f"{self.root}/run_id={run_id or '*'}/*.json")) or []:
-            s = fs.open(st.getPath())
-            try:
-                out.append(json.loads(jvm.org.apache.commons.io.IOUtils.toString(s, "UTF-8")))
-            finally:
-                s.close()
+            path = st.getPath()
+
+            def _read(path=path):
+                s = fs.open(path)
+                try:
+                    return jvm.org.apache.commons.io.IOUtils.toString(s, "UTF-8")
+                finally:
+                    s.close()
+            out.append(_cached_manifest((path.toString(), st.getLen(), st.getModificationTime()), _read))
         return sorted(out, key=lambda m: (m["run_id"], m["batch_id"]))
 
 
-def read_committed(spark, root_uri: str, table: str = "bronze", run_id: str | None = None,
-                   ts_range: tuple[int, int] | None = None):
-    """Only data that a manifest names. ts_range prunes manifests by their recorded event-time range."""
-    manifests = CommitStore(root_uri, spark).list(run_id)
+def _overlaps(points: list[int], lo: int, hi: int, slack: int) -> bool:
+    """True if some point p (sorted) has [p - slack, p + slack] overlapping [lo, hi]."""
+    i = bisect.bisect_left(points, lo - slack)
+    return i < len(points) and points[i] <= hi + slack
+
+
+def committed_dirs(spark, root_uri: str, table: str = "bronze", run_id: str | None = None,
+                   ts_range: tuple[int, int] | None = None, ts_points: list[int] | None = None,
+                   slack_s: int = 0) -> list[str]:
+    """Data directories named by manifests. ts_range prunes manifests by their recorded event-time
+    range; ts_points (sorted distinct event seconds) keeps only manifests containing one of them
+    (+/- slack_s)."""
     dirs = []
-    for m in manifests:
+    for m in CommitStore(root_uri, spark).list(run_id):
         if m.get("format") != "pathrank-commit/1":
             continue
         t = m["tables"].get(table)
         if not t or not t["rows"]:
             continue
-        if ts_range and m.get("ts_min") is not None and (m["ts_max"] < ts_range[0] or m["ts_min"] > ts_range[1]):
-            continue
+        if m.get("ts_min") is not None:
+            if ts_range and (m["ts_max"] < ts_range[0] or m["ts_min"] > ts_range[1]):
+                continue
+            if ts_points is not None and not _overlaps(ts_points, m["ts_min"], m["ts_max"], slack_s):
+                continue
         dirs.append(t["path"])
+    return dirs
+
+
+def read_dirs(spark, dirs: list[str], table: str = "bronze"):
     ddl = BRONZE_DDL if table == "bronze" else PARTIAL_DDL.get(table, QUAR_DDL)
     if not dirs:
         return spark.createDataFrame([], ddl)
     return spark.read.schema(ddl).parquet(*dirs)
+
+
+def read_committed(spark, root_uri: str, table: str = "bronze", run_id: str | None = None,
+                   ts_range: tuple[int, int] | None = None, ts_points: list[int] | None = None,
+                   slack_s: int = 0):
+    """Only data that a manifest names (see committed_dirs for the pruning)."""
+    return read_dirs(spark, committed_dirs(spark, root_uri, table, run_id, ts_range, ts_points, slack_s), table)
 
 
 def offsets_equal(a: dict, b: dict) -> bool:
@@ -272,6 +323,7 @@ class LakeSink:
         # Opt-in: in the dev container it was NOT faster than re-reading (local Parquet id column is
         # cheap); whether it helps on MinIO is what benchmarks/configs/dedup_state_kafka.yaml measures.
         self.cached = dedup_state == "cached"
+        self.cache_horizon = dedup_horizon_s or CACHED_HORIZON_S
         self._seen = None
         self._seen_max_ts = None
 
@@ -327,19 +379,24 @@ class LakeSink:
             rng = first.agg(F.min("ts"), F.max("ts")).first()
             ts_min, ts_max = (int(rng[0]), int(rng[1])) if rng[0] is not None else (None, None)
             # across batches/runs: anti-join recently committed ids (cached state; see __init__)
+            dedup_dirs_read = None
             if ts_min is not None and self.cached:
                 if self._seen is None:
                     # load EVERYTHING committed from (ts_min - horizon) onward, not just up to this batch's
                     # ts_max: a previous run may have committed events with later timestamps, and later
                     # batches only consult this cache (that bug let 4,000 duplicates through in
                     # test_cached_dedup_new_run_after_lost_checkpoint)
-                    self._seen = (read_committed(spark, self.root, "bronze", ts_range=(ts_min - self.horizon, 2**62))
+                    self._seen = (read_committed(spark, self.root, "bronze", ts_range=(ts_min - self.cache_horizon, 2**62))
                                   .select("event_id", "ts").localCheckpoint(eager=True))
                 accepted = first.join(self._seen.select("event_id"), "event_id", "left_anti")
             elif ts_min is not None:
-                seen = read_committed(spark, self.root, "bronze",
-                                      ts_range=(ts_min - self.horizon, ts_max)).select("event_id")
-                accepted = first.join(seen, "event_id", "left_anti")
+                secs = [int(r[0]) for r in first.select("ts").distinct().limit(MAX_TS_POINTS + 1).collect()]
+                pts = sorted(secs) if len(secs) <= MAX_TS_POINTS else None     # very wide batch: range only
+                dirs = committed_dirs(spark, self.root, "bronze", ts_range=(ts_min - self.horizon, ts_max + self.horizon),
+                                      ts_points=pts, slack_s=self.horizon)
+                dedup_dirs_read = len(dirs)
+                seen = read_dirs(spark, dirs).where(F.col("ts").between(ts_min - self.horizon, ts_max + self.horizon))
+                accepted = first.join(seen.select("event_id"), "event_id", "left_anti")
             else:
                 accepted = first
             accepted = accepted.select(*BRONZE_COLS).persist()
@@ -402,6 +459,7 @@ class LakeSink:
                 "tables": {"bronze": {"path": bronze_p, "rows": n_acc},
                            "quarantine": {"path": quar_p if n_quar else None, "rows": n_quar}, **partial_tables},
                 "stage_ms": stage, "cpu": cpu, "injected_slow_write_ms": slow,
+                "dedup_manifests_read": dedup_dirs_read,
             }
             _fault("before_commit", batch_id)
             manifest["commit_ms"] = int(time.time() * 1000)
@@ -415,7 +473,7 @@ class LakeSink:
                 return
             _fault("after_commit", batch_id)
             if self.cached and ts_max is not None:  # extend + trim the state only after a successful commit
-                lo = max(ts_max, self._seen_max_ts or ts_max) - self.horizon
+                lo = max(ts_max, self._seen_max_ts or ts_max) - self.cache_horizon
                 old = self._seen
                 self._seen = (old.unionByName(accepted.select("event_id", "ts")).where(F.col("ts") >= lo)
                               .localCheckpoint(eager=True))           # truncate lineage every batch
@@ -481,8 +539,40 @@ def summarize(spark, root_uri: str, run_id: str, meta: dict | None = None) -> di
             "accepted_per_s_in_sink_window": round(tot.get("accepted", 0) / sink_window) if sink_window > 0 else None,
             "stage_ms_total": dict(stages),
             "stage_share": {k: round(v / max(sum(stages.values()), 1), 3) for k, v in stages.items()},
+            "lake_root": root_uri,
+            # compact copy of each manifest (percentiles instead of the exact per-ms histogram), so the
+            # console can still show a run after its lake is gone (`make stream-down` wipes MinIO)
             "per_batch": [{"batch_id": m["batch_id"], **m["counts"], "stage_ms": m.get("stage_ms", {}), "write_s": round(
-                (m["durable_ms"] - m["started_ms"]) / 1000, 3), "commit_ms": m["commit_ms"]} for m in ms]}
+                (m["durable_ms"] - m["started_ms"]) / 1000, 3), "commit_ms": m["commit_ms"],
+                "started_ms": m["started_ms"], "durable_ms": m["durable_ms"], "cpu": m.get("cpu", {}),
+                "reject_reasons": m.get("reject_reasons", {}),
+                "lag_pct_ms": percentiles(Counter({int(k): v for k, v in m.get("lag_hist_ms", {}).items()}),
+                                          (0.5, 0.9, 0.95, 0.99))} for m in ms]}
+
+
+def offset_loss(committed: dict, expected_last: dict | None, expected_first: dict | None = None,
+                idle: bool = False) -> dict:
+    """Offsets the producer had acked that this run can never read.
+
+    - start gap: the first committed offset of a partition is above the producer's first acked offset
+      (retention deleted the head of the log before the stream got there). Spark's failOnDataLoss
+      does not see this on a fresh checkpoint: startingOffsets=earliest silently starts at whatever
+      is still on the broker.
+    - idle short: the stream is idle (no data available on the broker) but a partition is still
+      below the producer's last acked offset, so those records are gone.
+    """
+    loss = {}
+    for p, first in (expected_first or {}).items():
+        c = committed.get(str(p))
+        if c is not None and c[0] > int(first):
+            loss[str(p)] = {"kind": "start_gap", "missing": [int(first), c[0] - 1]}
+    if idle:
+        for p, last in (expected_last or {}).items():
+            c = committed.get(str(p))
+            if str(p) not in loss and (c is None or c[1] < int(last)):
+                loss[str(p)] = {"kind": "never_readable", "committed_last": c[1] if c else None,
+                                "expected_last": int(last)}
+    return loss
 
 
 def offsets_complete(committed: dict, expected: dict) -> bool:

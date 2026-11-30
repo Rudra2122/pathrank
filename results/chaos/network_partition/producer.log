@@ -2,21 +2,21 @@ SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
 topic job-events-network_partition exists with 12 partitions
-dataset_version e13a4d3344ddc3de, replay_run_id chaos-network_partition-1795899196, start_row 0
-waiting for results/streaming/stream.chaos-network_partition-1795899196.ready
-sent 201,728  acked 201,401  errors 0  40185 events/s
-sent 402,432  acked 400,384  errors 0  40087 events/s
-sent 603,136  acked 574,336  errors 0  40045 events/s
-sent 803,840  acked 740,040  errors 0  40020 events/s
-sent 1,004,544  acked 740,040  errors 0  40037 events/s
-sent 1,204,224  acked 740,040  errors 0  40011 events/s
-sent 1,404,928  acked 1,213,295  errors 0  40021 events/s
-sent 1,605,632  acked 1,356,964  errors 0  40017 events/s
-sent 1,806,336  acked 1,500,318  errors 0  40017 events/s
+dataset_version e13a4d3344ddc3de, replay_run_id chaos-network_partition-1795901941, start_row 0
+waiting for results/streaming/stream.chaos-network_partition-1795901941.ready
+sent 200,704  acked 197,690  errors 0  40138 events/s
+sent 401,408  acked 400,384  errors 0  40090 events/s
+sent 600,064  acked 510,542  errors 0  39884 events/s
+sent 802,816  acked 704,356  errors 0  40036 events/s
+sent 1,003,520  acked 704,356  errors 0  40028 events/s
+sent 1,204,224  acked 1,001,959  errors 0  40020 events/s
+sent 1,404,928  acked 1,123,446  errors 0  40024 events/s
+sent 1,605,632  acked 1,244,741  errors 0  40018 events/s
+sent 1,806,336  acked 1,366,102  errors 0  40015 events/s
 {
   "parquet": "data/chaos/events.parquet",
   "dataset_version": "e13a4d3344ddc3de",
-  "replay_run_id": "chaos-network_partition-1795899196",
+  "replay_run_id": "chaos-network_partition-1795901941",
   "start_row": 0,
   "last_offsets": {
   "0": 147236,
@@ -46,21 +46,21 @@ sent 1,806,336  acked 1,500,318  errors 0  40017 events/s
   "errors": 0,
   "first_error": null,
   "interrupted": false,
-  "seconds": 50.011,
+  "seconds": 50.06,
   "send_loop_seconds": 50.004,
-  "events_per_sec": 39991,
-  "mb_per_sec": 8.89,
+  "events_per_sec": 39952,
+  "mb_per_sec": 8.88,
   "payload_bytes": 444626750,
   "min_event_ts": 1581465600,
   "max_event_ts": 1582675199,
   "producer_metrics": {
-  "request-latency-avg": 90.84702549575071,
-  "record-retry-total": 4071.0,
-  "compression-rate-avg": 0.17197481913645746,
-  "records-per-request-avg": 453.6149841557266,
-  "request-latency-max": 12880.0,
-  "batch-size-avg": 6020.405722727626,
-  "record-send-rate": 40437.267958030665
+  "request-latency-avg": 81.22700886037275,
+  "record-retry-total": 8908.0,
+  "compression-rate-avg": 0.1745924888709976,
+  "records-per-request-avg": 251.52222361337172,
+  "request-latency-max": 8271.0,
+  "batch-size-avg": 5819.079934259675,
+  "record-send-rate": 40526.689529957635
 },
   "java": "17.0.21.1",
   "cpus": 8

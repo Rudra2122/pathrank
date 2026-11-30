@@ -1,9 +1,14 @@
 """LLM backends for the notification agent.
 
-provider=auto picks Anthropic if ANTHROPIC_API_KEY is set, else OpenAI if OPENAI_API_KEY is set,
-else a deterministic template so the agent graph, guardrails and eval all run offline (CI, no key).
-provider=anthropic | openai forces one (and fails loudly if its key is missing).
-Both real backends use the same prompts, so their eval numbers are comparable."""
+provider=auto picks Anthropic if ANTHROPIC_API_KEY is set, else OpenAI if OPENAI_API_KEY is set, else
+NVIDIA's hosted endpoints (build.nvidia.com, OpenAI-compatible) if NVIDIA_API_KEY is set, else a
+deterministic template so the agent graph, guardrails and eval all run offline (CI, no key).
+provider=anthropic | openai | nvidia_nim forces one (and fails loudly if its key is missing).
+All real backends use the same prompts, so their eval numbers are comparable.
+
+nvidia_nim: set NVIDIA_API_KEY and NVIDIA_MODEL (the exact model id from the model page's "Python"
+tab on build.nvidia.com, e.g. a Nemotron model). Keys are read from the environment only; nothing
+is written to disk or logs."""
 from __future__ import annotations
 
 import json
@@ -96,8 +101,16 @@ class AnthropicLLM:
         return _overall(self._json(judge_prompt(profile, recs, msg)))
 
 
+def rephrase_prompt(text: str, table: list[dict]) -> str:
+    return ("Rewrite this incident explanation for an on-call engineer in 2-4 plain sentences. Use ONLY "
+            "numbers that appear in the evidence table, keep the hedging (it is a hypothesis, not a proven "
+            "root cause), add nothing new.\n"
+            f"Explanation: {text}\nEvidence table: {json.dumps(table, default=str)}\nReturn the rewritten text only.")
+
+
 class OpenAILLM:
     name = "openai"
+    json_mode = True
 
     def __init__(self, model: str, client=None):
         if client is None:
@@ -106,17 +119,25 @@ class OpenAILLM:
         self.client = client
         self.model = model
 
-    def _json(self, prompt: str) -> dict:
+    def _chat(self, prompt: str, json_mode: bool) -> str:
         r = self.client.chat.completions.create(
             model=self.model, max_tokens=600, temperature=0,
-            response_format={"type": "json_object"},          # JSON mode: the reply is a JSON object
+            **({"response_format": {"type": "json_object"}} if json_mode else {}),
             messages=[{"role": "user", "content": prompt}])
         usage = getattr(r, "usage", None)
         if usage is not None:
             ew.log(metrics={"input_tokens": float(getattr(usage, "prompt_tokens", 0) or 0),
                             "output_tokens": float(getattr(usage, "completion_tokens", 0) or 0)},
                    metadata={"model": self.model, "provider": self.name})
-        return _extract_json(r.choices[0].message.content if r.choices else "")
+        return (r.choices[0].message.content or "") if r.choices else ""
+
+    def rephrase(self, text: str, table: list[dict]) -> str:
+        """Investigator hook: the deterministic answer is rewritten by the LLM, then the number checker
+        rejects any draft with a number not in the evidence table (graph.investigate)."""
+        return self._chat(rephrase_prompt(text, table), json_mode=False).strip()
+
+    def _json(self, prompt: str) -> dict:
+        return _extract_json(self._chat(prompt, self.json_mode))
 
     def draft(self, profile: dict, recs: list[dict]) -> dict:
         return self._json(draft_prompt(profile, recs))
@@ -125,15 +146,41 @@ class OpenAILLM:
         return _overall(self._json(judge_prompt(profile, recs, msg)))
 
 
-def get_llm(provider: str, model: str, openai_model: str | None = None):
-    """provider: auto | anthropic | openai | template (see module docstring)."""
+NIM_BASE_URL = "https://integrate.api.nvidia.com/v1"
+
+
+class NvidiaNIMLLM(OpenAILLM):
+    """NVIDIA's hosted model endpoints (build.nvidia.com): OpenAI-compatible chat completions. JSON
+    mode is not assumed (not every hosted model supports response_format); replies are parsed with
+    _extract_json like the Anthropic backend."""
+    name = "nvidia_nim"
+    json_mode = False
+
+    def __init__(self, model: str | None = None, client=None):
+        model = model or os.environ.get("NVIDIA_MODEL")
+        if not model:
+            raise RuntimeError("provider=nvidia_nim needs NVIDIA_MODEL (or agent.nvidia_model): copy the exact "
+                               "model id from the model page's Python tab on build.nvidia.com")
+        if client is None:
+            import openai
+            client = openai.OpenAI(base_url=os.environ.get("NVIDIA_BASE_URL", NIM_BASE_URL),
+                                   api_key=os.environ["NVIDIA_API_KEY"])
+        super().__init__(model, client)
+
+
+PROVIDERS = ("auto", "anthropic", "openai", "nvidia_nim", "template")
+
+
+def get_llm(provider: str, model: str, openai_model: str | None = None, nvidia_model: str | None = None):
+    """provider: auto | anthropic | openai | nvidia_nim | template (see module docstring)."""
     openai_model = os.environ.get("OPENAI_MODEL") or openai_model or "gpt-4o-mini"
-    if provider not in ("auto", "anthropic", "openai", "template"):
-        raise ValueError(f"unknown agent provider {provider!r} (auto | anthropic | openai | template)")
+    if provider not in PROVIDERS:
+        raise ValueError(f"unknown agent provider {provider!r} ({' | '.join(PROVIDERS)})")
     if provider == "template":
         return TemplateLLM()
     for name, key, make in (("anthropic", "ANTHROPIC_API_KEY", lambda: AnthropicLLM(model)),
-                            ("openai", "OPENAI_API_KEY", lambda: OpenAILLM(openai_model))):
+                            ("openai", "OPENAI_API_KEY", lambda: OpenAILLM(openai_model)),
+                            ("nvidia_nim", "NVIDIA_API_KEY", lambda: NvidiaNIMLLM(nvidia_model))):
         if provider not in ("auto", name):
             continue
         if not os.environ.get(key):

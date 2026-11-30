@@ -56,14 +56,15 @@ def cli(d: Path, *args, run="r1", env=None, check=True, timeout=600, **extra):
     return r
 
 
-def stream(d: Path, files="kafka", run="r1", env=None, check=True, max_wait=240, exp=None):
+def stream(d: Path, files="kafka", run="r1", env=None, check=True, max_wait=240, exp=None, **extra):
     exp = exp or str(d / f"{files}_expected_offsets.json")
     return cli(d, "stream", "--source", "files", "--files-dir", str(d / files), "--mode", "benchmark",
-               "--expect-offsets", exp, "--settle", "4", "--max-wait", str(max_wait), run=run, env=env, check=check)
+               "--expect-offsets", exp, "--settle", "4", "--max-wait", str(max_wait), run=run, env=env, check=check,
+               **extra)
 
 
-def reconcile(d: Path, run="r1", files="kafka", check=True):
-    r = cli(d, "reconcile", "--expect-offsets", str(d / f"{files}_expected_offsets.json"), run=run, check=check)
+def reconcile(d: Path, run="r1", files="kafka", check=True, **extra):
+    r = cli(d, "reconcile", "--expect-offsets", str(d / f"{files}_expected_offsets.json"), run=run, check=check, **extra)
     return json.loads((d / "results" / f"reconciliation.{run}.json").read_text()), r
 
 
@@ -215,12 +216,15 @@ def test_very_late_event_kept_in_bronze_and_fixed_by_recompute(work):
     pq.write_table(pa.concat_tables([rest, late_src]), work / "events.parquet")   # source = same rows
     shutil.rmtree(work / "kafka")
     cli(work, "kafka-files", "--out", str(work / "kafka"), "--chunk", str(CHUNK))
-    stream(work)
-    rec, _ = reconcile(work, check=False)
+    # three_queries drops very late events from the windows (watermark) and recompute fixes them;
+    # single_read (the default since v2.1) counts them exactly (tests/chaos/test_single_read.py)
+    tq = {"streaming.topology": "three_queries"}
+    stream(work, **tq)
+    rec, _ = reconcile(work, check=False, **tq)
     assert rec["pass_events"], rec                         # bronze has it exactly once
     jp = rec["windows"]["job_popularity"]
     assert not jp["pass"] and jp["events_deficit_in_mismatches"] == 1   # stream window dropped it (late)
-    cli(work, "recompute")
+    cli(work, "recompute", **tq)
     from pathrank.streaming.reconciliation import reference_windows, reconcile_windows
     import pandas as pd
     got = pd.read_parquet(work / "lake" / "features" / "job_popularity_1h_reconciled")
@@ -285,3 +289,15 @@ def test_corrupted_bronze_fails_reconciliation(work, tmp_path):
         key = {"delete": "missing_event_ids", "duplicate": "duplicate_event_ids",
                "modify": "payload_mismatches", "replace": "unexpected_event_ids"}[kind]
         assert r[key] >= 1, (kind, r)
+
+
+def test_retention_gap_is_data_loss(work):
+    """The producer acked offsets below what the stream can read (retention deleted the head of the
+    log). failOnDataLoss cannot see this on a fresh checkpoint; the offset check must, with exit 3."""
+    exp = json.loads((work / "kafka_expected_offsets.json").read_text())
+    exp["first_offsets"] = {p: -10 for p in exp["last_offsets"]}      # 10 acked records per partition are gone
+    (work / "gap.json").write_text(json.dumps(exp))
+    r = stream(work, run="r_gap", check=False, max_wait=120, exp=str(work / "gap.json"))
+    assert r.returncode == 3 and "DATA LOSS" in r.stderr, (r.returncode, r.stderr[-2000:])
+    s = json.loads((work / "results" / "stream.r_gap.json").read_text())
+    assert s["status"] == "data_loss" and s["data_loss"]["0"]["kind"] == "start_gap"

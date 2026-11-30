@@ -40,3 +40,23 @@ def test_histogram_bulk_observe_matches_individual():
 
 def test_kafka_lag_handles_missing_offsets():
     assert kafka_lag({"endOffset": None, "latestOffset": None}) == {}
+
+
+def test_broker_lag_counts_unread_partitions_fully():
+    from pathrank.telemetry.spark_listener import broker_lag
+    assert broker_lag({"0": 100, "1": 50, "2": 7}, {"0": 40, "1": 50}) == {"0": 60, "1": 0, "2": 7}
+
+
+def test_epoch_zero_watermark_is_not_a_delay():
+    from pathrank.telemetry.registry import StreamingMetrics
+    from pathrank.telemetry.spark_listener import apply_progress
+    m = StreamingMetrics()
+    apply_progress(m, {"name": "q", "eventTime": {"watermark": "1970-01-01T00:00:00.000Z", "max": "2020-02-20T00:00:00.000Z"}})
+    assert m.watermark_delay.labels("q")._value.get() == 0
+    apply_progress(m, {"name": "q", "eventTime": {"watermark": "2020-02-19T23:00:00.000Z", "max": "2020-02-20T00:00:00.000Z"}})
+    assert m.watermark_delay.labels("q")._value.get() == 3600
+
+
+def test_latency_buckets_reach_an_hour():
+    from pathrank.telemetry.registry import LAG_BUCKETS_MS
+    assert max(LAG_BUCKETS_MS) >= 3_600_000

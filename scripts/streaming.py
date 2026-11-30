@@ -79,7 +79,7 @@ def main() -> None:
         _kafka_files(events, a.out, a.chunk, cfg.streaming.partitions, a.run or cfg.streaming.run_id,
                      a.start_row, a.rows, base)
     elif a.cmd == "stream":
-        from pathrank.streaming.stream import IncompleteRun, run
+        from pathrank.streaming.stream import DataLoss, IncompleteRun, run
         rate = a.producer_rate
         lag_json = Path(cfg.streaming.results_dir) / "producer_lag.json"
         if rate is None and lag_json.exists():
@@ -87,6 +87,9 @@ def main() -> None:
         exp = a.expect_offsets                     # path: polled until the producer writes it
         try:
             r = run(cfg, a.source, a.files_dir, a.reset, exp, a.expect, a.max_wait, a.settle, producer_rate=rate)
+        except DataLoss as e:
+            print(f"INCOMPLETE: {e}", file=sys.stderr)
+            sys.exit(3)
         except IncompleteRun as e:
             print(f"INCOMPLETE: {e}", file=sys.stderr)
             sys.exit(2)

@@ -1,0 +1,7776 @@
+{
+ "source": "kafka",
+ "topic": "job-events",
+ "trigger": "5 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "mode": "benchmark",
+ "instrument": true,
+ "producer_rate": 36000,
+ "spark": "4.0.1",
+ "master": "local[*]",
+ "cores": 8,
+ "clock": "lag = driver wall clock when data files are durable - Kafka record timestamp (CreateTime, producer clock). Same host in the laptop runs; negative values counted.",
+ "topology": "single_read",
+ "dedup_state": "reread",
+ "run_id": "sustained_30min-rate36000-r1-1796047225",
+ "batches": 219,
+ "foreign_manifests": [],
+ "counts": {
+  "accepted": 65502201,
+  "deduplicated": 0,
+  "input": 65502201,
+  "quarantined": 0
+ },
+ "events": 65502201,
+ "reject_reasons": {},
+ "committed_offsets": {
+  "0": [
+   0,
+   5468238
+  ],
+  "1": [
+   0,
+   5429698
+  ],
+  "10": [
+   0,
+   5448089
+  ],
+  "11": [
+   0,
+   5446652
+  ],
+  "2": [
+   0,
+   5509765
+  ],
+  "3": [
+   0,
+   5453239
+  ],
+  "4": [
+   0,
+   5459183
+  ],
+  "5": [
+   0,
+   5475500
+  ],
+  "6": [
+   0,
+   5441889
+  ],
+  "7": [
+   0,
+   5491499
+  ],
+  "8": [
+   0,
+   5470050
+  ],
+  "9": [
+   0,
+   5408387
+  ]
+ },
+ "lag_ms": {
+  "p50": 9774,
+  "p95": 109396,
+  "p99": 129802,
+  "max": 139496,
+  "min": 1631,
+  "mean": 31749.2
+ },
+ "negative_lag_rows": 0,
+ "sink_window_s": 1916.45,
+ "accepted_per_s_in_sink_window": 34179,
+ "stage_ms_total": {
+  "dedup": 375043,
+  "lag_hist": 24798,
+  "partials": 226187,
+  "validate_stats": 581265,
+  "write_bronze": 195910,
+  "write_quarantine": 0
+ },
+ "stage_share": {
+  "dedup": 0.267,
+  "lag_hist": 0.018,
+  "partials": 0.161,
+  "validate_stats": 0.414,
+  "write_bronze": 0.14,
+  "write_quarantine": 0.0
+ },
+ "lake_root": "s3a://pathrank/bench/sustained_30min-rate36000-r1-1796047225",
+ "per_batch": [
+  {
+   "batch_id": 1,
+   "accepted": 61541,
+   "deduplicated": 0,
+   "input": 61541,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2078,
+    "lag_hist": 95,
+    "partials": 1016,
+    "validate_stats": 1661,
+    "write_bronze": 1201,
+    "write_quarantine": 0
+   },
+   "write_s": 5.961,
+   "commit_ms": 1796047247882,
+   "started_ms": 1796047241821,
+   "durable_ms": 1796047247782,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 41.9,
+    "host_busy_pct": 93.5,
+    "pipeline_cpu_pct": 51.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 6185,
+    "p90": 6285,
+    "p95": 6311,
+    "p99": 6350,
+    "max": 6492,
+    "min": 6069,
+    "mean": 6185.3
+   }
+  },
+  {
+   "batch_id": 2,
+   "accepted": 244635,
+   "deduplicated": 0,
+   "input": 244635,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1469,
+    "lag_hist": 84,
+    "partials": 835,
+    "validate_stats": 1313,
+    "write_bronze": 762,
+    "write_quarantine": 0
+   },
+   "write_s": 4.384,
+   "commit_ms": 1796047252470,
+   "started_ms": 1796047247997,
+   "durable_ms": 1796047252381,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 43.2,
+    "host_busy_pct": 96.3,
+    "pipeline_cpu_pct": 53.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 7835,
+    "p90": 10565,
+    "p95": 10646,
+    "p99": 10663,
+    "max": 10669,
+    "min": 4456,
+    "mean": 7811.2
+   }
+  },
+  {
+   "batch_id": 3,
+   "accepted": 164864,
+   "deduplicated": 0,
+   "input": 164864,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 826,
+    "lag_hist": 86,
+    "partials": 799,
+    "validate_stats": 454,
+    "write_bronze": 621,
+    "write_quarantine": 0
+   },
+   "write_s": 2.706,
+   "commit_ms": 1796047255392,
+   "started_ms": 1796047252596,
+   "durable_ms": 1796047255302,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 48.8,
+    "host_busy_pct": 94.3,
+    "pipeline_cpu_pct": 45.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5074,
+    "p90": 6895,
+    "p95": 7121,
+    "p99": 7315,
+    "max": 7341,
+    "min": 2799,
+    "mean": 5070.7
+   }
+  },
+  {
+   "batch_id": 4,
+   "accepted": 105472,
+   "deduplicated": 0,
+   "input": 105472,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 736,
+    "lag_hist": 72,
+    "partials": 760,
+    "validate_stats": 614,
+    "write_bronze": 508,
+    "write_quarantine": 0
+   },
+   "write_s": 2.624,
+   "commit_ms": 1796047258225,
+   "started_ms": 1796047255525,
+   "durable_ms": 1796047258149,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 55.1,
+    "host_busy_pct": 94.5,
+    "pipeline_cpu_pct": 39.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4157,
+    "p90": 5329,
+    "p95": 5473,
+    "p99": 5583,
+    "max": 5612,
+    "min": 2714,
+    "mean": 4163.3
+   }
+  },
+  {
+   "batch_id": 5,
+   "accepted": 164864,
+   "deduplicated": 0,
+   "input": 164864,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 546,
+    "lag_hist": 82,
+    "partials": 810,
+    "validate_stats": 474,
+    "write_bronze": 433,
+    "write_quarantine": 0
+   },
+   "write_s": 2.269,
+   "commit_ms": 1796047262457,
+   "started_ms": 1796047260101,
+   "durable_ms": 1796047262370,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 50.8,
+    "host_busy_pct": 93.3,
+    "pipeline_cpu_pct": 42.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4630,
+    "p90": 6451,
+    "p95": 6680,
+    "p99": 6881,
+    "max": 6909,
+    "min": 2349,
+    "mean": 4628.9
+   }
+  },
+  {
+   "batch_id": 6,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 33725,
+    "lag_hist": 68,
+    "partials": 628,
+    "validate_stats": 640,
+    "write_bronze": 502,
+    "write_quarantine": 0
+   },
+   "write_s": 35.501,
+   "commit_ms": 1796047300660,
+   "started_ms": 1796047265087,
+   "durable_ms": 1796047300588,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 4.0,
+    "host_busy_pct": 6.8,
+    "pipeline_cpu_pct": 2.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 38071,
+    "p90": 40063,
+    "p95": 40317,
+    "p99": 40518,
+    "max": 40540,
+    "min": 35595,
+    "mean": 38069.3
+   }
+  },
+  {
+   "batch_id": 7,
+   "accepted": 99328,
+   "deduplicated": 0,
+   "input": 99328,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 620,
+    "lag_hist": 57,
+    "partials": 658,
+    "validate_stats": 444,
+    "write_bronze": 540,
+    "write_quarantine": 0
+   },
+   "write_s": 2.268,
+   "commit_ms": 1796047303093,
+   "started_ms": 1796047300765,
+   "durable_ms": 1796047303033,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 60.3,
+    "host_busy_pct": 94.1,
+    "pipeline_cpu_pct": 33.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 3686,
+    "p90": 37756,
+    "p95": 37893,
+    "p99": 38011,
+    "max": 38013,
+    "min": 2342,
+    "mean": 18647.3
+   }
+  },
+  {
+   "batch_id": 8,
+   "accepted": 154624,
+   "deduplicated": 0,
+   "input": 154624,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 447,
+    "lag_hist": 102,
+    "partials": 3027,
+    "validate_stats": 570,
+    "write_bronze": 291,
+    "write_quarantine": 0
+   },
+   "write_s": 4.341,
+   "commit_ms": 1796047309551,
+   "started_ms": 1796047305104,
+   "durable_ms": 1796047309445,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 64.5,
+    "host_busy_pct": 96.7,
+    "pipeline_cpu_pct": 32.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 6597,
+    "p90": 8305,
+    "p95": 8527,
+    "p99": 8702,
+    "max": 8730,
+    "min": 4464,
+    "mean": 6593.6
+   }
+  },
+  {
+   "batch_id": 9,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 478,
+    "lag_hist": 66,
+    "partials": 614,
+    "validate_stats": 433,
+    "write_bronze": 464,
+    "write_quarantine": 0
+   },
+   "write_s": 1.994,
+   "commit_ms": 1796047312117,
+   "started_ms": 1796047310052,
+   "durable_ms": 1796047312046,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 49.6,
+    "host_busy_pct": 90.1,
+    "pipeline_cpu_pct": 40.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4531,
+    "p90": 6544,
+    "p95": 6808,
+    "p99": 7001,
+    "max": 7028,
+    "min": 2059,
+    "mean": 4543.8
+   }
+  },
+  {
+   "batch_id": 10,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 709,
+    "lag_hist": 65,
+    "partials": 579,
+    "validate_stats": 625,
+    "write_bronze": 378,
+    "write_quarantine": 0
+   },
+   "write_s": 2.297,
+   "commit_ms": 1796047317468,
+   "started_ms": 1796047315102,
+   "durable_ms": 1796047317399,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 52.4,
+    "host_busy_pct": 92.0,
+    "pipeline_cpu_pct": 39.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4880,
+    "p90": 6899,
+    "p95": 7139,
+    "p99": 7351,
+    "max": 7377,
+    "min": 2398,
+    "mean": 4891.4
+   }
+  },
+  {
+   "batch_id": 11,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 535,
+    "lag_hist": 85,
+    "partials": 841,
+    "validate_stats": 536,
+    "write_bronze": 385,
+    "write_quarantine": 0
+   },
+   "write_s": 2.304,
+   "commit_ms": 1796047322493,
+   "started_ms": 1796047320100,
+   "durable_ms": 1796047322404,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 51.1,
+    "host_busy_pct": 91.5,
+    "pipeline_cpu_pct": 40.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4878,
+    "p90": 6892,
+    "p95": 7144,
+    "p99": 7349,
+    "max": 7374,
+    "min": 2403,
+    "mean": 4889.4
+   }
+  },
+  {
+   "batch_id": 12,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 485,
+    "lag_hist": 66,
+    "partials": 614,
+    "validate_stats": 507,
+    "write_bronze": 313,
+    "write_quarantine": 0
+   },
+   "write_s": 1.926,
+   "commit_ms": 1796047327087,
+   "started_ms": 1796047325091,
+   "durable_ms": 1796047327017,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.8,
+    "host_busy_pct": 86.1,
+    "pipeline_cpu_pct": 43.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4514,
+    "p90": 6505,
+    "p95": 6751,
+    "p99": 6957,
+    "max": 6990,
+    "min": 2038,
+    "mean": 4510.5
+   }
+  },
+  {
+   "batch_id": 13,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 518,
+    "lag_hist": 64,
+    "partials": 515,
+    "validate_stats": 542,
+    "write_bronze": 410,
+    "write_quarantine": 0
+   },
+   "write_s": 1.991,
+   "commit_ms": 1796047332155,
+   "started_ms": 1796047330096,
+   "durable_ms": 1796047332087,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 51.3,
+    "host_busy_pct": 90.2,
+    "pipeline_cpu_pct": 38.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4571,
+    "p90": 6596,
+    "p95": 6842,
+    "p99": 7047,
+    "max": 7082,
+    "min": 2099,
+    "mean": 4588.4
+   }
+  },
+  {
+   "batch_id": 14,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 680,
+    "lag_hist": 72,
+    "partials": 644,
+    "validate_stats": 651,
+    "write_bronze": 468,
+    "write_quarantine": 0
+   },
+   "write_s": 2.449,
+   "commit_ms": 1796047337664,
+   "started_ms": 1796047335139,
+   "durable_ms": 1796047337588,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 47.4,
+    "host_busy_pct": 86.6,
+    "pipeline_cpu_pct": 39.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5064,
+    "p90": 7088,
+    "p95": 7346,
+    "p99": 7545,
+    "max": 7568,
+    "min": 2598,
+    "mean": 5083.2
+   }
+  },
+  {
+   "batch_id": 15,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 565,
+    "lag_hist": 60,
+    "partials": 624,
+    "validate_stats": 757,
+    "write_bronze": 308,
+    "write_quarantine": 0
+   },
+   "write_s": 2.261,
+   "commit_ms": 1796047342421,
+   "started_ms": 1796047340096,
+   "durable_ms": 1796047342357,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 44.7,
+    "host_busy_pct": 85.2,
+    "pipeline_cpu_pct": 40.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4832,
+    "p90": 6851,
+    "p95": 7111,
+    "p99": 7304,
+    "max": 7330,
+    "min": 2360,
+    "mean": 4845.6
+   }
+  },
+  {
+   "batch_id": 16,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 477,
+    "lag_hist": 65,
+    "partials": 751,
+    "validate_stats": 456,
+    "write_bronze": 350,
+    "write_quarantine": 0
+   },
+   "write_s": 2.041,
+   "commit_ms": 1796047347224,
+   "started_ms": 1796047345115,
+   "durable_ms": 1796047347156,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 41.9,
+    "host_busy_pct": 84.3,
+    "pipeline_cpu_pct": 42.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4625,
+    "p90": 6643,
+    "p95": 6897,
+    "p99": 7104,
+    "max": 7125,
+    "min": 2145,
+    "mean": 4639.3
+   }
+  },
+  {
+   "batch_id": 17,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 531,
+    "lag_hist": 59,
+    "partials": 547,
+    "validate_stats": 525,
+    "write_bronze": 344,
+    "write_quarantine": 0
+   },
+   "write_s": 1.952,
+   "commit_ms": 1796047352092,
+   "started_ms": 1796047350077,
+   "durable_ms": 1796047352029,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 35.5,
+    "host_busy_pct": 80.5,
+    "pipeline_cpu_pct": 45.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4523,
+    "p90": 6514,
+    "p95": 6769,
+    "p99": 6969,
+    "max": 6995,
+    "min": 2038,
+    "mean": 4520.0
+   }
+  },
+  {
+   "batch_id": 18,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 427,
+    "lag_hist": 60,
+    "partials": 499,
+    "validate_stats": 403,
+    "write_bronze": 344,
+    "write_quarantine": 0
+   },
+   "write_s": 1.679,
+   "commit_ms": 1796047356849,
+   "started_ms": 1796047355106,
+   "durable_ms": 1796047356785,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 35.0,
+    "host_busy_pct": 77.7,
+    "pipeline_cpu_pct": 42.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4265,
+    "p90": 6292,
+    "p95": 6547,
+    "p99": 6742,
+    "max": 6771,
+    "min": 1797,
+    "mean": 4283.8
+   }
+  },
+  {
+   "batch_id": 19,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 390,
+    "lag_hist": 69,
+    "partials": 501,
+    "validate_stats": 441,
+    "write_bronze": 318,
+    "write_quarantine": 0
+   },
+   "write_s": 1.656,
+   "commit_ms": 1796047361833,
+   "started_ms": 1796047360104,
+   "durable_ms": 1796047361760,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 36.7,
+    "host_busy_pct": 77.6,
+    "pipeline_cpu_pct": 40.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4243,
+    "p90": 6261,
+    "p95": 6513,
+    "p99": 6716,
+    "max": 6742,
+    "min": 1757,
+    "mean": 4252.2
+   }
+  },
+  {
+   "batch_id": 20,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 531,
+    "lag_hist": 61,
+    "partials": 568,
+    "validate_stats": 486,
+    "write_bronze": 349,
+    "write_quarantine": 0
+   },
+   "write_s": 1.939,
+   "commit_ms": 1796047367104,
+   "started_ms": 1796047365101,
+   "durable_ms": 1796047367040,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.5,
+    "host_busy_pct": 81.2,
+    "pipeline_cpu_pct": 41.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4540,
+    "p90": 6535,
+    "p95": 6790,
+    "p99": 6988,
+    "max": 7019,
+    "min": 2061,
+    "mean": 4540.4
+   }
+  },
+  {
+   "batch_id": 21,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 598,
+    "lag_hist": 57,
+    "partials": 562,
+    "validate_stats": 718,
+    "write_bronze": 394,
+    "write_quarantine": 0
+   },
+   "write_s": 2.277,
+   "commit_ms": 1796047372421,
+   "started_ms": 1796047370083,
+   "durable_ms": 1796047372360,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 46.6,
+    "host_busy_pct": 86.2,
+    "pipeline_cpu_pct": 39.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4850,
+    "p90": 6879,
+    "p95": 7130,
+    "p99": 7325,
+    "max": 7353,
+    "min": 2380,
+    "mean": 4867.9
+   }
+  },
+  {
+   "batch_id": 22,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 463,
+    "lag_hist": 71,
+    "partials": 517,
+    "validate_stats": 538,
+    "write_bronze": 350,
+    "write_quarantine": 0
+   },
+   "write_s": 1.872,
+   "commit_ms": 1796047377048,
+   "started_ms": 1796047375102,
+   "durable_ms": 1796047376974,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.6,
+    "host_busy_pct": 78.4,
+    "pipeline_cpu_pct": 39.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4463,
+    "p90": 6482,
+    "p95": 6737,
+    "p99": 6939,
+    "max": 6960,
+    "min": 1985,
+    "mean": 4476.4
+   }
+  },
+  {
+   "batch_id": 23,
+   "accepted": 180392,
+   "deduplicated": 0,
+   "input": 180392,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 500,
+    "lag_hist": 64,
+    "partials": 596,
+    "validate_stats": 404,
+    "write_bronze": 374,
+    "write_quarantine": 0
+   },
+   "write_s": 1.88,
+   "commit_ms": 1796047382056,
+   "started_ms": 1796047380108,
+   "durable_ms": 1796047381988,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.4,
+    "host_busy_pct": 78.7,
+    "pipeline_cpu_pct": 40.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4470,
+    "p90": 6493,
+    "p95": 6746,
+    "p99": 6946,
+    "max": 6968,
+    "min": 1959,
+    "mean": 4481.8
+   }
+  },
+  {
+   "batch_id": 24,
+   "accepted": 179032,
+   "deduplicated": 0,
+   "input": 179032,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 547,
+    "lag_hist": 57,
+    "partials": 564,
+    "validate_stats": 503,
+    "write_bronze": 382,
+    "write_quarantine": 0
+   },
+   "write_s": 2.001,
+   "commit_ms": 1796047387155,
+   "started_ms": 1796047385094,
+   "durable_ms": 1796047387095,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.9,
+    "host_busy_pct": 82.6,
+    "pipeline_cpu_pct": 42.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4593,
+    "p90": 6594,
+    "p95": 6845,
+    "p99": 7048,
+    "max": 7078,
+    "min": 2119,
+    "mean": 4596.3
+   }
+  },
+  {
+   "batch_id": 25,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 551,
+    "lag_hist": 74,
+    "partials": 610,
+    "validate_stats": 710,
+    "write_bronze": 462,
+    "write_quarantine": 0
+   },
+   "write_s": 2.339,
+   "commit_ms": 1796047392515,
+   "started_ms": 1796047390099,
+   "durable_ms": 1796047392438,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 53.6,
+    "host_busy_pct": 88.4,
+    "pipeline_cpu_pct": 34.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4937,
+    "p90": 6954,
+    "p95": 7214,
+    "p99": 7405,
+    "max": 7437,
+    "min": 2463,
+    "mean": 4949.8
+   }
+  },
+  {
+   "batch_id": 26,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 447,
+    "lag_hist": 59,
+    "partials": 569,
+    "validate_stats": 503,
+    "write_bronze": 319,
+    "write_quarantine": 0
+   },
+   "write_s": 1.844,
+   "commit_ms": 1796047396984,
+   "started_ms": 1796047395078,
+   "durable_ms": 1796047396922,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.7,
+    "host_busy_pct": 78.5,
+    "pipeline_cpu_pct": 35.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4412,
+    "p90": 6432,
+    "p95": 6690,
+    "p99": 6890,
+    "max": 6912,
+    "min": 1940,
+    "mean": 4426.9
+   }
+  },
+  {
+   "batch_id": 27,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 510,
+    "lag_hist": 59,
+    "partials": 572,
+    "validate_stats": 479,
+    "write_bronze": 441,
+    "write_quarantine": 0
+   },
+   "write_s": 2.008,
+   "commit_ms": 1796047402199,
+   "started_ms": 1796047400128,
+   "durable_ms": 1796047402136,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 51.8,
+    "host_busy_pct": 85.8,
+    "pipeline_cpu_pct": 34.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4624,
+    "p90": 6644,
+    "p95": 6898,
+    "p99": 7091,
+    "max": 7129,
+    "min": 2148,
+    "mean": 4635.9
+   }
+  },
+  {
+   "batch_id": 28,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 983,
+    "lag_hist": 128,
+    "partials": 861,
+    "validate_stats": 3783,
+    "write_bronze": 619,
+    "write_quarantine": 0
+   },
+   "write_s": 6.252,
+   "commit_ms": 1796047411593,
+   "started_ms": 1796047405208,
+   "durable_ms": 1796047411460,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 81.0,
+    "host_busy_pct": 97.8,
+    "pipeline_cpu_pct": 16.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 8941,
+    "p90": 10957,
+    "p95": 11219,
+    "p99": 11411,
+    "max": 11447,
+    "min": 6435,
+    "mean": 8934.7
+   }
+  },
+  {
+   "batch_id": 29,
+   "accepted": 239616,
+   "deduplicated": 0,
+   "input": 239616,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 623,
+    "lag_hist": 72,
+    "partials": 570,
+    "validate_stats": 550,
+    "write_bronze": 453,
+    "write_quarantine": 0
+   },
+   "write_s": 2.202,
+   "commit_ms": 1796047414025,
+   "started_ms": 1796047411748,
+   "durable_ms": 1796047413950,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 50.4,
+    "host_busy_pct": 87.2,
+    "pipeline_cpu_pct": 36.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5573,
+    "p90": 8232,
+    "p95": 8566,
+    "p99": 8840,
+    "max": 8897,
+    "min": 2270,
+    "mean": 5561.2
+   }
+  },
+  {
+   "batch_id": 30,
+   "accepted": 118784,
+   "deduplicated": 0,
+   "input": 118784,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 435,
+    "lag_hist": 56,
+    "partials": 626,
+    "validate_stats": 384,
+    "write_bronze": 473,
+    "write_quarantine": 0
+   },
+   "write_s": 1.924,
+   "commit_ms": 1796047417093,
+   "started_ms": 1796047415108,
+   "durable_ms": 1796047417032,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 52.0,
+    "host_busy_pct": 85.9,
+    "pipeline_cpu_pct": 33.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 3678,
+    "p90": 5013,
+    "p95": 5181,
+    "p99": 5295,
+    "max": 5323,
+    "min": 2051,
+    "mean": 3689.3
+   }
+  },
+  {
+   "batch_id": 31,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 677,
+    "lag_hist": 78,
+    "partials": 722,
+    "validate_stats": 592,
+    "write_bronze": 392,
+    "write_quarantine": 0
+   },
+   "write_s": 2.388,
+   "commit_ms": 1796047422637,
+   "started_ms": 1796047420167,
+   "durable_ms": 1796047422555,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 53.9,
+    "host_busy_pct": 89.2,
+    "pipeline_cpu_pct": 35.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5043,
+    "p90": 7067,
+    "p95": 7319,
+    "p99": 7520,
+    "max": 7551,
+    "min": 2573,
+    "mean": 5059.4
+   }
+  },
+  {
+   "batch_id": 32,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 666,
+    "lag_hist": 68,
+    "partials": 748,
+    "validate_stats": 567,
+    "write_bronze": 409,
+    "write_quarantine": 0
+   },
+   "write_s": 2.396,
+   "commit_ms": 1796047427583,
+   "started_ms": 1796047425116,
+   "durable_ms": 1796047427512,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 57.8,
+    "host_busy_pct": 88.7,
+    "pipeline_cpu_pct": 30.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4999,
+    "p90": 7011,
+    "p95": 7268,
+    "p99": 7445,
+    "max": 7500,
+    "min": 2492,
+    "mean": 4995.3
+   }
+  },
+  {
+   "batch_id": 33,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 419,
+    "lag_hist": 61,
+    "partials": 529,
+    "validate_stats": 430,
+    "write_bronze": 321,
+    "write_quarantine": 0
+   },
+   "write_s": 1.705,
+   "commit_ms": 1796047431873,
+   "started_ms": 1796047430102,
+   "durable_ms": 1796047431807,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.9,
+    "host_busy_pct": 78.0,
+    "pipeline_cpu_pct": 37.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4282,
+    "p90": 6279,
+    "p95": 6530,
+    "p99": 6728,
+    "max": 6763,
+    "min": 1806,
+    "mean": 4284.1
+   }
+  },
+  {
+   "batch_id": 34,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 467,
+    "lag_hist": 56,
+    "partials": 525,
+    "validate_stats": 611,
+    "write_bronze": 380,
+    "write_quarantine": 0
+   },
+   "write_s": 1.989,
+   "commit_ms": 1796047437167,
+   "started_ms": 1796047435118,
+   "durable_ms": 1796047437107,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.9,
+    "host_busy_pct": 79.4,
+    "pipeline_cpu_pct": 36.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4577,
+    "p90": 6600,
+    "p95": 6855,
+    "p99": 7052,
+    "max": 7084,
+    "min": 2103,
+    "mean": 4590.2
+   }
+  },
+  {
+   "batch_id": 35,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 510,
+    "lag_hist": 78,
+    "partials": 498,
+    "validate_stats": 496,
+    "write_bronze": 358,
+    "write_quarantine": 0
+   },
+   "write_s": 1.868,
+   "commit_ms": 1796047442071,
+   "started_ms": 1796047440122,
+   "durable_ms": 1796047441990,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 53.1,
+    "host_busy_pct": 88.9,
+    "pipeline_cpu_pct": 35.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4456,
+    "p90": 6471,
+    "p95": 6728,
+    "p99": 6931,
+    "max": 6960,
+    "min": 1968,
+    "mean": 4469.2
+   }
+  },
+  {
+   "batch_id": 36,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 513,
+    "lag_hist": 59,
+    "partials": 592,
+    "validate_stats": 519,
+    "write_bronze": 386,
+    "write_quarantine": 0
+   },
+   "write_s": 2.016,
+   "commit_ms": 1796047447188,
+   "started_ms": 1796047445110,
+   "durable_ms": 1796047447126,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 49.9,
+    "host_busy_pct": 83.8,
+    "pipeline_cpu_pct": 33.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4613,
+    "p90": 6604,
+    "p95": 6862,
+    "p99": 7060,
+    "max": 7089,
+    "min": 2139,
+    "mean": 4613.6
+   }
+  },
+  {
+   "batch_id": 37,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 465,
+    "lag_hist": 52,
+    "partials": 513,
+    "validate_stats": 543,
+    "write_bronze": 280,
+    "write_quarantine": 0
+   },
+   "write_s": 1.806,
+   "commit_ms": 1796047451964,
+   "started_ms": 1796047450102,
+   "durable_ms": 1796047451908,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.0,
+    "host_busy_pct": 75.3,
+    "pipeline_cpu_pct": 36.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4385,
+    "p90": 6410,
+    "p95": 6663,
+    "p99": 6852,
+    "max": 6896,
+    "min": 1916,
+    "mean": 4403.0
+   }
+  },
+  {
+   "batch_id": 38,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 426,
+    "lag_hist": 54,
+    "partials": 541,
+    "validate_stats": 398,
+    "write_bronze": 274,
+    "write_quarantine": 0
+   },
+   "write_s": 1.644,
+   "commit_ms": 1796047456802,
+   "started_ms": 1796047455101,
+   "durable_ms": 1796047456745,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 27.2,
+    "host_busy_pct": 62.6,
+    "pipeline_cpu_pct": 35.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4221,
+    "p90": 6237,
+    "p95": 6494,
+    "p99": 6696,
+    "max": 6724,
+    "min": 1745,
+    "mean": 4233.6
+   }
+  },
+  {
+   "batch_id": 39,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 556,
+    "lag_hist": 63,
+    "partials": 532,
+    "validate_stats": 529,
+    "write_bronze": 380,
+    "write_quarantine": 0
+   },
+   "write_s": 2.002,
+   "commit_ms": 1796047462174,
+   "started_ms": 1796047460106,
+   "durable_ms": 1796047462108,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.3,
+    "host_busy_pct": 70.5,
+    "pipeline_cpu_pct": 37.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4576,
+    "p90": 6598,
+    "p95": 6852,
+    "p99": 7051,
+    "max": 7081,
+    "min": 2101,
+    "mean": 4590.8
+   }
+  },
+  {
+   "batch_id": 40,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 462,
+    "lag_hist": 58,
+    "partials": 528,
+    "validate_stats": 506,
+    "write_bronze": 283,
+    "write_quarantine": 0
+   },
+   "write_s": 1.785,
+   "commit_ms": 1796047466930,
+   "started_ms": 1796047465084,
+   "durable_ms": 1796047466869,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 30.0,
+    "host_busy_pct": 66.9,
+    "pipeline_cpu_pct": 36.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4357,
+    "p90": 6354,
+    "p95": 6607,
+    "p99": 6808,
+    "max": 6833,
+    "min": 1884,
+    "mean": 4359.7
+   }
+  },
+  {
+   "batch_id": 41,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 486,
+    "lag_hist": 63,
+    "partials": 545,
+    "validate_stats": 620,
+    "write_bronze": 334,
+    "write_quarantine": 0
+   },
+   "write_s": 1.99,
+   "commit_ms": 1796047472291,
+   "started_ms": 1796047470234,
+   "durable_ms": 1796047472224,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 57.9,
+    "host_busy_pct": 89.8,
+    "pipeline_cpu_pct": 31.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4705,
+    "p90": 6730,
+    "p95": 6980,
+    "p99": 7181,
+    "max": 7214,
+    "min": 2206,
+    "mean": 4708.5
+   }
+  },
+  {
+   "batch_id": 42,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 513,
+    "lag_hist": 76,
+    "partials": 800,
+    "validate_stats": 453,
+    "write_bronze": 328,
+    "write_quarantine": 0
+   },
+   "write_s": 2.099,
+   "commit_ms": 1796047477286,
+   "started_ms": 1796047475108,
+   "durable_ms": 1796047477207,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 53.8,
+    "host_busy_pct": 88.0,
+    "pipeline_cpu_pct": 34.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4687,
+    "p90": 6664,
+    "p95": 6935,
+    "p99": 7133,
+    "max": 7164,
+    "min": 2212,
+    "mean": 4685.3
+   }
+  },
+  {
+   "batch_id": 43,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 421,
+    "lag_hist": 60,
+    "partials": 507,
+    "validate_stats": 398,
+    "write_bronze": 276,
+    "write_quarantine": 0
+   },
+   "write_s": 1.607,
+   "commit_ms": 1796047481776,
+   "started_ms": 1796047480105,
+   "durable_ms": 1796047481712,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 37.8,
+    "host_busy_pct": 74.8,
+    "pipeline_cpu_pct": 37.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4187,
+    "p90": 6205,
+    "p95": 6460,
+    "p99": 6657,
+    "max": 6690,
+    "min": 1708,
+    "mean": 4198.2
+   }
+  },
+  {
+   "batch_id": 44,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 395,
+    "lag_hist": 60,
+    "partials": 574,
+    "validate_stats": 401,
+    "write_bronze": 352,
+    "write_quarantine": 0
+   },
+   "write_s": 1.727,
+   "commit_ms": 1796047486902,
+   "started_ms": 1796047485111,
+   "durable_ms": 1796047486838,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 44.8,
+    "host_busy_pct": 78.4,
+    "pipeline_cpu_pct": 33.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4329,
+    "p90": 6327,
+    "p95": 6581,
+    "p99": 6779,
+    "max": 6810,
+    "min": 1854,
+    "mean": 4332.1
+   }
+  },
+  {
+   "batch_id": 45,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 452,
+    "lag_hist": 60,
+    "partials": 558,
+    "validate_stats": 543,
+    "write_bronze": 277,
+    "write_quarantine": 0
+   },
+   "write_s": 1.836,
+   "commit_ms": 1796047491994,
+   "started_ms": 1796047490094,
+   "durable_ms": 1796047491930,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.8,
+    "host_busy_pct": 76.5,
+    "pipeline_cpu_pct": 35.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4417,
+    "p90": 6440,
+    "p95": 6694,
+    "p99": 6894,
+    "max": 6921,
+    "min": 1942,
+    "mean": 4432.0
+   }
+  },
+  {
+   "batch_id": 46,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 462,
+    "lag_hist": 56,
+    "partials": 548,
+    "validate_stats": 429,
+    "write_bronze": 327,
+    "write_quarantine": 0
+   },
+   "write_s": 1.771,
+   "commit_ms": 1796047496903,
+   "started_ms": 1796047495072,
+   "durable_ms": 1796047496843,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.1,
+    "host_busy_pct": 74.0,
+    "pipeline_cpu_pct": 33.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4326,
+    "p90": 6342,
+    "p95": 6599,
+    "p99": 6797,
+    "max": 6831,
+    "min": 1846,
+    "mean": 4338.5
+   }
+  },
+  {
+   "batch_id": 47,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 505,
+    "lag_hist": 57,
+    "partials": 516,
+    "validate_stats": 499,
+    "write_bronze": 367,
+    "write_quarantine": 0
+   },
+   "write_s": 1.893,
+   "commit_ms": 1796047502071,
+   "started_ms": 1796047500118,
+   "durable_ms": 1796047502011,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 44.4,
+    "host_busy_pct": 78.2,
+    "pipeline_cpu_pct": 33.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4489,
+    "p90": 6508,
+    "p95": 6764,
+    "p99": 6959,
+    "max": 6988,
+    "min": 2007,
+    "mean": 4500.7
+   }
+  },
+  {
+   "batch_id": 48,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 457,
+    "lag_hist": 60,
+    "partials": 571,
+    "validate_stats": 413,
+    "write_bronze": 281,
+    "write_quarantine": 0
+   },
+   "write_s": 1.727,
+   "commit_ms": 1796047506899,
+   "started_ms": 1796047505108,
+   "durable_ms": 1796047506835,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.6,
+    "host_busy_pct": 74.7,
+    "pipeline_cpu_pct": 41.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4306,
+    "p90": 6327,
+    "p95": 6582,
+    "p99": 6776,
+    "max": 6806,
+    "min": 1827,
+    "mean": 4318.4
+   }
+  },
+  {
+   "batch_id": 49,
+   "accepted": 179891,
+   "deduplicated": 0,
+   "input": 179891,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 502,
+    "lag_hist": 57,
+    "partials": 546,
+    "validate_stats": 500,
+    "write_bronze": 314,
+    "write_quarantine": 0
+   },
+   "write_s": 1.867,
+   "commit_ms": 1796047512029,
+   "started_ms": 1796047510102,
+   "durable_ms": 1796047511969,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.1,
+    "host_busy_pct": 75.9,
+    "pipeline_cpu_pct": 36.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4458,
+    "p90": 6452,
+    "p95": 6709,
+    "p99": 6906,
+    "max": 6938,
+    "min": 1957,
+    "mean": 4450.9
+   }
+  },
+  {
+   "batch_id": 50,
+   "accepted": 179533,
+   "deduplicated": 0,
+   "input": 179533,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 565,
+    "lag_hist": 60,
+    "partials": 573,
+    "validate_stats": 504,
+    "write_bronze": 321,
+    "write_quarantine": 0
+   },
+   "write_s": 1.97,
+   "commit_ms": 1796047517109,
+   "started_ms": 1796047515076,
+   "durable_ms": 1796047517046,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.8,
+    "host_busy_pct": 81.5,
+    "pipeline_cpu_pct": 40.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4528,
+    "p90": 6524,
+    "p95": 6775,
+    "p99": 6976,
+    "max": 7036,
+    "min": 2056,
+    "mean": 4535.5
+   }
+  },
+  {
+   "batch_id": 51,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 409,
+    "lag_hist": 59,
+    "partials": 629,
+    "validate_stats": 623,
+    "write_bronze": 309,
+    "write_quarantine": 0
+   },
+   "write_s": 1.975,
+   "commit_ms": 1796047522140,
+   "started_ms": 1796047520102,
+   "durable_ms": 1796047522077,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.6,
+    "host_busy_pct": 75.4,
+    "pipeline_cpu_pct": 35.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4559,
+    "p90": 6574,
+    "p95": 6826,
+    "p99": 7034,
+    "max": 7063,
+    "min": 2078,
+    "mean": 4569.6
+   }
+  },
+  {
+   "batch_id": 52,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 580,
+    "lag_hist": 65,
+    "partials": 668,
+    "validate_stats": 421,
+    "write_bronze": 414,
+    "write_quarantine": 0
+   },
+   "write_s": 2.089,
+   "commit_ms": 1796047527245,
+   "started_ms": 1796047525088,
+   "durable_ms": 1796047527177,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.3,
+    "host_busy_pct": 78.0,
+    "pipeline_cpu_pct": 35.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4676,
+    "p90": 6669,
+    "p95": 6925,
+    "p99": 7122,
+    "max": 7154,
+    "min": 2200,
+    "mean": 4677.7
+   }
+  },
+  {
+   "batch_id": 53,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 590,
+    "lag_hist": 65,
+    "partials": 582,
+    "validate_stats": 544,
+    "write_bronze": 435,
+    "write_quarantine": 0
+   },
+   "write_s": 2.157,
+   "commit_ms": 1796047532340,
+   "started_ms": 1796047530114,
+   "durable_ms": 1796047532271,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 47.8,
+    "host_busy_pct": 83.7,
+    "pipeline_cpu_pct": 35.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4767,
+    "p90": 6788,
+    "p95": 7042,
+    "p99": 7237,
+    "max": 7268,
+    "min": 2262,
+    "mean": 4765.6
+   }
+  },
+  {
+   "batch_id": 54,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 452,
+    "lag_hist": 80,
+    "partials": 687,
+    "validate_stats": 446,
+    "write_bronze": 338,
+    "write_quarantine": 0
+   },
+   "write_s": 1.927,
+   "commit_ms": 1796047537119,
+   "started_ms": 1796047535108,
+   "durable_ms": 1796047537035,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 44.6,
+    "host_busy_pct": 79.6,
+    "pipeline_cpu_pct": 35.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4524,
+    "p90": 6517,
+    "p95": 6771,
+    "p99": 6970,
+    "max": 6998,
+    "min": 2046,
+    "mean": 4523.1
+   }
+  },
+  {
+   "batch_id": 55,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 441,
+    "lag_hist": 56,
+    "partials": 633,
+    "validate_stats": 450,
+    "write_bronze": 373,
+    "write_quarantine": 0
+   },
+   "write_s": 1.901,
+   "commit_ms": 1796047542068,
+   "started_ms": 1796047540107,
+   "durable_ms": 1796047542008,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.2,
+    "host_busy_pct": 75.8,
+    "pipeline_cpu_pct": 33.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4494,
+    "p90": 6512,
+    "p95": 6764,
+    "p99": 6961,
+    "max": 6996,
+    "min": 2014,
+    "mean": 4504.1
+   }
+  },
+  {
+   "batch_id": 56,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 469,
+    "lag_hist": 60,
+    "partials": 542,
+    "validate_stats": 599,
+    "write_bronze": 339,
+    "write_quarantine": 0
+   },
+   "write_s": 1.955,
+   "commit_ms": 1796047547128,
+   "started_ms": 1796047545109,
+   "durable_ms": 1796047547064,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.1,
+    "host_busy_pct": 75.4,
+    "pipeline_cpu_pct": 33.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4542,
+    "p90": 6563,
+    "p95": 6817,
+    "p99": 7013,
+    "max": 7043,
+    "min": 2062,
+    "mean": 4553.8
+   }
+  },
+  {
+   "batch_id": 57,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 507,
+    "lag_hist": 55,
+    "partials": 463,
+    "validate_stats": 521,
+    "write_bronze": 415,
+    "write_quarantine": 0
+   },
+   "write_s": 1.912,
+   "commit_ms": 1796047552073,
+   "started_ms": 1796047550103,
+   "durable_ms": 1796047552015,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.5,
+    "host_busy_pct": 77.3,
+    "pipeline_cpu_pct": 34.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4484,
+    "p90": 6506,
+    "p95": 6756,
+    "p99": 6962,
+    "max": 6987,
+    "min": 2007,
+    "mean": 4498.6
+   }
+  },
+  {
+   "batch_id": 58,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 540,
+    "lag_hist": 57,
+    "partials": 615,
+    "validate_stats": 446,
+    "write_bronze": 345,
+    "write_quarantine": 0
+   },
+   "write_s": 1.951,
+   "commit_ms": 1796047557090,
+   "started_ms": 1796047555079,
+   "durable_ms": 1796047557030,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 43.0,
+    "host_busy_pct": 80.4,
+    "pipeline_cpu_pct": 37.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4518,
+    "p90": 6515,
+    "p95": 6771,
+    "p99": 6967,
+    "max": 6996,
+    "min": 2048,
+    "mean": 4521.5
+   }
+  },
+  {
+   "batch_id": 59,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 587,
+    "lag_hist": 59,
+    "partials": 557,
+    "validate_stats": 537,
+    "write_bronze": 393,
+    "write_quarantine": 0
+   },
+   "write_s": 2.079,
+   "commit_ms": 1796047562287,
+   "started_ms": 1796047560145,
+   "durable_ms": 1796047562224,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 43.4,
+    "host_busy_pct": 83.2,
+    "pipeline_cpu_pct": 39.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4713,
+    "p90": 6731,
+    "p95": 6983,
+    "p99": 7186,
+    "max": 7215,
+    "min": 2233,
+    "mean": 4723.8
+   }
+  },
+  {
+   "batch_id": 60,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 460,
+    "lag_hist": 62,
+    "partials": 526,
+    "validate_stats": 383,
+    "write_bronze": 308,
+    "write_quarantine": 0
+   },
+   "write_s": 1.683,
+   "commit_ms": 1796047566848,
+   "started_ms": 1796047565099,
+   "durable_ms": 1796047566782,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 37.2,
+    "host_busy_pct": 74.1,
+    "pipeline_cpu_pct": 37.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4266,
+    "p90": 6281,
+    "p95": 6536,
+    "p99": 6735,
+    "max": 6767,
+    "min": 1783,
+    "mean": 4275.8
+   }
+  },
+  {
+   "batch_id": 61,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 460,
+    "lag_hist": 60,
+    "partials": 546,
+    "validate_stats": 403,
+    "write_bronze": 295,
+    "write_quarantine": 0
+   },
+   "write_s": 1.71,
+   "commit_ms": 1796047571880,
+   "started_ms": 1796047570107,
+   "durable_ms": 1796047571817,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 34.6,
+    "host_busy_pct": 76.2,
+    "pipeline_cpu_pct": 41.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4289,
+    "p90": 6310,
+    "p95": 6566,
+    "p99": 6763,
+    "max": 6796,
+    "min": 1815,
+    "mean": 4304.4
+   }
+  },
+  {
+   "batch_id": 62,
+   "accepted": 182272,
+   "deduplicated": 0,
+   "input": 182272,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 593,
+    "lag_hist": 58,
+    "partials": 736,
+    "validate_stats": 527,
+    "write_bronze": 424,
+    "write_quarantine": 0
+   },
+   "write_s": 2.285,
+   "commit_ms": 1796047577493,
+   "started_ms": 1796047575147,
+   "durable_ms": 1796047577432,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 45.6,
+    "host_busy_pct": 80.5,
+    "pipeline_cpu_pct": 34.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4871,
+    "p90": 6919,
+    "p95": 7176,
+    "p99": 7374,
+    "max": 7402,
+    "min": 2369,
+    "mean": 4884.9
+   }
+  },
+  {
+   "batch_id": 63,
+   "accepted": 177152,
+   "deduplicated": 0,
+   "input": 177152,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 430,
+    "lag_hist": 52,
+    "partials": 511,
+    "validate_stats": 542,
+    "write_bronze": 326,
+    "write_quarantine": 0
+   },
+   "write_s": 1.813,
+   "commit_ms": 1796047581973,
+   "started_ms": 1796047580105,
+   "durable_ms": 1796047581918,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 41.9,
+    "host_busy_pct": 75.9,
+    "pipeline_cpu_pct": 34.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4380,
+    "p90": 6344,
+    "p95": 6597,
+    "p99": 6797,
+    "max": 6824,
+    "min": 1931,
+    "mean": 4378.2
+   }
+  },
+  {
+   "batch_id": 64,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 499,
+    "lag_hist": 59,
+    "partials": 595,
+    "validate_stats": 483,
+    "write_bronze": 414,
+    "write_quarantine": 0
+   },
+   "write_s": 1.997,
+   "commit_ms": 1796047587144,
+   "started_ms": 1796047585085,
+   "durable_ms": 1796047587082,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.5,
+    "host_busy_pct": 78.7,
+    "pipeline_cpu_pct": 38.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4568,
+    "p90": 6582,
+    "p95": 6841,
+    "p99": 7038,
+    "max": 7071,
+    "min": 2087,
+    "mean": 4578.6
+   }
+  },
+  {
+   "batch_id": 65,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 578,
+    "lag_hist": 77,
+    "partials": 698,
+    "validate_stats": 527,
+    "write_bronze": 672,
+    "write_quarantine": 0
+   },
+   "write_s": 2.481,
+   "commit_ms": 1796047592662,
+   "started_ms": 1796047590099,
+   "durable_ms": 1796047592580,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 47.9,
+    "host_busy_pct": 79.3,
+    "pipeline_cpu_pct": 31.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5056,
+    "p90": 7079,
+    "p95": 7333,
+    "p99": 7535,
+    "max": 7563,
+    "min": 2583,
+    "mean": 5070.8
+   }
+  },
+  {
+   "batch_id": 66,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 531,
+    "lag_hist": 61,
+    "partials": 563,
+    "validate_stats": 486,
+    "write_bronze": 429,
+    "write_quarantine": 0
+   },
+   "write_s": 2.014,
+   "commit_ms": 1796047597184,
+   "started_ms": 1796047595105,
+   "durable_ms": 1796047597119,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.1,
+    "host_busy_pct": 71.2,
+    "pipeline_cpu_pct": 40.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4593,
+    "p90": 6606,
+    "p95": 6866,
+    "p99": 7063,
+    "max": 7095,
+    "min": 2110,
+    "mean": 4603.6
+   }
+  },
+  {
+   "batch_id": 67,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 531,
+    "lag_hist": 72,
+    "partials": 581,
+    "validate_stats": 540,
+    "write_bronze": 406,
+    "write_quarantine": 0
+   },
+   "write_s": 2.064,
+   "commit_ms": 1796047602235,
+   "started_ms": 1796047600095,
+   "durable_ms": 1796047602159,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.7,
+    "host_busy_pct": 75.4,
+    "pipeline_cpu_pct": 35.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4652,
+    "p90": 6645,
+    "p95": 6894,
+    "p99": 7099,
+    "max": 7129,
+    "min": 2174,
+    "mean": 4651.5
+   }
+  },
+  {
+   "batch_id": 68,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 518,
+    "lag_hist": 57,
+    "partials": 551,
+    "validate_stats": 377,
+    "write_bronze": 304,
+    "write_quarantine": 0
+   },
+   "write_s": 1.756,
+   "commit_ms": 1796047606917,
+   "started_ms": 1796047605101,
+   "durable_ms": 1796047606857,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 25.9,
+    "host_busy_pct": 65.5,
+    "pipeline_cpu_pct": 39.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4346,
+    "p90": 6362,
+    "p95": 6619,
+    "p99": 6816,
+    "max": 6846,
+    "min": 1867,
+    "mean": 4357.0
+   }
+  },
+  {
+   "batch_id": 69,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 464,
+    "lag_hist": 65,
+    "partials": 599,
+    "validate_stats": 443,
+    "write_bronze": 311,
+    "write_quarantine": 0
+   },
+   "write_s": 1.823,
+   "commit_ms": 1796047611964,
+   "started_ms": 1796047610073,
+   "durable_ms": 1796047611896,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.6,
+    "host_busy_pct": 69.5,
+    "pipeline_cpu_pct": 38.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4375,
+    "p90": 6398,
+    "p95": 6653,
+    "p99": 6849,
+    "max": 6881,
+    "min": 1898,
+    "mean": 4390.5
+   }
+  },
+  {
+   "batch_id": 70,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 628,
+    "lag_hist": 57,
+    "partials": 549,
+    "validate_stats": 498,
+    "write_bronze": 313,
+    "write_quarantine": 0
+   },
+   "write_s": 1.993,
+   "commit_ms": 1796047617161,
+   "started_ms": 1796047615108,
+   "durable_ms": 1796047617101,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 35.1,
+    "host_busy_pct": 75.8,
+    "pipeline_cpu_pct": 40.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4577,
+    "p90": 6597,
+    "p95": 6851,
+    "p99": 7053,
+    "max": 7078,
+    "min": 2099,
+    "mean": 4588.8
+   }
+  },
+  {
+   "batch_id": 71,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 439,
+    "lag_hist": 64,
+    "partials": 646,
+    "validate_stats": 532,
+    "write_bronze": 341,
+    "write_quarantine": 0
+   },
+   "write_s": 1.964,
+   "commit_ms": 1796047622150,
+   "started_ms": 1796047620119,
+   "durable_ms": 1796047622083,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 35.2,
+    "host_busy_pct": 72.1,
+    "pipeline_cpu_pct": 36.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4552,
+    "p90": 6563,
+    "p95": 6826,
+    "p99": 7025,
+    "max": 7053,
+    "min": 2065,
+    "mean": 4564.4
+   }
+  },
+  {
+   "batch_id": 72,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 381,
+    "lag_hist": 56,
+    "partials": 568,
+    "validate_stats": 387,
+    "write_bronze": 383,
+    "write_quarantine": 0
+   },
+   "write_s": 1.724,
+   "commit_ms": 1796047626876,
+   "started_ms": 1796047625092,
+   "durable_ms": 1796047626816,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 27.1,
+    "host_busy_pct": 60.7,
+    "pipeline_cpu_pct": 33.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4306,
+    "p90": 6300,
+    "p95": 6551,
+    "p99": 6750,
+    "max": 6781,
+    "min": 1828,
+    "mean": 4305.8
+   }
+  },
+  {
+   "batch_id": 73,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 418,
+    "lag_hist": 57,
+    "partials": 478,
+    "validate_stats": 440,
+    "write_bronze": 286,
+    "write_quarantine": 0
+   },
+   "write_s": 1.628,
+   "commit_ms": 1796047631786,
+   "started_ms": 1796047630098,
+   "durable_ms": 1796047631726,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 29.2,
+    "host_busy_pct": 66.2,
+    "pipeline_cpu_pct": 37.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4209,
+    "p90": 6232,
+    "p95": 6487,
+    "p99": 6686,
+    "max": 6715,
+    "min": 1735,
+    "mean": 4223.9
+   }
+  },
+  {
+   "batch_id": 74,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 481,
+    "lag_hist": 61,
+    "partials": 551,
+    "validate_stats": 418,
+    "write_bronze": 266,
+    "write_quarantine": 0
+   },
+   "write_s": 1.722,
+   "commit_ms": 1796047636897,
+   "started_ms": 1796047635111,
+   "durable_ms": 1796047636833,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.4,
+    "host_busy_pct": 74.0,
+    "pipeline_cpu_pct": 35.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4309,
+    "p90": 6332,
+    "p95": 6588,
+    "p99": 6783,
+    "max": 6817,
+    "min": 1832,
+    "mean": 4324.5
+   }
+  },
+  {
+   "batch_id": 75,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 423,
+    "lag_hist": 61,
+    "partials": 487,
+    "validate_stats": 461,
+    "write_bronze": 311,
+    "write_quarantine": 0
+   },
+   "write_s": 1.688,
+   "commit_ms": 1796047641829,
+   "started_ms": 1796047640077,
+   "durable_ms": 1796047641765,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 28.9,
+    "host_busy_pct": 65.3,
+    "pipeline_cpu_pct": 36.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4261,
+    "p90": 6259,
+    "p95": 6514,
+    "p99": 6709,
+    "max": 6741,
+    "min": 1791,
+    "mean": 4264.2
+   }
+  },
+  {
+   "batch_id": 76,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 506,
+    "lag_hist": 64,
+    "partials": 525,
+    "validate_stats": 421,
+    "write_bronze": 394,
+    "write_quarantine": 0
+   },
+   "write_s": 1.852,
+   "commit_ms": 1796047647013,
+   "started_ms": 1796047645093,
+   "durable_ms": 1796047646945,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.5,
+    "host_busy_pct": 73.1,
+    "pipeline_cpu_pct": 33.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4441,
+    "p90": 6458,
+    "p95": 6713,
+    "p99": 6915,
+    "max": 6944,
+    "min": 1960,
+    "mean": 4452.4
+   }
+  },
+  {
+   "batch_id": 77,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 428,
+    "lag_hist": 56,
+    "partials": 523,
+    "validate_stats": 422,
+    "write_bronze": 339,
+    "write_quarantine": 0
+   },
+   "write_s": 1.718,
+   "commit_ms": 1796047651880,
+   "started_ms": 1796047650102,
+   "durable_ms": 1796047651820,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.4,
+    "host_busy_pct": 66.8,
+    "pipeline_cpu_pct": 35.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4310,
+    "p90": 6327,
+    "p95": 6581,
+    "p99": 6783,
+    "max": 6810,
+    "min": 1829,
+    "mean": 4321.1
+   }
+  },
+  {
+   "batch_id": 78,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 383,
+    "lag_hist": 55,
+    "partials": 503,
+    "validate_stats": 406,
+    "write_bronze": 328,
+    "write_quarantine": 0
+   },
+   "write_s": 1.625,
+   "commit_ms": 1796047656774,
+   "started_ms": 1796047655090,
+   "durable_ms": 1796047656715,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 26.1,
+    "host_busy_pct": 61.7,
+    "pipeline_cpu_pct": 35.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4198,
+    "p90": 6215,
+    "p95": 6472,
+    "p99": 6667,
+    "max": 6697,
+    "min": 1718,
+    "mean": 4209.9
+   }
+  },
+  {
+   "batch_id": 79,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 507,
+    "lag_hist": 59,
+    "partials": 484,
+    "validate_stats": 468,
+    "write_bronze": 306,
+    "write_quarantine": 0
+   },
+   "write_s": 1.771,
+   "commit_ms": 1796047661949,
+   "started_ms": 1796047660115,
+   "durable_ms": 1796047661886,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 28.7,
+    "host_busy_pct": 65.6,
+    "pipeline_cpu_pct": 36.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4359,
+    "p90": 6382,
+    "p95": 6639,
+    "p99": 6838,
+    "max": 6864,
+    "min": 1882,
+    "mean": 4375.0
+   }
+  },
+  {
+   "batch_id": 80,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 454,
+    "lag_hist": 58,
+    "partials": 478,
+    "validate_stats": 491,
+    "write_bronze": 312,
+    "write_quarantine": 0
+   },
+   "write_s": 1.739,
+   "commit_ms": 1796047666902,
+   "started_ms": 1796047665101,
+   "durable_ms": 1796047666840,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.8,
+    "host_busy_pct": 69.0,
+    "pipeline_cpu_pct": 37.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4334,
+    "p90": 6331,
+    "p95": 6585,
+    "p99": 6782,
+    "max": 6814,
+    "min": 1859,
+    "mean": 4336.7
+   }
+  },
+  {
+   "batch_id": 81,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 464,
+    "lag_hist": 57,
+    "partials": 460,
+    "validate_stats": 737,
+    "write_bronze": 397,
+    "write_quarantine": 0
+   },
+   "write_s": 2.064,
+   "commit_ms": 1796047672205,
+   "started_ms": 1796047670080,
+   "durable_ms": 1796047672144,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 52.6,
+    "host_busy_pct": 83.9,
+    "pipeline_cpu_pct": 31.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4634,
+    "p90": 6654,
+    "p95": 6909,
+    "p99": 7111,
+    "max": 7137,
+    "min": 2160,
+    "mean": 4649.2
+   }
+  },
+  {
+   "batch_id": 82,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 495,
+    "lag_hist": 58,
+    "partials": 541,
+    "validate_stats": 451,
+    "write_bronze": 393,
+    "write_quarantine": 0
+   },
+   "write_s": 1.886,
+   "commit_ms": 1796047677048,
+   "started_ms": 1796047675101,
+   "durable_ms": 1796047676987,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.4,
+    "host_busy_pct": 75.0,
+    "pipeline_cpu_pct": 32.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4470,
+    "p90": 6493,
+    "p95": 6745,
+    "p99": 6944,
+    "max": 6978,
+    "min": 1992,
+    "mean": 4485.1
+   }
+  },
+  {
+   "batch_id": 83,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 434,
+    "lag_hist": 64,
+    "partials": 551,
+    "validate_stats": 500,
+    "write_bronze": 289,
+    "write_quarantine": 0
+   },
+   "write_s": 1.778,
+   "commit_ms": 1796047681946,
+   "started_ms": 1796047680100,
+   "durable_ms": 1796047681878,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 30.9,
+    "host_busy_pct": 65.0,
+    "pipeline_cpu_pct": 34.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4355,
+    "p90": 6378,
+    "p95": 6633,
+    "p99": 6832,
+    "max": 6858,
+    "min": 1880,
+    "mean": 4370.5
+   }
+  },
+  {
+   "batch_id": 84,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 424,
+    "lag_hist": 57,
+    "partials": 465,
+    "validate_stats": 397,
+    "write_bronze": 262,
+    "write_quarantine": 0
+   },
+   "write_s": 1.553,
+   "commit_ms": 1796047686692,
+   "started_ms": 1796047685079,
+   "durable_ms": 1796047686632,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 28.9,
+    "host_busy_pct": 64.6,
+    "pipeline_cpu_pct": 35.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4133,
+    "p90": 6125,
+    "p95": 6380,
+    "p99": 6581,
+    "max": 6606,
+    "min": 1655,
+    "mean": 4131.9
+   }
+  },
+  {
+   "batch_id": 85,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 453,
+    "lag_hist": 62,
+    "partials": 511,
+    "validate_stats": 554,
+    "write_bronze": 315,
+    "write_quarantine": 0
+   },
+   "write_s": 1.838,
+   "commit_ms": 1796047692026,
+   "started_ms": 1796047690121,
+   "durable_ms": 1796047691959,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 36.8,
+    "host_busy_pct": 71.0,
+    "pipeline_cpu_pct": 34.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4455,
+    "p90": 6476,
+    "p95": 6730,
+    "p99": 6926,
+    "max": 6955,
+    "min": 1950,
+    "mean": 4453.3
+   }
+  },
+  {
+   "batch_id": 86,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 401,
+    "lag_hist": 52,
+    "partials": 463,
+    "validate_stats": 416,
+    "write_bronze": 316,
+    "write_quarantine": 0
+   },
+   "write_s": 1.601,
+   "commit_ms": 1796047696737,
+   "started_ms": 1796047695080,
+   "durable_ms": 1796047696681,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 27.7,
+    "host_busy_pct": 64.6,
+    "pipeline_cpu_pct": 36.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4170,
+    "p90": 6151,
+    "p95": 6417,
+    "p99": 6614,
+    "max": 6647,
+    "min": 1696,
+    "mean": 4168.6
+   }
+  },
+  {
+   "batch_id": 87,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 465,
+    "lag_hist": 55,
+    "partials": 594,
+    "validate_stats": 461,
+    "write_bronze": 327,
+    "write_quarantine": 0
+   },
+   "write_s": 1.853,
+   "commit_ms": 1796047701973,
+   "started_ms": 1796047700062,
+   "durable_ms": 1796047701915,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.9,
+    "host_busy_pct": 66.9,
+    "pipeline_cpu_pct": 33.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4399,
+    "p90": 6417,
+    "p95": 6672,
+    "p99": 6870,
+    "max": 6899,
+    "min": 1924,
+    "mean": 4410.5
+   }
+  },
+  {
+   "batch_id": 88,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 681,
+    "lag_hist": 58,
+    "partials": 632,
+    "validate_stats": 547,
+    "write_bronze": 377,
+    "write_quarantine": 0
+   },
+   "write_s": 2.242,
+   "commit_ms": 1796047707405,
+   "started_ms": 1796047705101,
+   "durable_ms": 1796047707343,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.5,
+    "host_busy_pct": 75.9,
+    "pipeline_cpu_pct": 37.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4819,
+    "p90": 6840,
+    "p95": 7091,
+    "p99": 7292,
+    "max": 7325,
+    "min": 2342,
+    "mean": 4832.8
+   }
+  },
+  {
+   "batch_id": 89,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 557,
+    "lag_hist": 67,
+    "partials": 583,
+    "validate_stats": 812,
+    "write_bronze": 386,
+    "write_quarantine": 0
+   },
+   "write_s": 2.343,
+   "commit_ms": 1796047712514,
+   "started_ms": 1796047710100,
+   "durable_ms": 1796047712443,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.2,
+    "host_busy_pct": 78.7,
+    "pipeline_cpu_pct": 38.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4912,
+    "p90": 6929,
+    "p95": 7191,
+    "p99": 7389,
+    "max": 7415,
+    "min": 2434,
+    "mean": 4925.5
+   }
+  },
+  {
+   "batch_id": 90,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 490,
+    "lag_hist": 56,
+    "partials": 550,
+    "validate_stats": 478,
+    "write_bronze": 384,
+    "write_quarantine": 0
+   },
+   "write_s": 1.907,
+   "commit_ms": 1796047717071,
+   "started_ms": 1796047715104,
+   "durable_ms": 1796047717011,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 27.7,
+    "host_busy_pct": 68.9,
+    "pipeline_cpu_pct": 41.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4477,
+    "p90": 6492,
+    "p95": 6741,
+    "p99": 6951,
+    "max": 6977,
+    "min": 1998,
+    "mean": 4487.7
+   }
+  },
+  {
+   "batch_id": 91,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 527,
+    "lag_hist": 60,
+    "partials": 711,
+    "validate_stats": 496,
+    "write_bronze": 317,
+    "write_quarantine": 0
+   },
+   "write_s": 2.056,
+   "commit_ms": 1796047722212,
+   "started_ms": 1796047720093,
+   "durable_ms": 1796047722149,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 32.0,
+    "host_busy_pct": 71.4,
+    "pipeline_cpu_pct": 39.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4632,
+    "p90": 6627,
+    "p95": 6883,
+    "p99": 7078,
+    "max": 7111,
+    "min": 2156,
+    "mean": 4633.5
+   }
+  },
+  {
+   "batch_id": 92,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 539,
+    "lag_hist": 55,
+    "partials": 574,
+    "validate_stats": 478,
+    "write_bronze": 359,
+    "write_quarantine": 0
+   },
+   "write_s": 1.955,
+   "commit_ms": 1796047727072,
+   "started_ms": 1796047725058,
+   "durable_ms": 1796047727013,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 28.8,
+    "host_busy_pct": 68.1,
+    "pipeline_cpu_pct": 39.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4491,
+    "p90": 6511,
+    "p95": 6765,
+    "p99": 6966,
+    "max": 6997,
+    "min": 2016,
+    "mean": 4505.7
+   }
+  },
+  {
+   "batch_id": 93,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 503,
+    "lag_hist": 76,
+    "partials": 675,
+    "validate_stats": 486,
+    "write_bronze": 371,
+    "write_quarantine": 0
+   },
+   "write_s": 2.04,
+   "commit_ms": 1796047732212,
+   "started_ms": 1796047730093,
+   "durable_ms": 1796047732133,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 46.7,
+    "host_busy_pct": 79.7,
+    "pipeline_cpu_pct": 33.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4636,
+    "p90": 6628,
+    "p95": 6883,
+    "p99": 7079,
+    "max": 7107,
+    "min": 2161,
+    "mean": 4633.9
+   }
+  },
+  {
+   "batch_id": 94,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 543,
+    "lag_hist": 55,
+    "partials": 546,
+    "validate_stats": 658,
+    "write_bronze": 366,
+    "write_quarantine": 0
+   },
+   "write_s": 2.118,
+   "commit_ms": 1796047737235,
+   "started_ms": 1796047735058,
+   "durable_ms": 1796047737176,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.1,
+    "host_busy_pct": 76.2,
+    "pipeline_cpu_pct": 36.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4673,
+    "p90": 6692,
+    "p95": 6949,
+    "p99": 7146,
+    "max": 7173,
+    "min": 2198,
+    "mean": 4684.6
+   }
+  },
+  {
+   "batch_id": 95,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 455,
+    "lag_hist": 61,
+    "partials": 630,
+    "validate_stats": 534,
+    "write_bronze": 337,
+    "write_quarantine": 0
+   },
+   "write_s": 1.963,
+   "commit_ms": 1796047742128,
+   "started_ms": 1796047740101,
+   "durable_ms": 1796047742064,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 32.4,
+    "host_busy_pct": 68.2,
+    "pipeline_cpu_pct": 35.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4556,
+    "p90": 6574,
+    "p95": 6826,
+    "p99": 7029,
+    "max": 7055,
+    "min": 2075,
+    "mean": 4567.0
+   }
+  },
+  {
+   "batch_id": 96,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 399,
+    "lag_hist": 56,
+    "partials": 445,
+    "validate_stats": 434,
+    "write_bronze": 276,
+    "write_quarantine": 0
+   },
+   "write_s": 1.559,
+   "commit_ms": 1796047746681,
+   "started_ms": 1796047745062,
+   "durable_ms": 1796047746621,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 24.4,
+    "host_busy_pct": 64.5,
+    "pipeline_cpu_pct": 40.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4107,
+    "p90": 6120,
+    "p95": 6378,
+    "p99": 6578,
+    "max": 6606,
+    "min": 1631,
+    "mean": 4117.0
+   }
+  },
+  {
+   "batch_id": 97,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 474,
+    "lag_hist": 66,
+    "partials": 584,
+    "validate_stats": 504,
+    "write_bronze": 307,
+    "write_quarantine": 0
+   },
+   "write_s": 1.875,
+   "commit_ms": 1796047752034,
+   "started_ms": 1796047750090,
+   "durable_ms": 1796047751965,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 32.8,
+    "host_busy_pct": 68.2,
+    "pipeline_cpu_pct": 35.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4444,
+    "p90": 6462,
+    "p95": 6720,
+    "p99": 6913,
+    "max": 6947,
+    "min": 1966,
+    "mean": 4455.5
+   }
+  },
+  {
+   "batch_id": 98,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 455,
+    "lag_hist": 59,
+    "partials": 510,
+    "validate_stats": 411,
+    "write_bronze": 307,
+    "write_quarantine": 0
+   },
+   "write_s": 1.688,
+   "commit_ms": 1796047756836,
+   "started_ms": 1796047755085,
+   "durable_ms": 1796047756773,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 29.9,
+    "host_busy_pct": 66.7,
+    "pipeline_cpu_pct": 36.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4273,
+    "p90": 6261,
+    "p95": 6513,
+    "p99": 6715,
+    "max": 6748,
+    "min": 1794,
+    "mean": 4270.9
+   }
+  },
+  {
+   "batch_id": 99,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 522,
+    "lag_hist": 67,
+    "partials": 597,
+    "validate_stats": 625,
+    "write_bronze": 425,
+    "write_quarantine": 0
+   },
+   "write_s": 2.175,
+   "commit_ms": 1796047762352,
+   "started_ms": 1796047760107,
+   "durable_ms": 1796047762282,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 44.1,
+    "host_busy_pct": 76.2,
+    "pipeline_cpu_pct": 32.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4774,
+    "p90": 6796,
+    "p95": 7050,
+    "p99": 7247,
+    "max": 7280,
+    "min": 2300,
+    "mean": 4788.1
+   }
+  },
+  {
+   "batch_id": 100,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 391,
+    "lag_hist": 64,
+    "partials": 532,
+    "validate_stats": 401,
+    "write_bronze": 288,
+    "write_quarantine": 0
+   },
+   "write_s": 1.618,
+   "commit_ms": 1796047766750,
+   "started_ms": 1796047765064,
+   "durable_ms": 1796047766682,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.5,
+    "host_busy_pct": 67.9,
+    "pipeline_cpu_pct": 36.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4168,
+    "p90": 6187,
+    "p95": 6443,
+    "p99": 6642,
+    "max": 6669,
+    "min": 1691,
+    "mean": 4181.9
+   }
+  },
+  {
+   "batch_id": 101,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 535,
+    "lag_hist": 62,
+    "partials": 680,
+    "validate_stats": 483,
+    "write_bronze": 331,
+    "write_quarantine": 0
+   },
+   "write_s": 2.035,
+   "commit_ms": 1796047772201,
+   "started_ms": 1796047770100,
+   "durable_ms": 1796047772135,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.8,
+    "host_busy_pct": 72.8,
+    "pipeline_cpu_pct": 41.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4617,
+    "p90": 6632,
+    "p95": 6888,
+    "p99": 7092,
+    "max": 7117,
+    "min": 2139,
+    "mean": 4628.6
+   }
+  },
+  {
+   "batch_id": 102,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 525,
+    "lag_hist": 53,
+    "partials": 528,
+    "validate_stats": 500,
+    "write_bronze": 371,
+    "write_quarantine": 0
+   },
+   "write_s": 1.93,
+   "commit_ms": 1796047777091,
+   "started_ms": 1796047775105,
+   "durable_ms": 1796047777035,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 27.5,
+    "host_busy_pct": 69.5,
+    "pipeline_cpu_pct": 42.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4511,
+    "p90": 6528,
+    "p95": 6784,
+    "p99": 6980,
+    "max": 7010,
+    "min": 1999,
+    "mean": 4508.0
+   }
+  },
+  {
+   "batch_id": 103,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 456,
+    "lag_hist": 54,
+    "partials": 518,
+    "validate_stats": 470,
+    "write_bronze": 338,
+    "write_quarantine": 0
+   },
+   "write_s": 1.787,
+   "commit_ms": 1796047781938,
+   "started_ms": 1796047780093,
+   "durable_ms": 1796047781880,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 29.4,
+    "host_busy_pct": 69.1,
+    "pipeline_cpu_pct": 39.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4349,
+    "p90": 6340,
+    "p95": 6596,
+    "p99": 6796,
+    "max": 6822,
+    "min": 1871,
+    "mean": 4346.8
+   }
+  },
+  {
+   "batch_id": 104,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 412,
+    "lag_hist": 60,
+    "partials": 516,
+    "validate_stats": 415,
+    "write_bronze": 348,
+    "write_quarantine": 0
+   },
+   "write_s": 1.695,
+   "commit_ms": 1796047786827,
+   "started_ms": 1796047785068,
+   "durable_ms": 1796047786763,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.1,
+    "host_busy_pct": 69.8,
+    "pipeline_cpu_pct": 36.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4253,
+    "p90": 6246,
+    "p95": 6498,
+    "p99": 6699,
+    "max": 6727,
+    "min": 1779,
+    "mean": 4252.0
+   }
+  },
+  {
+   "batch_id": 105,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 487,
+    "lag_hist": 58,
+    "partials": 457,
+    "validate_stats": 625,
+    "write_bronze": 372,
+    "write_quarantine": 0
+   },
+   "write_s": 1.947,
+   "commit_ms": 1796047792085,
+   "started_ms": 1796047790077,
+   "durable_ms": 1796047792024,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.4,
+    "host_busy_pct": 73.3,
+    "pipeline_cpu_pct": 33.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4509,
+    "p90": 6526,
+    "p95": 6782,
+    "p99": 6984,
+    "max": 7014,
+    "min": 2033,
+    "mean": 4520.8
+   }
+  },
+  {
+   "batch_id": 106,
+   "accepted": 179256,
+   "deduplicated": 0,
+   "input": 179256,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 464,
+    "lag_hist": 58,
+    "partials": 483,
+    "validate_stats": 389,
+    "write_bronze": 315,
+    "write_quarantine": 0
+   },
+   "write_s": 1.657,
+   "commit_ms": 1796047796783,
+   "started_ms": 1796047795064,
+   "durable_ms": 1796047796721,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 36.6,
+    "host_busy_pct": 71.5,
+    "pipeline_cpu_pct": 35.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4225,
+    "p90": 6216,
+    "p95": 6471,
+    "p99": 6675,
+    "max": 6704,
+    "min": 1721,
+    "mean": 4224.9
+   }
+  },
+  {
+   "batch_id": 107,
+   "accepted": 181192,
+   "deduplicated": 0,
+   "input": 181192,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 549,
+    "lag_hist": 63,
+    "partials": 559,
+    "validate_stats": 489,
+    "write_bronze": 339,
+    "write_quarantine": 0
+   },
+   "write_s": 1.941,
+   "commit_ms": 1796047802109,
+   "started_ms": 1796047800101,
+   "durable_ms": 1796047802042,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.1,
+    "host_busy_pct": 69.7,
+    "pipeline_cpu_pct": 38.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4538,
+    "p90": 6559,
+    "p95": 6817,
+    "p99": 7013,
+    "max": 7043,
+    "min": 2030,
+    "mean": 4539.9
+   }
+  },
+  {
+   "batch_id": 108,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 508,
+    "lag_hist": 55,
+    "partials": 535,
+    "validate_stats": 443,
+    "write_bronze": 305,
+    "write_quarantine": 0
+   },
+   "write_s": 1.798,
+   "commit_ms": 1796047806913,
+   "started_ms": 1796047805056,
+   "durable_ms": 1796047806854,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 26.0,
+    "host_busy_pct": 68.4,
+    "pipeline_cpu_pct": 42.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4349,
+    "p90": 6341,
+    "p95": 6595,
+    "p99": 6791,
+    "max": 6820,
+    "min": 1870,
+    "mean": 4346.4
+   }
+  },
+  {
+   "batch_id": 109,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 387,
+    "lag_hist": 57,
+    "partials": 673,
+    "validate_stats": 403,
+    "write_bronze": 275,
+    "write_quarantine": 0
+   },
+   "write_s": 1.743,
+   "commit_ms": 1796047811897,
+   "started_ms": 1796047810094,
+   "durable_ms": 1796047811837,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 28.3,
+    "host_busy_pct": 64.8,
+    "pipeline_cpu_pct": 36.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4324,
+    "p90": 6341,
+    "p95": 6597,
+    "p99": 6797,
+    "max": 6825,
+    "min": 1849,
+    "mean": 4337.1
+   }
+  },
+  {
+   "batch_id": 110,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 469,
+    "lag_hist": 63,
+    "partials": 583,
+    "validate_stats": 523,
+    "write_bronze": 320,
+    "write_quarantine": 0
+   },
+   "write_s": 1.903,
+   "commit_ms": 1796047817055,
+   "started_ms": 1796047815086,
+   "durable_ms": 1796047816989,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.0,
+    "host_busy_pct": 73.2,
+    "pipeline_cpu_pct": 35.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4468,
+    "p90": 6489,
+    "p95": 6741,
+    "p99": 6943,
+    "max": 6972,
+    "min": 1991,
+    "mean": 4482.9
+   }
+  },
+  {
+   "batch_id": 111,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 651,
+    "lag_hist": 55,
+    "partials": 488,
+    "validate_stats": 503,
+    "write_bronze": 409,
+    "write_quarantine": 0
+   },
+   "write_s": 2.056,
+   "commit_ms": 1796047822225,
+   "started_ms": 1796047820111,
+   "durable_ms": 1796047822167,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.5,
+    "host_busy_pct": 74.1,
+    "pipeline_cpu_pct": 31.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4645,
+    "p90": 6663,
+    "p95": 6912,
+    "p99": 7114,
+    "max": 7146,
+    "min": 2162,
+    "mean": 4654.7
+   }
+  },
+  {
+   "batch_id": 112,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 537,
+    "lag_hist": 60,
+    "partials": 675,
+    "validate_stats": 409,
+    "write_bronze": 351,
+    "write_quarantine": 0
+   },
+   "write_s": 1.978,
+   "commit_ms": 1796047827131,
+   "started_ms": 1796047825089,
+   "durable_ms": 1796047827067,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.6,
+    "host_busy_pct": 73.6,
+    "pipeline_cpu_pct": 40.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4564,
+    "p90": 6552,
+    "p95": 6812,
+    "p99": 7008,
+    "max": 7036,
+    "min": 2089,
+    "mean": 4563.3
+   }
+  },
+  {
+   "batch_id": 113,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 487,
+    "lag_hist": 57,
+    "partials": 559,
+    "validate_stats": 560,
+    "write_bronze": 328,
+    "write_quarantine": 0
+   },
+   "write_s": 1.939,
+   "commit_ms": 1796047832053,
+   "started_ms": 1796047830053,
+   "durable_ms": 1796047831992,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 32.8,
+    "host_busy_pct": 71.2,
+    "pipeline_cpu_pct": 38.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4482,
+    "p90": 6505,
+    "p95": 6756,
+    "p99": 6957,
+    "max": 6985,
+    "min": 2005,
+    "mean": 4496.0
+   }
+  },
+  {
+   "batch_id": 114,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 373,
+    "lag_hist": 57,
+    "partials": 513,
+    "validate_stats": 408,
+    "write_bronze": 288,
+    "write_quarantine": 0
+   },
+   "write_s": 1.589,
+   "commit_ms": 1796047836739,
+   "started_ms": 1796047835088,
+   "durable_ms": 1796047836677,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 24.5,
+    "host_busy_pct": 61.2,
+    "pipeline_cpu_pct": 36.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4162,
+    "p90": 6180,
+    "p95": 6436,
+    "p99": 6633,
+    "max": 6665,
+    "min": 1685,
+    "mean": 4174.2
+   }
+  },
+  {
+   "batch_id": 115,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 441,
+    "lag_hist": 61,
+    "partials": 506,
+    "validate_stats": 445,
+    "write_bronze": 299,
+    "write_quarantine": 0
+   },
+   "write_s": 1.697,
+   "commit_ms": 1796047841864,
+   "started_ms": 1796047840102,
+   "durable_ms": 1796047841799,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 30.5,
+    "host_busy_pct": 65.2,
+    "pipeline_cpu_pct": 34.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4275,
+    "p90": 6298,
+    "p95": 6554,
+    "p99": 6753,
+    "max": 6782,
+    "min": 1799,
+    "mean": 4290.8
+   }
+  },
+  {
+   "batch_id": 116,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 416,
+    "lag_hist": 61,
+    "partials": 484,
+    "validate_stats": 485,
+    "write_bronze": 322,
+    "write_quarantine": 0
+   },
+   "write_s": 1.713,
+   "commit_ms": 1796047846838,
+   "started_ms": 1796047845061,
+   "durable_ms": 1796047846774,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 30.3,
+    "host_busy_pct": 67.5,
+    "pipeline_cpu_pct": 37.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4277,
+    "p90": 6263,
+    "p95": 6520,
+    "p99": 6718,
+    "max": 6750,
+    "min": 1794,
+    "mean": 4273.5
+   }
+  },
+  {
+   "batch_id": 117,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 591,
+    "lag_hist": 63,
+    "partials": 572,
+    "validate_stats": 462,
+    "write_bronze": 420,
+    "write_quarantine": 0
+   },
+   "write_s": 2.05,
+   "commit_ms": 1796047852237,
+   "started_ms": 1796047850120,
+   "durable_ms": 1796047852170,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 37.5,
+    "host_busy_pct": 75.8,
+    "pipeline_cpu_pct": 38.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4662,
+    "p90": 6686,
+    "p95": 6939,
+    "p99": 7141,
+    "max": 7167,
+    "min": 2188,
+    "mean": 4677.6
+   }
+  },
+  {
+   "batch_id": 118,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 464,
+    "lag_hist": 58,
+    "partials": 585,
+    "validate_stats": 489,
+    "write_bronze": 309,
+    "write_quarantine": 0
+   },
+   "write_s": 1.851,
+   "commit_ms": 1796047857000,
+   "started_ms": 1796047855088,
+   "durable_ms": 1796047856939,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 27.0,
+    "host_busy_pct": 69.4,
+    "pipeline_cpu_pct": 42.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4427,
+    "p90": 6447,
+    "p95": 6704,
+    "p99": 6903,
+    "max": 6922,
+    "min": 1948,
+    "mean": 4439.8
+   }
+  },
+  {
+   "batch_id": 119,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 544,
+    "lag_hist": 61,
+    "partials": 506,
+    "validate_stats": 585,
+    "write_bronze": 438,
+    "write_quarantine": 0
+   },
+   "write_s": 2.079,
+   "commit_ms": 1796047862234,
+   "started_ms": 1796047860091,
+   "durable_ms": 1796047862170,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.8,
+    "host_busy_pct": 72.7,
+    "pipeline_cpu_pct": 40.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4649,
+    "p90": 6672,
+    "p95": 6925,
+    "p99": 7125,
+    "max": 7156,
+    "min": 2175,
+    "mean": 4664.9
+   }
+  },
+  {
+   "batch_id": 120,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 548,
+    "lag_hist": 52,
+    "partials": 589,
+    "validate_stats": 513,
+    "write_bronze": 368,
+    "write_quarantine": 0
+   },
+   "write_s": 2.022,
+   "commit_ms": 1796047867183,
+   "started_ms": 1796047865104,
+   "durable_ms": 1796047867126,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.0,
+    "host_busy_pct": 71.1,
+    "pipeline_cpu_pct": 40.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4600,
+    "p90": 6617,
+    "p95": 6874,
+    "p99": 7077,
+    "max": 7105,
+    "min": 2122,
+    "mean": 4614.4
+   }
+  },
+  {
+   "batch_id": 121,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 421,
+    "lag_hist": 58,
+    "partials": 621,
+    "validate_stats": 449,
+    "write_bronze": 324,
+    "write_quarantine": 0
+   },
+   "write_s": 1.82,
+   "commit_ms": 1796047871938,
+   "started_ms": 1796047870057,
+   "durable_ms": 1796047871877,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 25.8,
+    "host_busy_pct": 63.2,
+    "pipeline_cpu_pct": 37.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4371,
+    "p90": 6366,
+    "p95": 6621,
+    "p99": 6818,
+    "max": 6851,
+    "min": 1897,
+    "mean": 4373.6
+   }
+  },
+  {
+   "batch_id": 122,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 488,
+    "lag_hist": 56,
+    "partials": 534,
+    "validate_stats": 646,
+    "write_bronze": 267,
+    "write_quarantine": 0
+   },
+   "write_s": 1.939,
+   "commit_ms": 1796047877084,
+   "started_ms": 1796047875085,
+   "durable_ms": 1796047877024,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.6,
+    "host_busy_pct": 72.5,
+    "pipeline_cpu_pct": 33.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4516,
+    "p90": 6537,
+    "p95": 6792,
+    "p99": 6987,
+    "max": 7016,
+    "min": 2040,
+    "mean": 4528.5
+   }
+  },
+  {
+   "batch_id": 123,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 431,
+    "lag_hist": 64,
+    "partials": 693,
+    "validate_stats": 363,
+    "write_bronze": 349,
+    "write_quarantine": 0
+   },
+   "write_s": 1.841,
+   "commit_ms": 1796047881966,
+   "started_ms": 1796047880057,
+   "durable_ms": 1796047881898,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.0,
+    "host_busy_pct": 70.7,
+    "pipeline_cpu_pct": 31.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4385,
+    "p90": 6404,
+    "p95": 6659,
+    "p99": 6860,
+    "max": 6884,
+    "min": 1907,
+    "mean": 4396.3
+   }
+  },
+  {
+   "batch_id": 124,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 404,
+    "lag_hist": 64,
+    "partials": 532,
+    "validate_stats": 406,
+    "write_bronze": 302,
+    "write_quarantine": 0
+   },
+   "write_s": 1.65,
+   "commit_ms": 1796047886802,
+   "started_ms": 1796047885084,
+   "durable_ms": 1796047886734,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 27.0,
+    "host_busy_pct": 62.8,
+    "pipeline_cpu_pct": 35.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4214,
+    "p90": 6229,
+    "p95": 6484,
+    "p99": 6685,
+    "max": 6714,
+    "min": 1736,
+    "mean": 4226.2
+   }
+  },
+  {
+   "batch_id": 125,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 463,
+    "lag_hist": 58,
+    "partials": 499,
+    "validate_stats": 485,
+    "write_bronze": 294,
+    "write_quarantine": 0
+   },
+   "write_s": 1.746,
+   "commit_ms": 1796047891899,
+   "started_ms": 1796047890091,
+   "durable_ms": 1796047891837,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.1,
+    "host_busy_pct": 66.4,
+    "pipeline_cpu_pct": 35.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4335,
+    "p90": 6332,
+    "p95": 6587,
+    "p99": 6783,
+    "max": 6813,
+    "min": 1860,
+    "mean": 4337.2
+   }
+  },
+  {
+   "batch_id": 126,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 463,
+    "lag_hist": 54,
+    "partials": 491,
+    "validate_stats": 444,
+    "write_bronze": 305,
+    "write_quarantine": 0
+   },
+   "write_s": 1.708,
+   "commit_ms": 1796047896848,
+   "started_ms": 1796047895082,
+   "durable_ms": 1796047896790,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 25.1,
+    "host_busy_pct": 62.1,
+    "pipeline_cpu_pct": 37.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4286,
+    "p90": 6305,
+    "p95": 6561,
+    "p99": 6756,
+    "max": 6786,
+    "min": 1805,
+    "mean": 4298.1
+   }
+  },
+  {
+   "batch_id": 127,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 668,
+    "lag_hist": 86,
+    "partials": 636,
+    "validate_stats": 613,
+    "write_bronze": 491,
+    "write_quarantine": 0
+   },
+   "write_s": 2.414,
+   "commit_ms": 1796047902630,
+   "started_ms": 1796047900126,
+   "durable_ms": 1796047902540,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 43.1,
+    "host_busy_pct": 75.2,
+    "pipeline_cpu_pct": 32.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5025,
+    "p90": 7049,
+    "p95": 7304,
+    "p99": 7501,
+    "max": 7530,
+    "min": 2523,
+    "mean": 5027.7
+   }
+  },
+  {
+   "batch_id": 128,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 461,
+    "lag_hist": 55,
+    "partials": 516,
+    "validate_stats": 478,
+    "write_bronze": 295,
+    "write_quarantine": 0
+   },
+   "write_s": 1.755,
+   "commit_ms": 1796047906922,
+   "started_ms": 1796047905109,
+   "durable_ms": 1796047906864,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 34.6,
+    "host_busy_pct": 69.4,
+    "pipeline_cpu_pct": 34.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4346,
+    "p90": 6339,
+    "p95": 6592,
+    "p99": 6792,
+    "max": 6823,
+    "min": 1872,
+    "mean": 4345.0
+   }
+  },
+  {
+   "batch_id": 129,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 598,
+    "lag_hist": 52,
+    "partials": 683,
+    "validate_stats": 506,
+    "write_bronze": 546,
+    "write_quarantine": 0
+   },
+   "write_s": 2.338,
+   "commit_ms": 1796047912464,
+   "started_ms": 1796047910070,
+   "durable_ms": 1796047912408,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 40.9,
+    "host_busy_pct": 76.3,
+    "pipeline_cpu_pct": 35.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4908,
+    "p90": 6904,
+    "p95": 7159,
+    "p99": 7358,
+    "max": 7385,
+    "min": 2435,
+    "mean": 4911.9
+   }
+  },
+  {
+   "batch_id": 130,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 506,
+    "lag_hist": 55,
+    "partials": 538,
+    "validate_stats": 402,
+    "write_bronze": 297,
+    "write_quarantine": 0
+   },
+   "write_s": 1.749,
+   "commit_ms": 1796047916898,
+   "started_ms": 1796047915091,
+   "durable_ms": 1796047916840,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 26.9,
+    "host_busy_pct": 65.4,
+    "pipeline_cpu_pct": 38.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4338,
+    "p90": 6359,
+    "p95": 6613,
+    "p99": 6811,
+    "max": 6839,
+    "min": 1832,
+    "mean": 4337.3
+   }
+  },
+  {
+   "batch_id": 131,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 595,
+    "lag_hist": 60,
+    "partials": 666,
+    "validate_stats": 483,
+    "write_bronze": 396,
+    "write_quarantine": 0
+   },
+   "write_s": 2.144,
+   "commit_ms": 1796047922318,
+   "started_ms": 1796047920111,
+   "durable_ms": 1796047922255,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 42.2,
+    "host_busy_pct": 77.0,
+    "pipeline_cpu_pct": 34.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4717,
+    "p90": 6735,
+    "p95": 6995,
+    "p99": 7190,
+    "max": 7220,
+    "min": 2241,
+    "mean": 4731.5
+   }
+  },
+  {
+   "batch_id": 132,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 450,
+    "lag_hist": 51,
+    "partials": 544,
+    "validate_stats": 554,
+    "write_bronze": 279,
+    "write_quarantine": 0
+   },
+   "write_s": 1.833,
+   "commit_ms": 1796047926988,
+   "started_ms": 1796047925101,
+   "durable_ms": 1796047926934,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 29.5,
+    "host_busy_pct": 68.3,
+    "pipeline_cpu_pct": 38.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4421,
+    "p90": 6413,
+    "p95": 6665,
+    "p99": 6863,
+    "max": 6893,
+    "min": 1945,
+    "mean": 4418.6
+   }
+  },
+  {
+   "batch_id": 133,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 582,
+    "lag_hist": 71,
+    "partials": 720,
+    "validate_stats": 487,
+    "write_bronze": 308,
+    "write_quarantine": 0
+   },
+   "write_s": 2.102,
+   "commit_ms": 1796047932232,
+   "started_ms": 1796047930055,
+   "durable_ms": 1796047932157,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 35.8,
+    "host_busy_pct": 73.0,
+    "pipeline_cpu_pct": 37.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4657,
+    "p90": 6653,
+    "p95": 6909,
+    "p99": 7111,
+    "max": 7131,
+    "min": 2192,
+    "mean": 4663.9
+   }
+  },
+  {
+   "batch_id": 134,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 813,
+    "lag_hist": 61,
+    "partials": 625,
+    "validate_stats": 639,
+    "write_bronze": 446,
+    "write_quarantine": 0
+   },
+   "write_s": 2.529,
+   "commit_ms": 1796047937715,
+   "started_ms": 1796047935121,
+   "durable_ms": 1796047937650,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 45.8,
+    "host_busy_pct": 80.0,
+    "pipeline_cpu_pct": 34.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5149,
+    "p90": 7172,
+    "p95": 7426,
+    "p99": 7628,
+    "max": 7655,
+    "min": 2645,
+    "mean": 5150.6
+   }
+  },
+  {
+   "batch_id": 135,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 538,
+    "lag_hist": 61,
+    "partials": 543,
+    "validate_stats": 528,
+    "write_bronze": 337,
+    "write_quarantine": 0
+   },
+   "write_s": 1.951,
+   "commit_ms": 1796047942091,
+   "started_ms": 1796047940075,
+   "durable_ms": 1796047942026,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 32.5,
+    "host_busy_pct": 72.1,
+    "pipeline_cpu_pct": 39.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4522,
+    "p90": 6514,
+    "p95": 6762,
+    "p99": 6969,
+    "max": 6997,
+    "min": 2044,
+    "mean": 4520.2
+   }
+  },
+  {
+   "batch_id": 136,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 436,
+    "lag_hist": 51,
+    "partials": 513,
+    "validate_stats": 436,
+    "write_bronze": 356,
+    "write_quarantine": 0
+   },
+   "write_s": 1.747,
+   "commit_ms": 1796047946888,
+   "started_ms": 1796047945087,
+   "durable_ms": 1796047946834,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 26.6,
+    "host_busy_pct": 63.0,
+    "pipeline_cpu_pct": 36.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4325,
+    "p90": 6344,
+    "p95": 6593,
+    "p99": 6795,
+    "max": 6828,
+    "min": 1847,
+    "mean": 4336.4
+   }
+  },
+  {
+   "batch_id": 137,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 414,
+    "lag_hist": 60,
+    "partials": 520,
+    "validate_stats": 441,
+    "write_bronze": 292,
+    "write_quarantine": 0
+   },
+   "write_s": 1.672,
+   "commit_ms": 1796047951834,
+   "started_ms": 1796047950098,
+   "durable_ms": 1796047951770,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 30.8,
+    "host_busy_pct": 68.0,
+    "pipeline_cpu_pct": 37.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4254,
+    "p90": 6274,
+    "p95": 6530,
+    "p99": 6725,
+    "max": 6759,
+    "min": 1775,
+    "mean": 4266.1
+   }
+  },
+  {
+   "batch_id": 138,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 550,
+    "lag_hist": 54,
+    "partials": 550,
+    "validate_stats": 546,
+    "write_bronze": 337,
+    "write_quarantine": 0
+   },
+   "write_s": 1.989,
+   "commit_ms": 1796047957143,
+   "started_ms": 1796047955095,
+   "durable_ms": 1796047957084,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 30.4,
+    "host_busy_pct": 70.3,
+    "pipeline_cpu_pct": 39.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4563,
+    "p90": 6580,
+    "p95": 6835,
+    "p99": 7032,
+    "max": 7067,
+    "min": 2074,
+    "mean": 4573.9
+   }
+  },
+  {
+   "batch_id": 139,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 543,
+    "lag_hist": 56,
+    "partials": 602,
+    "validate_stats": 562,
+    "write_bronze": 307,
+    "write_quarantine": 0
+   },
+   "write_s": 2.019,
+   "commit_ms": 1796047962145,
+   "started_ms": 1796047960066,
+   "durable_ms": 1796047962085,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 34.7,
+    "host_busy_pct": 71.9,
+    "pipeline_cpu_pct": 37.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4585,
+    "p90": 6571,
+    "p95": 6831,
+    "p99": 7027,
+    "max": 7059,
+    "min": 2110,
+    "mean": 4582.8
+   }
+  },
+  {
+   "batch_id": 140,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 428,
+    "lag_hist": 58,
+    "partials": 670,
+    "validate_stats": 481,
+    "write_bronze": 326,
+    "write_quarantine": 0
+   },
+   "write_s": 1.911,
+   "commit_ms": 1796047967078,
+   "started_ms": 1796047965106,
+   "durable_ms": 1796047967017,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.9,
+    "host_busy_pct": 73.3,
+    "pipeline_cpu_pct": 34.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4505,
+    "p90": 6528,
+    "p95": 6786,
+    "p99": 6983,
+    "max": 7012,
+    "min": 2005,
+    "mean": 4508.5
+   }
+  },
+  {
+   "batch_id": 141,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 515,
+    "lag_hist": 65,
+    "partials": 554,
+    "validate_stats": 638,
+    "write_bronze": 407,
+    "write_quarantine": 0
+   },
+   "write_s": 2.119,
+   "commit_ms": 1796047972244,
+   "started_ms": 1796047970055,
+   "durable_ms": 1796047972174,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.4,
+    "host_busy_pct": 71.6,
+    "pipeline_cpu_pct": 33.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4661,
+    "p90": 6652,
+    "p95": 6905,
+    "p99": 7108,
+    "max": 7133,
+    "min": 2184,
+    "mean": 4659.5
+   }
+  },
+  {
+   "batch_id": 142,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 448,
+    "lag_hist": 64,
+    "partials": 518,
+    "validate_stats": 628,
+    "write_bronze": 309,
+    "write_quarantine": 0
+   },
+   "write_s": 1.909,
+   "commit_ms": 1796047977229,
+   "started_ms": 1796047975252,
+   "durable_ms": 1796047977161,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 53.1,
+    "host_busy_pct": 84.4,
+    "pipeline_cpu_pct": 31.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4641,
+    "p90": 6659,
+    "p95": 6916,
+    "p99": 7117,
+    "max": 7144,
+    "min": 2163,
+    "mean": 4653.4
+   }
+  },
+  {
+   "batch_id": 143,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 569,
+    "lag_hist": 76,
+    "partials": 531,
+    "validate_stats": 792,
+    "write_bronze": 442,
+    "write_quarantine": 0
+   },
+   "write_s": 2.341,
+   "commit_ms": 1796047982529,
+   "started_ms": 1796047980108,
+   "durable_ms": 1796047982449,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 62.9,
+    "host_busy_pct": 90.0,
+    "pipeline_cpu_pct": 27.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4925,
+    "p90": 6937,
+    "p95": 7198,
+    "p99": 7395,
+    "max": 7424,
+    "min": 2441,
+    "mean": 4934.7
+   }
+  },
+  {
+   "batch_id": 144,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 581,
+    "lag_hist": 54,
+    "partials": 630,
+    "validate_stats": 578,
+    "write_bronze": 539,
+    "write_quarantine": 0
+   },
+   "write_s": 2.346,
+   "commit_ms": 1796047987506,
+   "started_ms": 1796047985101,
+   "durable_ms": 1796047987447,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 62.7,
+    "host_busy_pct": 89.4,
+    "pipeline_cpu_pct": 26.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4937,
+    "p90": 6935,
+    "p95": 7192,
+    "p99": 7390,
+    "max": 7419,
+    "min": 2462,
+    "mean": 4940.1
+   }
+  },
+  {
+   "batch_id": 145,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 709,
+    "lag_hist": 59,
+    "partials": 548,
+    "validate_stats": 964,
+    "write_bronze": 407,
+    "write_quarantine": 0
+   },
+   "write_s": 2.634,
+   "commit_ms": 1796047992829,
+   "started_ms": 1796047990131,
+   "durable_ms": 1796047992765,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 65.9,
+    "host_busy_pct": 92.4,
+    "pipeline_cpu_pct": 26.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5257,
+    "p90": 7274,
+    "p95": 7521,
+    "p99": 7731,
+    "max": 7760,
+    "min": 2752,
+    "mean": 5252.5
+   }
+  },
+  {
+   "batch_id": 146,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 533,
+    "lag_hist": 53,
+    "partials": 476,
+    "validate_stats": 770,
+    "write_bronze": 436,
+    "write_quarantine": 0
+   },
+   "write_s": 2.22,
+   "commit_ms": 1796047997409,
+   "started_ms": 1796047995131,
+   "durable_ms": 1796047997351,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 65.6,
+    "host_busy_pct": 90.4,
+    "pipeline_cpu_pct": 24.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4836,
+    "p90": 6824,
+    "p95": 7079,
+    "p99": 7275,
+    "max": 7308,
+    "min": 2356,
+    "mean": 4831.6
+   }
+  },
+  {
+   "batch_id": 147,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 535,
+    "lag_hist": 76,
+    "partials": 555,
+    "validate_stats": 735,
+    "write_bronze": 509,
+    "write_quarantine": 0
+   },
+   "write_s": 2.342,
+   "commit_ms": 1796048002572,
+   "started_ms": 1796048000149,
+   "durable_ms": 1796048002491,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 61.2,
+    "host_busy_pct": 88.9,
+    "pipeline_cpu_pct": 27.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4972,
+    "p90": 6986,
+    "p95": 7246,
+    "p99": 7438,
+    "max": 7469,
+    "min": 2493,
+    "mean": 4980.3
+   }
+  },
+  {
+   "batch_id": 148,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 620,
+    "lag_hist": 63,
+    "partials": 624,
+    "validate_stats": 580,
+    "write_bronze": 316,
+    "write_quarantine": 0
+   },
+   "write_s": 2.147,
+   "commit_ms": 1796048007342,
+   "started_ms": 1796048005126,
+   "durable_ms": 1796048007273,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 52.5,
+    "host_busy_pct": 89.5,
+    "pipeline_cpu_pct": 37.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4742,
+    "p90": 6757,
+    "p95": 7021,
+    "p99": 7214,
+    "max": 7243,
+    "min": 2269,
+    "mean": 4754.9
+   }
+  },
+  {
+   "batch_id": 149,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 636,
+    "lag_hist": 55,
+    "partials": 615,
+    "validate_stats": 718,
+    "write_bronze": 399,
+    "write_quarantine": 0
+   },
+   "write_s": 2.376,
+   "commit_ms": 1796048012535,
+   "started_ms": 1796048010099,
+   "durable_ms": 1796048012475,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 56.9,
+    "host_busy_pct": 91.6,
+    "pipeline_cpu_pct": 34.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4970,
+    "p90": 6957,
+    "p95": 7213,
+    "p99": 7408,
+    "max": 7439,
+    "min": 2494,
+    "mean": 4965.9
+   }
+  },
+  {
+   "batch_id": 150,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 606,
+    "lag_hist": 69,
+    "partials": 686,
+    "validate_stats": 656,
+    "write_bronze": 591,
+    "write_quarantine": 0
+   },
+   "write_s": 2.545,
+   "commit_ms": 1796048017705,
+   "started_ms": 1796048015086,
+   "durable_ms": 1796048017631,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 64.5,
+    "host_busy_pct": 93.4,
+    "pipeline_cpu_pct": 28.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5112,
+    "p90": 7137,
+    "p95": 7395,
+    "p99": 7586,
+    "max": 7615,
+    "min": 2635,
+    "mean": 5129.8
+   }
+  },
+  {
+   "batch_id": 151,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 538,
+    "lag_hist": 78,
+    "partials": 687,
+    "validate_stats": 642,
+    "write_bronze": 382,
+    "write_quarantine": 0
+   },
+   "write_s": 2.257,
+   "commit_ms": 1796048022436,
+   "started_ms": 1796048020095,
+   "durable_ms": 1796048022352,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 57.7,
+    "host_busy_pct": 87.8,
+    "pipeline_cpu_pct": 30.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4833,
+    "p90": 6848,
+    "p95": 7103,
+    "p99": 7299,
+    "max": 7337,
+    "min": 2355,
+    "mean": 4845.5
+   }
+  },
+  {
+   "batch_id": 152,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 623,
+    "lag_hist": 63,
+    "partials": 631,
+    "validate_stats": 866,
+    "write_bronze": 436,
+    "write_quarantine": 0
+   },
+   "write_s": 2.563,
+   "commit_ms": 1796048027705,
+   "started_ms": 1796048025074,
+   "durable_ms": 1796048027637,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 43.1,
+    "host_busy_pct": 77.8,
+    "pipeline_cpu_pct": 34.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5112,
+    "p90": 7131,
+    "p95": 7386,
+    "p99": 7583,
+    "max": 7615,
+    "min": 2637,
+    "mean": 5125.0
+   }
+  },
+  {
+   "batch_id": 153,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 802,
+    "lag_hist": 54,
+    "partials": 560,
+    "validate_stats": 951,
+    "write_bronze": 283,
+    "write_quarantine": 0
+   },
+   "write_s": 2.602,
+   "commit_ms": 1796048032726,
+   "started_ms": 1796048030065,
+   "durable_ms": 1796048032667,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 50.3,
+    "host_busy_pct": 83.9,
+    "pipeline_cpu_pct": 33.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5138,
+    "p90": 7151,
+    "p95": 7410,
+    "p99": 7606,
+    "max": 7636,
+    "min": 2660,
+    "mean": 5149.0
+   }
+  },
+  {
+   "batch_id": 154,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 476,
+    "lag_hist": 58,
+    "partials": 514,
+    "validate_stats": 882,
+    "write_bronze": 365,
+    "write_quarantine": 0
+   },
+   "write_s": 2.243,
+   "commit_ms": 1796048037381,
+   "started_ms": 1796048035075,
+   "durable_ms": 1796048037318,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 49.7,
+    "host_busy_pct": 79.1,
+    "pipeline_cpu_pct": 29.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4808,
+    "p90": 6795,
+    "p95": 7054,
+    "p99": 7254,
+    "max": 7284,
+    "min": 2328,
+    "mean": 4807.2
+   }
+  },
+  {
+   "batch_id": 155,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 633,
+    "lag_hist": 64,
+    "partials": 624,
+    "validate_stats": 643,
+    "write_bronze": 449,
+    "write_quarantine": 0
+   },
+   "write_s": 2.356,
+   "commit_ms": 1796048042530,
+   "started_ms": 1796048040105,
+   "durable_ms": 1796048042461,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 51.8,
+    "host_busy_pct": 81.2,
+    "pipeline_cpu_pct": 29.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4948,
+    "p90": 6955,
+    "p95": 7220,
+    "p99": 7419,
+    "max": 7449,
+    "min": 2470,
+    "mean": 4957.4
+   }
+  },
+  {
+   "batch_id": 156,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 637,
+    "lag_hist": 104,
+    "partials": 974,
+    "validate_stats": 609,
+    "write_bronze": 572,
+    "write_quarantine": 0
+   },
+   "write_s": 2.798,
+   "commit_ms": 1796048047975,
+   "started_ms": 1796048045067,
+   "durable_ms": 1796048047865,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 56.1,
+    "host_busy_pct": 84.2,
+    "pipeline_cpu_pct": 28.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5341,
+    "p90": 7361,
+    "p95": 7617,
+    "p99": 7817,
+    "max": 7847,
+    "min": 2865,
+    "mean": 5356.2
+   }
+  },
+  {
+   "batch_id": 157,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 847,
+    "lag_hist": 63,
+    "partials": 756,
+    "validate_stats": 769,
+    "write_bronze": 463,
+    "write_quarantine": 0
+   },
+   "write_s": 2.841,
+   "commit_ms": 1796048053061,
+   "started_ms": 1796048050152,
+   "durable_ms": 1796048052993,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 46.1,
+    "host_busy_pct": 80.6,
+    "pipeline_cpu_pct": 34.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5462,
+    "p90": 7484,
+    "p95": 7741,
+    "p99": 7939,
+    "max": 7970,
+    "min": 2987,
+    "mean": 5478.0
+   }
+  },
+  {
+   "batch_id": 158,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 621,
+    "lag_hist": 61,
+    "partials": 587,
+    "validate_stats": 678,
+    "write_bronze": 426,
+    "write_quarantine": 0
+   },
+   "write_s": 2.317,
+   "commit_ms": 1796048057474,
+   "started_ms": 1796048055092,
+   "durable_ms": 1796048057409,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 36.6,
+    "host_busy_pct": 73.5,
+    "pipeline_cpu_pct": 36.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4900,
+    "p90": 6892,
+    "p95": 7142,
+    "p99": 7350,
+    "max": 7380,
+    "min": 2426,
+    "mean": 4901.3
+   }
+  },
+  {
+   "batch_id": 159,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 776,
+    "lag_hist": 58,
+    "partials": 568,
+    "validate_stats": 881,
+    "write_bronze": 547,
+    "write_quarantine": 0
+   },
+   "write_s": 2.778,
+   "commit_ms": 1796048062949,
+   "started_ms": 1796048060109,
+   "durable_ms": 1796048062887,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 57.1,
+    "host_busy_pct": 84.1,
+    "pipeline_cpu_pct": 27.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5377,
+    "p90": 7390,
+    "p95": 7645,
+    "p99": 7851,
+    "max": 7881,
+    "min": 2897,
+    "mean": 5387.0
+   }
+  },
+  {
+   "batch_id": 160,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1202,
+    "lag_hist": 79,
+    "partials": 912,
+    "validate_stats": 592,
+    "write_bronze": 626,
+    "write_quarantine": 0
+   },
+   "write_s": 3.338,
+   "commit_ms": 1796048068506,
+   "started_ms": 1796048065085,
+   "durable_ms": 1796048068423,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 49.2,
+    "host_busy_pct": 85.2,
+    "pipeline_cpu_pct": 36.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5904,
+    "p90": 7922,
+    "p95": 8181,
+    "p99": 8375,
+    "max": 8411,
+    "min": 3431,
+    "mean": 5916.4
+   }
+  },
+  {
+   "batch_id": 161,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 687,
+    "lag_hist": 63,
+    "partials": 598,
+    "validate_stats": 684,
+    "write_bronze": 382,
+    "write_quarantine": 0
+   },
+   "write_s": 2.357,
+   "commit_ms": 1796048072522,
+   "started_ms": 1796048070097,
+   "durable_ms": 1796048072454,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 44.1,
+    "host_busy_pct": 79.2,
+    "pipeline_cpu_pct": 35.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4931,
+    "p90": 6936,
+    "p95": 7205,
+    "p99": 7405,
+    "max": 7435,
+    "min": 2451,
+    "mean": 4942.3
+   }
+  },
+  {
+   "batch_id": 162,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 903,
+    "lag_hist": 103,
+    "partials": 845,
+    "validate_stats": 1625,
+    "write_bronze": 613,
+    "write_quarantine": 0
+   },
+   "write_s": 3.996,
+   "commit_ms": 1796048079359,
+   "started_ms": 1796048075254,
+   "durable_ms": 1796048079250,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 62.6,
+    "host_busy_pct": 88.5,
+    "pipeline_cpu_pct": 26.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 6722,
+    "p90": 8735,
+    "p95": 8994,
+    "p99": 9194,
+    "max": 9224,
+    "min": 4241,
+    "mean": 6732.0
+   }
+  },
+  {
+   "batch_id": 163,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1022,
+    "lag_hist": 127,
+    "partials": 975,
+    "validate_stats": 1263,
+    "write_bronze": 684,
+    "write_quarantine": 0
+   },
+   "write_s": 3.951,
+   "commit_ms": 1796048084171,
+   "started_ms": 1796048080086,
+   "durable_ms": 1796048084037,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 54.5,
+    "host_busy_pct": 84.8,
+    "pipeline_cpu_pct": 30.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 6529,
+    "p90": 8257,
+    "p95": 8774,
+    "p99": 8971,
+    "max": 9002,
+    "min": 4053,
+    "mean": 6513.1
+   }
+  },
+  {
+   "batch_id": 164,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1174,
+    "lag_hist": 68,
+    "partials": 743,
+    "validate_stats": 981,
+    "write_bronze": 597,
+    "write_quarantine": 0
+   },
+   "write_s": 3.503,
+   "commit_ms": 1796048088672,
+   "started_ms": 1796048085096,
+   "durable_ms": 1796048088599,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 53.3,
+    "host_busy_pct": 83.0,
+    "pipeline_cpu_pct": 29.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 6084,
+    "p90": 8103,
+    "p95": 8356,
+    "p99": 8558,
+    "max": 8589,
+    "min": 3607,
+    "mean": 6095.8
+   }
+  },
+  {
+   "batch_id": 165,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 551,
+    "lag_hist": 61,
+    "partials": 558,
+    "validate_stats": 591,
+    "write_bronze": 449,
+    "write_quarantine": 0
+   },
+   "write_s": 2.157,
+   "commit_ms": 1796048092326,
+   "started_ms": 1796048090103,
+   "durable_ms": 1796048092260,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.3,
+    "host_busy_pct": 71.1,
+    "pipeline_cpu_pct": 37.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4741,
+    "p90": 6757,
+    "p95": 7013,
+    "p99": 7210,
+    "max": 7240,
+    "min": 2262,
+    "mean": 4749.6
+   }
+  },
+  {
+   "batch_id": 166,
+   "accepted": 179370,
+   "deduplicated": 0,
+   "input": 179370,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 531,
+    "lag_hist": 55,
+    "partials": 617,
+    "validate_stats": 664,
+    "write_bronze": 321,
+    "write_quarantine": 0
+   },
+   "write_s": 2.139,
+   "commit_ms": 1796048097303,
+   "started_ms": 1796048095105,
+   "durable_ms": 1796048097244,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 34.0,
+    "host_busy_pct": 69.5,
+    "pipeline_cpu_pct": 35.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4747,
+    "p90": 6737,
+    "p95": 6992,
+    "p99": 7191,
+    "max": 7217,
+    "min": 2237,
+    "mean": 4740.6
+   }
+  },
+  {
+   "batch_id": 167,
+   "accepted": 180054,
+   "deduplicated": 0,
+   "input": 180054,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 535,
+    "lag_hist": 63,
+    "partials": 538,
+    "validate_stats": 505,
+    "write_bronze": 327,
+    "write_quarantine": 0
+   },
+   "write_s": 1.911,
+   "commit_ms": 1796048102067,
+   "started_ms": 1796048100088,
+   "durable_ms": 1796048101999,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 34.8,
+    "host_busy_pct": 71.1,
+    "pipeline_cpu_pct": 36.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4494,
+    "p90": 6515,
+    "p95": 6769,
+    "p99": 6967,
+    "max": 6995,
+    "min": 2021,
+    "mean": 4503.2
+   }
+  },
+  {
+   "batch_id": 168,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 585,
+    "lag_hist": 68,
+    "partials": 565,
+    "validate_stats": 506,
+    "write_bronze": 317,
+    "write_quarantine": 0
+   },
+   "write_s": 1.98,
+   "commit_ms": 1796048107153,
+   "started_ms": 1796048105100,
+   "durable_ms": 1796048107080,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 34.2,
+    "host_busy_pct": 72.5,
+    "pipeline_cpu_pct": 38.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4568,
+    "p90": 6590,
+    "p95": 6842,
+    "p99": 7042,
+    "max": 7073,
+    "min": 2092,
+    "mean": 4581.6
+   }
+  },
+  {
+   "batch_id": 169,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 540,
+    "lag_hist": 96,
+    "partials": 769,
+    "validate_stats": 483,
+    "write_bronze": 351,
+    "write_quarantine": 0
+   },
+   "write_s": 2.15,
+   "commit_ms": 1796048112382,
+   "started_ms": 1796048110131,
+   "durable_ms": 1796048112281,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 39.5,
+    "host_busy_pct": 72.4,
+    "pipeline_cpu_pct": 32.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4762,
+    "p90": 6781,
+    "p95": 7034,
+    "p99": 7234,
+    "max": 7265,
+    "min": 2288,
+    "mean": 4776.0
+   }
+  },
+  {
+   "batch_id": 170,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 507,
+    "lag_hist": 55,
+    "partials": 528,
+    "validate_stats": 429,
+    "write_bronze": 368,
+    "write_quarantine": 0
+   },
+   "write_s": 1.836,
+   "commit_ms": 1796048116993,
+   "started_ms": 1796048115097,
+   "durable_ms": 1796048116933,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.7,
+    "host_busy_pct": 71.4,
+    "pipeline_cpu_pct": 32.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4407,
+    "p90": 6430,
+    "p95": 6684,
+    "p99": 6883,
+    "max": 6914,
+    "min": 1933,
+    "mean": 4422.1
+   }
+  },
+  {
+   "batch_id": 171,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 480,
+    "lag_hist": 59,
+    "partials": 631,
+    "validate_stats": 524,
+    "write_bronze": 362,
+    "write_quarantine": 0
+   },
+   "write_s": 2.004,
+   "commit_ms": 1796048122192,
+   "started_ms": 1796048120124,
+   "durable_ms": 1796048122128,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.5,
+    "host_busy_pct": 66.4,
+    "pipeline_cpu_pct": 32.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4598,
+    "p90": 6618,
+    "p95": 6870,
+    "p99": 7070,
+    "max": 7099,
+    "min": 2121,
+    "mean": 4610.4
+   }
+  },
+  {
+   "batch_id": 172,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 476,
+    "lag_hist": 56,
+    "partials": 507,
+    "validate_stats": 409,
+    "write_bronze": 378,
+    "write_quarantine": 0
+   },
+   "write_s": 1.777,
+   "commit_ms": 1796048126951,
+   "started_ms": 1796048125114,
+   "durable_ms": 1796048126891,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 32.7,
+    "host_busy_pct": 67.0,
+    "pipeline_cpu_pct": 34.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4383,
+    "p90": 6376,
+    "p95": 6628,
+    "p99": 6826,
+    "max": 6856,
+    "min": 1906,
+    "mean": 4381.5
+   }
+  },
+  {
+   "batch_id": 173,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 513,
+    "lag_hist": 60,
+    "partials": 747,
+    "validate_stats": 472,
+    "write_bronze": 367,
+    "write_quarantine": 0
+   },
+   "write_s": 2.104,
+   "commit_ms": 1796048132243,
+   "started_ms": 1796048130074,
+   "durable_ms": 1796048132178,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 31.2,
+    "host_busy_pct": 68.4,
+    "pipeline_cpu_pct": 37.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4665,
+    "p90": 6684,
+    "p95": 6939,
+    "p99": 7135,
+    "max": 7166,
+    "min": 2185,
+    "mean": 4676.4
+   }
+  },
+  {
+   "batch_id": 174,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 570,
+    "lag_hist": 52,
+    "partials": 537,
+    "validate_stats": 413,
+    "write_bronze": 478,
+    "write_quarantine": 0
+   },
+   "write_s": 2.005,
+   "commit_ms": 1796048137160,
+   "started_ms": 1796048135099,
+   "durable_ms": 1796048137104,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 33.8,
+    "host_busy_pct": 71.1,
+    "pipeline_cpu_pct": 37.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4585,
+    "p90": 6605,
+    "p95": 6859,
+    "p99": 7055,
+    "max": 7089,
+    "min": 2105,
+    "mean": 4596.1
+   }
+  },
+  {
+   "batch_id": 175,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1051,
+    "lag_hist": 75,
+    "partials": 704,
+    "validate_stats": 595,
+    "write_bronze": 508,
+    "write_quarantine": 0
+   },
+   "write_s": 2.865,
+   "commit_ms": 1796048143057,
+   "started_ms": 1796048140112,
+   "durable_ms": 1796048142977,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 48.7,
+    "host_busy_pct": 81.5,
+    "pipeline_cpu_pct": 32.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5449,
+    "p90": 7471,
+    "p95": 7720,
+    "p99": 7925,
+    "max": 7952,
+    "min": 2970,
+    "mean": 5463.5
+   }
+  },
+  {
+   "batch_id": 176,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 727,
+    "lag_hist": 69,
+    "partials": 615,
+    "validate_stats": 1066,
+    "write_bronze": 431,
+    "write_quarantine": 0
+   },
+   "write_s": 2.845,
+   "commit_ms": 1796048148013,
+   "started_ms": 1796048145094,
+   "durable_ms": 1796048147939,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 30.5,
+    "host_busy_pct": 74.7,
+    "pipeline_cpu_pct": 44.1
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5436,
+    "p90": 7428,
+    "p95": 7683,
+    "p99": 7881,
+    "max": 7912,
+    "min": 2955,
+    "mean": 5432.6
+   }
+  },
+  {
+   "batch_id": 177,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 804,
+    "lag_hist": 76,
+    "partials": 552,
+    "validate_stats": 668,
+    "write_bronze": 338,
+    "write_quarantine": 0
+   },
+   "write_s": 2.368,
+   "commit_ms": 1796048152500,
+   "started_ms": 1796048150051,
+   "durable_ms": 1796048152419,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 38.9,
+    "host_busy_pct": 76.9,
+    "pipeline_cpu_pct": 38.0
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4910,
+    "p90": 6930,
+    "p95": 7180,
+    "p99": 7381,
+    "max": 7414,
+    "min": 2434,
+    "mean": 4922.0
+   }
+  },
+  {
+   "batch_id": 178,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 589,
+    "lag_hist": 54,
+    "partials": 496,
+    "validate_stats": 577,
+    "write_bronze": 246,
+    "write_quarantine": 0
+   },
+   "write_s": 1.915,
+   "commit_ms": 1796048157045,
+   "started_ms": 1796048155072,
+   "durable_ms": 1796048156987,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 29.2,
+    "host_busy_pct": 69.8,
+    "pipeline_cpu_pct": 40.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 4468,
+    "p90": 6489,
+    "p95": 6743,
+    "p99": 6947,
+    "max": 6975,
+    "min": 1995,
+    "mean": 4483.2
+   }
+  },
+  {
+   "batch_id": 179,
+   "accepted": 180224,
+   "deduplicated": 0,
+   "input": 180224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 851,
+    "lag_hist": 64,
+    "partials": 501,
+    "validate_stats": 776,
+    "write_bronze": 354,
+    "write_quarantine": 0
+   },
+   "write_s": 2.489,
+   "commit_ms": 1796048162684,
+   "started_ms": 1796048160127,
+   "durable_ms": 1796048162616,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 47.4,
+    "host_busy_pct": 80.8,
+    "pipeline_cpu_pct": 33.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 5090,
+    "p90": 7114,
+    "p95": 7369,
+    "p99": 7565,
+    "max": 7596,
+    "min": 2616,
+    "mean": 5106.3
+   }
+  },
+  {
+   "batch_id": 180,
+   "accepted": 179200,
+   "deduplicated": 0,
+   "input": 179200,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 733,
+    "lag_hist": 69,
+    "partials": 1055,
+    "validate_stats": 1059,
+    "write_bronze": 1172,
+    "write_quarantine": 0
+   },
+   "write_s": 4.025,
+   "commit_ms": 1796048169192,
+   "started_ms": 1796048165093,
+   "durable_ms": 1796048169118,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 67.6,
+    "host_busy_pct": 90.8,
+    "pipeline_cpu_pct": 23.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 6619,
+    "p90": 8609,
+    "p95": 8864,
+    "p99": 9061,
+    "max": 9094,
+    "min": 4143,
+    "mean": 6615.9
+   }
+  },
+  {
+   "batch_id": 181,
+   "accepted": 181248,
+   "deduplicated": 0,
+   "input": 181248,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1042,
+    "lag_hist": 77,
+    "partials": 1424,
+    "validate_stats": 1829,
+    "write_bronze": 1053,
+    "write_quarantine": 0
+   },
+   "write_s": 5.364,
+   "commit_ms": 1796048176106,
+   "started_ms": 1796048170660,
+   "durable_ms": 1796048176024,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 67.1,
+    "host_busy_pct": 92.9,
+    "pipeline_cpu_pct": 25.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 8518,
+    "p90": 10537,
+    "p95": 10793,
+    "p99": 10990,
+    "max": 11022,
+    "min": 6006,
+    "mean": 8513.8
+   }
+  },
+  {
+   "batch_id": 182,
+   "accepted": 222208,
+   "deduplicated": 0,
+   "input": 222208,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 3193,
+    "lag_hist": 91,
+    "partials": 1426,
+    "validate_stats": 4171,
+    "write_bronze": 3074,
+    "write_quarantine": 0
+   },
+   "write_s": 11.869,
+   "commit_ms": 1796048188249,
+   "started_ms": 1796048176284,
+   "durable_ms": 1796048188153,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 80.4,
+    "host_busy_pct": 95.9,
+    "pipeline_cpu_pct": 15.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 15020,
+    "p90": 17510,
+    "p95": 17824,
+    "p99": 18054,
+    "max": 18116,
+    "min": 11970,
+    "mean": 15038.9
+   }
+  },
+  {
+   "batch_id": 183,
+   "accepted": 436224,
+   "deduplicated": 0,
+   "input": 436224,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2662,
+    "lag_hist": 162,
+    "partials": 1776,
+    "validate_stats": 6284,
+    "write_bronze": 1442,
+    "write_quarantine": 0
+   },
+   "write_s": 12.171,
+   "commit_ms": 1796048200723,
+   "started_ms": 1796048188380,
+   "durable_ms": 1796048200551,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 69.9,
+    "host_busy_pct": 93.4,
+    "pipeline_cpu_pct": 23.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 18278,
+    "p90": 22734,
+    "p95": 23743,
+    "p99": 24226,
+    "max": 24342,
+    "min": 12250,
+    "mean": 18262.9
+   }
+  },
+  {
+   "batch_id": 184,
+   "accepted": 451584,
+   "deduplicated": 0,
+   "input": 451584,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1881,
+    "lag_hist": 160,
+    "partials": 1367,
+    "validate_stats": 6795,
+    "write_bronze": 779,
+    "write_quarantine": 0
+   },
+   "write_s": 10.832,
+   "commit_ms": 1796048212375,
+   "started_ms": 1796048201377,
+   "durable_ms": 1796048212209,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 67.2,
+    "host_busy_pct": 92.8,
+    "pipeline_cpu_pct": 25.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 17607,
+    "p90": 22621,
+    "p95": 23225,
+    "p99": 23767,
+    "max": 23883,
+    "min": 11364,
+    "mean": 17617.1
+   }
+  },
+  {
+   "batch_id": 185,
+   "accepted": 416768,
+   "deduplicated": 0,
+   "input": 416768,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2395,
+    "lag_hist": 140,
+    "partials": 2439,
+    "validate_stats": 2696,
+    "write_bronze": 881,
+    "write_quarantine": 0
+   },
+   "write_s": 8.421,
+   "commit_ms": 1796048221140,
+   "started_ms": 1796048212573,
+   "durable_ms": 1796048220994,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 62.4,
+    "host_busy_pct": 90.6,
+    "pipeline_cpu_pct": 28.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 14331,
+    "p90": 18980,
+    "p95": 19554,
+    "p99": 20005,
+    "max": 20122,
+    "min": 8573,
+    "mean": 14340.1
+   }
+  },
+  {
+   "batch_id": 186,
+   "accepted": 316416,
+   "deduplicated": 0,
+   "input": 316416,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1690,
+    "lag_hist": 94,
+    "partials": 928,
+    "validate_stats": 3773,
+    "write_bronze": 735,
+    "write_quarantine": 0
+   },
+   "write_s": 7.132,
+   "commit_ms": 1796048228575,
+   "started_ms": 1796048221345,
+   "durable_ms": 1796048228477,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 64.7,
+    "host_busy_pct": 92.4,
+    "pipeline_cpu_pct": 27.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 11585,
+    "p90": 15172,
+    "p95": 15596,
+    "p99": 15940,
+    "max": 16030,
+    "min": 7263,
+    "mean": 11641.3
+   }
+  },
+  {
+   "batch_id": 187,
+   "accepted": 266240,
+   "deduplicated": 0,
+   "input": 266240,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1387,
+    "lag_hist": 96,
+    "partials": 1043,
+    "validate_stats": 2254,
+    "write_bronze": 736,
+    "write_quarantine": 0
+   },
+   "write_s": 5.427,
+   "commit_ms": 1796048234232,
+   "started_ms": 1796048228704,
+   "durable_ms": 1796048234131,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 61.0,
+    "host_busy_pct": 88.7,
+    "pipeline_cpu_pct": 27.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 9196,
+    "p90": 12148,
+    "p95": 12524,
+    "p99": 12837,
+    "max": 12893,
+    "min": 5526,
+    "mean": 9204.8
+   }
+  },
+  {
+   "batch_id": 188,
+   "accepted": 205824,
+   "deduplicated": 0,
+   "input": 205824,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1134,
+    "lag_hist": 110,
+    "partials": 1236,
+    "validate_stats": 1401,
+    "write_bronze": 738,
+    "write_quarantine": 0
+   },
+   "write_s": 4.516,
+   "commit_ms": 1796048239037,
+   "started_ms": 1796048234405,
+   "durable_ms": 1796048238921,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 61.5,
+    "host_busy_pct": 90.0,
+    "pipeline_cpu_pct": 28.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 7443,
+    "p90": 9716,
+    "p95": 10002,
+    "p99": 10228,
+    "max": 10288,
+    "min": 4592,
+    "mean": 7438.8
+   }
+  },
+  {
+   "batch_id": 189,
+   "accepted": 172032,
+   "deduplicated": 0,
+   "input": 172032,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1845,
+    "lag_hist": 122,
+    "partials": 1220,
+    "validate_stats": 1655,
+    "write_bronze": 621,
+    "write_quarantine": 0
+   },
+   "write_s": 5.346,
+   "commit_ms": 1796048244657,
+   "started_ms": 1796048239183,
+   "durable_ms": 1796048244529,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 54.4,
+    "host_busy_pct": 87.9,
+    "pipeline_cpu_pct": 33.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 7789,
+    "p90": 9723,
+    "p95": 9948,
+    "p99": 10147,
+    "max": 10176,
+    "min": 5427,
+    "mean": 7799.7
+   }
+  },
+  {
+   "batch_id": 190,
+   "accepted": 202752,
+   "deduplicated": 0,
+   "input": 202752,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 1078,
+    "lag_hist": 108,
+    "partials": 1174,
+    "validate_stats": 2552,
+    "write_bronze": 1196,
+    "write_quarantine": 0
+   },
+   "write_s": 6.008,
+   "commit_ms": 1796048250965,
+   "started_ms": 1796048244843,
+   "durable_ms": 1796048250851,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 66.1,
+    "host_busy_pct": 90.4,
+    "pipeline_cpu_pct": 24.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 8904,
+    "p90": 11179,
+    "p95": 11461,
+    "p99": 11688,
+    "max": 11722,
+    "min": 6117,
+    "mean": 8915.7
+   }
+  },
+  {
+   "batch_id": 191,
+   "accepted": 227328,
+   "deduplicated": 0,
+   "input": 227328,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2708,
+    "lag_hist": 177,
+    "partials": 2056,
+    "validate_stats": 1922,
+    "write_bronze": 1521,
+    "write_quarantine": 0
+   },
+   "write_s": 8.214,
+   "commit_ms": 1796048259537,
+   "started_ms": 1796048251137,
+   "durable_ms": 1796048259351,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 71.3,
+    "host_busy_pct": 92.1,
+    "pipeline_cpu_pct": 20.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 11432,
+    "p90": 13955,
+    "p95": 14278,
+    "p99": 14530,
+    "max": 14590,
+    "min": 8301,
+    "mean": 11441.5
+   }
+  },
+  {
+   "batch_id": 192,
+   "accepted": 312320,
+   "deduplicated": 0,
+   "input": 312320,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2542,
+    "lag_hist": 218,
+    "partials": 2843,
+    "validate_stats": 4845,
+    "write_bronze": 1289,
+    "write_quarantine": 0
+   },
+   "write_s": 11.526,
+   "commit_ms": 1796048271639,
+   "started_ms": 1796048259887,
+   "durable_ms": 1796048271413,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 75.1,
+    "host_busy_pct": 94.8,
+    "pipeline_cpu_pct": 19.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 16012,
+    "p90": 19480,
+    "p95": 19910,
+    "p99": 20248,
+    "max": 20334,
+    "min": 11687,
+    "mean": 15991.4
+   }
+  },
+  {
+   "batch_id": 193,
+   "accepted": 432128,
+   "deduplicated": 0,
+   "input": 432128,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 6769,
+    "lag_hist": 158,
+    "partials": 3063,
+    "validate_stats": 10082,
+    "write_bronze": 4377,
+    "write_quarantine": 0
+   },
+   "write_s": 24.299,
+   "commit_ms": 1796048296292,
+   "started_ms": 1796048271825,
+   "durable_ms": 1796048296124,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 84.6,
+    "host_busy_pct": 99.3,
+    "pipeline_cpu_pct": 14.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 30366,
+    "p90": 35086,
+    "p95": 35774,
+    "p99": 36257,
+    "max": 36371,
+    "min": 24397,
+    "mean": 30370.6
+   }
+  },
+  {
+   "batch_id": 194,
+   "accepted": 886784,
+   "deduplicated": 0,
+   "input": 886784,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 15762,
+    "lag_hist": 194,
+    "partials": 2734,
+    "validate_stats": 9962,
+    "write_bronze": 3247,
+    "write_quarantine": 0
+   },
+   "write_s": 31.715,
+   "commit_ms": 1796048328394,
+   "started_ms": 1796048296474,
+   "durable_ms": 1796048328189,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 81.6,
+    "host_busy_pct": 97.9,
+    "pipeline_cpu_pct": 16.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 44113,
+    "p90": 53979,
+    "p95": 55211,
+    "p99": 56199,
+    "max": 56435,
+    "min": 31829,
+    "mean": 44112.5
+   }
+  },
+  {
+   "batch_id": 195,
+   "accepted": 1158144,
+   "deduplicated": 0,
+   "input": 1158144,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8274,
+    "lag_hist": 247,
+    "partials": 3781,
+    "validate_stats": 8352,
+    "write_bronze": 8154,
+    "write_quarantine": 0
+   },
+   "write_s": 28.577,
+   "commit_ms": 1796048357517,
+   "started_ms": 1796048328685,
+   "durable_ms": 1796048357262,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 77.7,
+    "host_busy_pct": 98.0,
+    "pipeline_cpu_pct": 20.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 44685,
+    "p90": 57636,
+    "p95": 59279,
+    "p99": 60556,
+    "max": 60874,
+    "min": 28731,
+    "mean": 44631.8
+   }
+  },
+  {
+   "batch_id": 196,
+   "accepted": 1048576,
+   "deduplicated": 0,
+   "input": 1048576,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8786,
+    "lag_hist": 387,
+    "partials": 5059,
+    "validate_stats": 15992,
+    "write_bronze": 6847,
+    "write_quarantine": 0
+   },
+   "write_s": 36.692,
+   "commit_ms": 1796048394870,
+   "started_ms": 1796048357781,
+   "durable_ms": 1796048394473,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 81.7,
+    "host_busy_pct": 98.5,
+    "pipeline_cpu_pct": 16.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 51350,
+    "p90": 63011,
+    "p95": 64462,
+    "p99": 65630,
+    "max": 65911,
+    "min": 36809,
+    "mean": 51279.2
+   }
+  },
+  {
+   "batch_id": 197,
+   "accepted": 1345536,
+   "deduplicated": 0,
+   "input": 1345536,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 9462,
+    "lag_hist": 228,
+    "partials": 1831,
+    "validate_stats": 11979,
+    "write_bronze": 6029,
+    "write_quarantine": 0
+   },
+   "write_s": 29.311,
+   "commit_ms": 1796048424793,
+   "started_ms": 1796048395247,
+   "durable_ms": 1796048424558,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 74.3,
+    "host_busy_pct": 96.5,
+    "pipeline_cpu_pct": 22.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 48184,
+    "p90": 63141,
+    "p95": 65019,
+    "p99": 66499,
+    "max": 66869,
+    "min": 29523,
+    "mean": 48175.9
+   }
+  },
+  {
+   "batch_id": 198,
+   "accepted": 1073152,
+   "deduplicated": 0,
+   "input": 1073152,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 3577,
+    "lag_hist": 187,
+    "partials": 2465,
+    "validate_stats": 7730,
+    "write_bronze": 2835,
+    "write_quarantine": 0
+   },
+   "write_s": 16.618,
+   "commit_ms": 1796048441777,
+   "started_ms": 1796048424963,
+   "durable_ms": 1796048441581,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 67.1,
+    "host_busy_pct": 94.6,
+    "pipeline_cpu_pct": 27.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 31610,
+    "p90": 43548,
+    "p95": 45037,
+    "p99": 46234,
+    "max": 46519,
+    "min": 16735,
+    "mean": 31598.6
+   }
+  },
+  {
+   "batch_id": 199,
+   "accepted": 612352,
+   "deduplicated": 0,
+   "input": 612352,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 4329,
+    "lag_hist": 281,
+    "partials": 1459,
+    "validate_stats": 4365,
+    "write_bronze": 1311,
+    "write_quarantine": 0
+   },
+   "write_s": 11.472,
+   "commit_ms": 1796048453705,
+   "started_ms": 1796048441944,
+   "durable_ms": 1796048453416,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 61.2,
+    "host_busy_pct": 92.1,
+    "pipeline_cpu_pct": 30.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 20039,
+    "p90": 26863,
+    "p95": 27715,
+    "p99": 28400,
+    "max": 28545,
+    "min": 11558,
+    "mean": 20046.4
+   }
+  },
+  {
+   "batch_id": 200,
+   "accepted": 430080,
+   "deduplicated": 0,
+   "input": 430080,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 4166,
+    "lag_hist": 164,
+    "partials": 3449,
+    "validate_stats": 5044,
+    "write_bronze": 3969,
+    "write_quarantine": 0
+   },
+   "write_s": 16.635,
+   "commit_ms": 1796048470706,
+   "started_ms": 1796048453900,
+   "durable_ms": 1796048470535,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 78.3,
+    "host_busy_pct": 96.6,
+    "pipeline_cpu_pct": 18.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 22677,
+    "p90": 27456,
+    "p95": 28052,
+    "p99": 28536,
+    "max": 28651,
+    "min": 16734,
+    "mean": 22688.0
+   }
+  },
+  {
+   "batch_id": 201,
+   "accepted": 611328,
+   "deduplicated": 0,
+   "input": 611328,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 3525,
+    "lag_hist": 1100,
+    "partials": 4391,
+    "validate_stats": 9369,
+    "write_bronze": 2106,
+    "write_quarantine": 0
+   },
+   "write_s": 19.399,
+   "commit_ms": 1796048491404,
+   "started_ms": 1796048470873,
+   "durable_ms": 1796048490272,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 76.5,
+    "host_busy_pct": 97.0,
+    "pipeline_cpu_pct": 20.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 27962,
+    "p90": 34762,
+    "p95": 35615,
+    "p99": 36298,
+    "max": 36440,
+    "min": 19488,
+    "mean": 27948.0
+   }
+  },
+  {
+   "batch_id": 202,
+   "accepted": 772096,
+   "deduplicated": 0,
+   "input": 772096,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 9238,
+    "lag_hist": 773,
+    "partials": 5537,
+    "validate_stats": 18725,
+    "write_bronze": 7275,
+    "write_quarantine": 0
+   },
+   "write_s": 40.785,
+   "commit_ms": 1796048533994,
+   "started_ms": 1796048492405,
+   "durable_ms": 1796048533190,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 86.1,
+    "host_busy_pct": 99.3,
+    "pipeline_cpu_pct": 13.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 51657,
+    "p90": 60238,
+    "p95": 61319,
+    "p99": 62176,
+    "max": 62378,
+    "min": 40953,
+    "mean": 51649.1
+   }
+  },
+  {
+   "batch_id": 203,
+   "accepted": 1513472,
+   "deduplicated": 0,
+   "input": 1513472,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7991,
+    "lag_hist": 199,
+    "partials": 2439,
+    "validate_stats": 17701,
+    "write_bronze": 3429,
+    "write_quarantine": 0
+   },
+   "write_s": 31.578,
+   "commit_ms": 1796048566636,
+   "started_ms": 1796048534851,
+   "durable_ms": 1796048566429,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 70.4,
+    "host_busy_pct": 97.2,
+    "pipeline_cpu_pct": 26.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 53152,
+    "p90": 69988,
+    "p95": 72089,
+    "p99": 73768,
+    "max": 74173,
+    "min": 32156,
+    "mean": 53064.1
+   }
+  },
+  {
+   "batch_id": 204,
+   "accepted": 1167360,
+   "deduplicated": 0,
+   "input": 1167360,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 6403,
+    "lag_hist": 281,
+    "partials": 2202,
+    "validate_stats": 10825,
+    "write_bronze": 2365,
+    "write_quarantine": 0
+   },
+   "write_s": 21.803,
+   "commit_ms": 1796048588875,
+   "started_ms": 1796048566785,
+   "durable_ms": 1796048588588,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 64.1,
+    "host_busy_pct": 95.2,
+    "pipeline_cpu_pct": 31.2
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 38073,
+    "p90": 51036,
+    "p95": 52667,
+    "p99": 53976,
+    "max": 54289,
+    "min": 21889,
+    "mean": 38079.3
+   }
+  },
+  {
+   "batch_id": 205,
+   "accepted": 799744,
+   "deduplicated": 0,
+   "input": 799744,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 3476,
+    "lag_hist": 206,
+    "partials": 2193,
+    "validate_stats": 8164,
+    "write_bronze": 1562,
+    "write_quarantine": 0
+   },
+   "write_s": 15.402,
+   "commit_ms": 1796048604621,
+   "started_ms": 1796048589004,
+   "durable_ms": 1796048604406,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 64.8,
+    "host_busy_pct": 94.3,
+    "pipeline_cpu_pct": 29.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 26585,
+    "p90": 35461,
+    "p95": 36570,
+    "p99": 37467,
+    "max": 37681,
+    "min": 15492,
+    "mean": 26579.4
+   }
+  },
+  {
+   "batch_id": 206,
+   "accepted": 569344,
+   "deduplicated": 0,
+   "input": 569344,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2958,
+    "lag_hist": 130,
+    "partials": 881,
+    "validate_stats": 6212,
+    "write_bronze": 1551,
+    "write_quarantine": 0
+   },
+   "write_s": 11.61,
+   "commit_ms": 1796048616567,
+   "started_ms": 1796048604820,
+   "durable_ms": 1796048616430,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 64.5,
+    "host_busy_pct": 94.3,
+    "pipeline_cpu_pct": 29.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 19578,
+    "p90": 25919,
+    "p95": 26714,
+    "p99": 27346,
+    "max": 27490,
+    "min": 11696,
+    "mean": 19588.8
+   }
+  },
+  {
+   "batch_id": 207,
+   "accepted": 428032,
+   "deduplicated": 0,
+   "input": 428032,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 4118,
+    "lag_hist": 263,
+    "partials": 2848,
+    "validate_stats": 5624,
+    "write_bronze": 3455,
+    "write_quarantine": 0
+   },
+   "write_s": 16.052,
+   "commit_ms": 1796048633018,
+   "started_ms": 1796048616693,
+   "durable_ms": 1796048632745,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 76.0,
+    "host_busy_pct": 95.7,
+    "pipeline_cpu_pct": 19.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 22042,
+    "p90": 26817,
+    "p95": 27414,
+    "p99": 27875,
+    "max": 27986,
+    "min": 16121,
+    "mean": 22048.3
+   }
+  },
+  {
+   "batch_id": 208,
+   "accepted": 593920,
+   "deduplicated": 0,
+   "input": 593920,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 6332,
+    "lag_hist": 215,
+    "partials": 4325,
+    "validate_stats": 9203,
+    "write_bronze": 4125,
+    "write_quarantine": 0
+   },
+   "write_s": 23.995,
+   "commit_ms": 1796048657531,
+   "started_ms": 1796048633309,
+   "durable_ms": 1796048657304,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 80.0,
+    "host_busy_pct": 98.4,
+    "pipeline_cpu_pct": 18.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 32178,
+    "p90": 39006,
+    "p95": 39833,
+    "p99": 40505,
+    "max": 40656,
+    "min": 24186,
+    "mean": 32396.8
+   }
+  },
+  {
+   "batch_id": 209,
+   "accepted": 885760,
+   "deduplicated": 0,
+   "input": 885760,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 6255,
+    "lag_hist": 282,
+    "partials": 4539,
+    "validate_stats": 14832,
+    "write_bronze": 4462,
+    "write_quarantine": 0
+   },
+   "write_s": 30.097,
+   "commit_ms": 1796048688255,
+   "started_ms": 1796048657859,
+   "durable_ms": 1796048687956,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 79.0,
+    "host_busy_pct": 97.8,
+    "pipeline_cpu_pct": 18.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 42514,
+    "p90": 52362,
+    "p95": 53583,
+    "p99": 54583,
+    "max": 54809,
+    "min": 30232,
+    "mean": 42500.3
+   }
+  },
+  {
+   "batch_id": 210,
+   "accepted": 1111040,
+   "deduplicated": 0,
+   "input": 1111040,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 16261,
+    "lag_hist": 205,
+    "partials": 3880,
+    "validate_stats": 14152,
+    "write_bronze": 3833,
+    "write_quarantine": 0
+   },
+   "write_s": 38.136,
+   "commit_ms": 1796048727133,
+   "started_ms": 1796048688784,
+   "durable_ms": 1796048726920,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 79.1,
+    "host_busy_pct": 97.4,
+    "pipeline_cpu_pct": 18.3
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 53750,
+    "p90": 66097,
+    "p95": 67632,
+    "p99": 68881,
+    "max": 69167,
+    "min": 38329,
+    "mean": 53739.5
+   }
+  },
+  {
+   "batch_id": 211,
+   "accepted": 1390592,
+   "deduplicated": 0,
+   "input": 1390592,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8886,
+    "lag_hist": 350,
+    "partials": 4752,
+    "validate_stats": 17099,
+    "write_bronze": 4379,
+    "write_quarantine": 0
+   },
+   "write_s": 35.124,
+   "commit_ms": 1796048762801,
+   "started_ms": 1796048727314,
+   "durable_ms": 1796048762438,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 72.1,
+    "host_busy_pct": 95.0,
+    "pipeline_cpu_pct": 22.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 54215,
+    "p90": 69851,
+    "p95": 71905,
+    "p99": 73455,
+    "max": 73823,
+    "min": 35223,
+    "mean": 54488.9
+   }
+  },
+  {
+   "batch_id": 212,
+   "accepted": 1286144,
+   "deduplicated": 0,
+   "input": 1286144,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 9125,
+    "lag_hist": 238,
+    "partials": 2747,
+    "validate_stats": 21951,
+    "write_bronze": 5364,
+    "write_quarantine": 0
+   },
+   "write_s": 39.198,
+   "commit_ms": 1796048802565,
+   "started_ms": 1796048763119,
+   "durable_ms": 1796048802317,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 76.8,
+    "host_busy_pct": 97.2,
+    "pipeline_cpu_pct": 20.4
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 57212,
+    "p90": 71519,
+    "p95": 73309,
+    "p99": 74733,
+    "max": 75076,
+    "min": 39370,
+    "mean": 57206.1
+   }
+  },
+  {
+   "batch_id": 213,
+   "accepted": 1429504,
+   "deduplicated": 0,
+   "input": 1429504,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 13016,
+    "lag_hist": 331,
+    "partials": 4624,
+    "validate_stats": 20083,
+    "write_bronze": 5486,
+    "write_quarantine": 0
+   },
+   "write_s": 43.219,
+   "commit_ms": 1796048846346,
+   "started_ms": 1796048802786,
+   "durable_ms": 1796048846005,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 77.8,
+    "host_busy_pct": 98.6,
+    "pipeline_cpu_pct": 20.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 63180,
+    "p90": 79080,
+    "p95": 81068,
+    "p99": 82632,
+    "max": 83036,
+    "min": 43355,
+    "mean": 63163.9
+   }
+  },
+  {
+   "batch_id": 214,
+   "accepted": 1575936,
+   "deduplicated": 0,
+   "input": 1575936,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 12295,
+    "lag_hist": 1292,
+    "partials": 4589,
+    "validate_stats": 28740,
+    "write_bronze": 5150,
+    "write_quarantine": 0
+   },
+   "write_s": 50.784,
+   "commit_ms": 1796048898626,
+   "started_ms": 1796048846532,
+   "durable_ms": 1796048897316,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 79.0,
+    "host_busy_pct": 98.9,
+    "pipeline_cpu_pct": 19.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 72763,
+    "p90": 90283,
+    "p95": 92472,
+    "p99": 94198,
+    "max": 94642,
+    "min": 50888,
+    "mean": 72742.9
+   }
+  },
+  {
+   "batch_id": 215,
+   "accepted": 1888256,
+   "deduplicated": 0,
+   "input": 1888256,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 12570,
+    "lag_hist": 478,
+    "partials": 3771,
+    "validate_stats": 44419,
+    "write_bronze": 6740,
+    "write_quarantine": 0
+   },
+   "write_s": 67.511,
+   "commit_ms": 1796048967213,
+   "started_ms": 1796048899215,
+   "durable_ms": 1796048966726,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 80.7,
+    "host_busy_pct": 98.6,
+    "pipeline_cpu_pct": 17.9
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 94044,
+    "p90": 115035,
+    "p95": 117609,
+    "p99": 119756,
+    "max": 120273,
+    "min": 67851,
+    "mean": 94048.8
+   }
+  },
+  {
+   "batch_id": 216,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 12946,
+    "lag_hist": 1109,
+    "partials": 11044,
+    "validate_stats": 41694,
+    "write_bronze": 4853,
+    "write_quarantine": 0
+   },
+   "write_s": 70.553,
+   "commit_ms": 1796049039518,
+   "started_ms": 1796048967844,
+   "durable_ms": 1796049038397,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 81.7,
+    "host_busy_pct": 99.4,
+    "pipeline_cpu_pct": 17.7
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 111726,
+    "p90": 133945,
+    "p95": 136728,
+    "p99": 138947,
+    "max": 139496,
+    "min": 83641,
+    "mean": 111717.0
+   }
+  },
+  {
+   "batch_id": 217,
+   "accepted": 1999993,
+   "deduplicated": 0,
+   "input": 1999993,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8799,
+    "lag_hist": 1966,
+    "partials": 5461,
+    "validate_stats": 32000,
+    "write_bronze": 3127,
+    "write_quarantine": 0
+   },
+   "write_s": 49.399,
+   "commit_ms": 1796049091607,
+   "started_ms": 1796049040227,
+   "durable_ms": 1796049089626,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 75.1,
+    "host_busy_pct": 97.9,
+    "pipeline_cpu_pct": 22.8
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 107408,
+    "p90": 129611,
+    "p95": 132406,
+    "p99": 134622,
+    "max": 135362,
+    "min": 79243,
+    "mean": 107367.4
+   }
+  },
+  {
+   "batch_id": 218,
+   "accepted": 1999996,
+   "deduplicated": 0,
+   "input": 1999996,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 9400,
+    "lag_hist": 318,
+    "partials": 1735,
+    "validate_stats": 35378,
+    "write_bronze": 4566,
+    "write_quarantine": 0
+   },
+   "write_s": 51.124,
+   "commit_ms": 1796049144017,
+   "started_ms": 1796049092568,
+   "durable_ms": 1796049143692,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 73.3,
+    "host_busy_pct": 95.8,
+    "pipeline_cpu_pct": 22.5
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 105918,
+    "p90": 128136,
+    "p95": 130909,
+    "p99": 133131,
+    "max": 134509,
+    "min": 77930,
+    "mean": 105886.6
+   }
+  },
+  {
+   "batch_id": 219,
+   "accepted": 947850,
+   "deduplicated": 0,
+   "input": 947850,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 3227,
+    "lag_hist": 196,
+    "partials": 1549,
+    "validate_stats": 7324,
+    "write_bronze": 1777,
+    "write_quarantine": 0
+   },
+   "write_s": 13.888,
+   "commit_ms": 1796049158268,
+   "started_ms": 1796049144177,
+   "durable_ms": 1796049158065,
+   "cpu": {
+    "cpus": 8,
+    "external_cpu_pct": 53.6,
+    "host_busy_pct": 90.2,
+    "pipeline_cpu_pct": 36.6
+   },
+   "reject_reasons": {},
+   "lag_pct_ms": {
+    "p50": 79315,
+    "p90": 89791,
+    "p95": 91189,
+    "p99": 92242,
+    "max": 93030,
+    "min": 66188,
+    "mean": 79318.1
+   }
+  }
+ ],
+ "status": "complete",
+ "wall_since_job_start_s": 2001.2
+}

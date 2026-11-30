@@ -139,3 +139,61 @@ def test_percentiles_include_min_for_negative_lag():
     from collections import Counter
     p = percentiles(Counter({-5: 1, 10: 98, 20: 1}))
     assert p["min"] == -5 and p["p50"] == 10
+
+
+def test_offset_loss_start_gap_and_idle():
+    from pathrank.streaming.sink import offset_loss
+    exp_last, exp_first = {"0": 99, "1": 49}, {"0": 0, "1": 0}
+    # retention removed offsets 0..59 of partition 0; the stream started at 60 and reached the end
+    got = offset_loss({"0": [60, 99], "1": [0, 49]}, exp_last, exp_first)
+    assert got == {"0": {"kind": "start_gap", "missing": [0, 59]}}
+    # complete and contiguous from the first acked offset: no loss
+    assert offset_loss({"0": [0, 99], "1": [0, 49]}, exp_last, exp_first) == {}
+    # nothing readable at all: only flagged once the stream is idle
+    assert offset_loss({}, exp_last, exp_first) == {}
+    idle = offset_loss({}, exp_last, exp_first, idle=True)
+    assert set(idle) == {"0", "1"} and idle["0"]["kind"] == "never_readable"
+    # a replay producer writing duplicates later in the log does not look like loss
+    assert offset_loss({"0": [0, 99]}, {"0": 99}, {"0": 100}) == {}
+
+
+def test_dedup_reads_a_bounded_number_of_manifests(tmp_path):
+    """v2.0 re-read every manifest within 2 days of event time, i.e. the whole run on a time-ordered
+    replay, so dedup cost grew with run length. Now a batch only reads manifests that contain one of
+    its own event seconds: constant per batch, however long the run is."""
+    from pathrank.streaming.sink import CommitStore, committed_dirs
+    store = CommitStore(str(tmp_path))
+    for b in range(500):                                   # 500 committed batches, 10 s of event time each
+        lo = 1_581_465_600 + 10 * b
+        store.put_exclusive("r", b, {"format": "pathrank-commit/1", "run_id": "r", "batch_id": b,
+                                     "ts_min": lo, "ts_max": lo + 9,
+                                     "tables": {"bronze": {"path": f"/x/{b}", "rows": 1}}})
+    newest = list(range(1_581_465_600 + 4990, 1_581_465_600 + 5000))
+    assert committed_dirs(None, str(tmp_path), ts_points=newest) == ["/x/499"]
+    # a replayed OLD event (any age) still finds its original batch: exact, no horizon needed
+    assert committed_dirs(None, str(tmp_path), ts_points=[1_581_465_600 + 3]) == ["/x/0"]
+    # the v2.0 rule (range [min - 2 days, max]) selected every batch
+    assert len(committed_dirs(None, str(tmp_path), ts_range=(newest[0] - 2 * 86400, newest[-1]))) == 500
+
+
+def test_manifest_cache_rereads_only_changed_files(tmp_path):
+    from pathrank.streaming import sink
+    store = sink.CommitStore(str(tmp_path))
+    store.put_exclusive("r", 0, {"format": "pathrank-commit/1", "run_id": "r", "batch_id": 0})
+    assert store.list("r")[0]["batch_id"] == 0
+    n = len(sink._MANIFESTS)
+    store.list("r")
+    assert len(sink._MANIFESTS) == n                      # second listing parsed nothing new
+
+
+def test_rolling_windows_get_distinct_test_days():
+    import pandas as pd
+    from pathrank.config import load_config
+    from pathrank.features.pipeline import time_cutoffs
+    apps = pd.DataFrame({"ts": pd.date_range("2020-02-12", "2020-02-26", periods=1000)})
+    sp = load_config("configs/olx.yaml").split
+    tests = []
+    for d in range(3):
+        sp.shift_days = d
+        tests.append(time_cutoffs(apps, sp)["test"])
+    assert len(set(tests)) == 3 and tests[0] - tests[2] == pd.Timedelta(days=2)

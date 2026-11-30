@@ -1,7 +1,7 @@
 {
   "parquet": "data/chaos/events.parquet",
   "dataset_version": "e13a4d3344ddc3de",
-  "replay_run_id": "chaos-broker_crash-1795898687",
+  "replay_run_id": "chaos-broker_crash-1795901351",
   "start_row": 0,
   "last_offsets": {
   "0": 147236,
@@ -31,21 +31,21 @@
   "errors": 0,
   "first_error": null,
   "interrupted": false,
-  "seconds": 50.06,
+  "seconds": 50.073,
   "send_loop_seconds": 50.019,
-  "events_per_sec": 39952,
+  "events_per_sec": 39942,
   "mb_per_sec": 8.68,
   "payload_bytes": 434626750,
   "min_event_ts": 1581465600,
   "max_event_ts": 1582675199,
   "producer_metrics": {
-  "request-latency-avg": 88.35104529616724,
-  "record-retry-total": 4585.0,
-  "compression-rate-avg": 0.17305222636228237,
-  "records-per-request-avg": 18.445007775191158,
-  "request-latency-max": 7973.0,
-  "batch-size-avg": 4487.7807934399725,
-  "record-send-rate": 40365.37725780794
+  "request-latency-avg": 128.58893280632412,
+  "record-retry-total": 4655.0,
+  "compression-rate-avg": 0.17334395864295493,
+  "records-per-request-avg": 22.399130697118338,
+  "request-latency-max": 8998.0,
+  "batch-size-avg": 5312.582201695733,
+  "record-send-rate": 40412.35762523939
 },
   "java": "17.0.21.1",
   "cpus": 8

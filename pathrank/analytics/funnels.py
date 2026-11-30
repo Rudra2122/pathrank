@@ -40,9 +40,12 @@ def funnel(ev: pd.DataFrame, gap_s: int = 1800, skip_bookmark: bool = True) -> d
     n_c, n_b, n_k = int(c.sum()), int(b.sum()), int(k.sum())
     return {"definition": "per (session, user, job): click -> bookmark -> contact, ordered by first occurrence",
             "session_gap_s": gap_s, "contact_requires_bookmark": not skip_bookmark,
-            "steps": [{"step": "click", "pairs": n_c, "rate_from_prev": 1.0},
-                      {"step": "bookmark", "pairs": n_b, "rate_from_prev": n_b / n_c if n_c else None},
+            # rate_base names the denominator: by default contact does NOT require a bookmark, so its
+            # rate is "of clicks" (v2.0's console printed it as "% of previous" = of bookmarks)
+            "steps": [{"step": "click", "pairs": n_c, "rate_from_prev": 1.0, "rate_base": None},
+                      {"step": "bookmark", "pairs": n_b, "rate_from_prev": n_b / n_c if n_c else None, "rate_base": "click"},
                       {"step": "contact", "pairs": n_k, "rate_from_prev": (n_k / (n_b if not skip_bookmark else n_c))
-                       if (n_b if not skip_bookmark else n_c) else None}],
+                       if (n_b if not skip_bookmark else n_c) else None,
+                       "rate_base": "bookmark" if not skip_bookmark else "click"}],
             "unordered_contacts_excluded": int((first["contact"].notna() & ~k_after).sum()),
             "caveat": "contact is not an application; OLX has no apply event"}

@@ -55,3 +55,20 @@ def test_stats_report_all_runs_and_ci():
     c = compare([100, 101, 99, 100, 102], [80, 81, 79, 80, 82])
     assert c["significant"] and c["relative_change_median"] < -0.15
     assert not compare([100, 120, 80, 110, 90], [101, 119, 81, 111, 89])["significant"]
+
+
+def test_end_to_end_schedule_interleaves_and_rotates():
+    from benchmarks.run_end_to_end import schedule
+    order = [p["t"] for _, p in schedule([{"t": "A"}, {"t": "B"}], 4)]
+    assert order == ["A", "B", "B", "A", "A", "B", "B", "A"]          # never all-A-then-all-B
+
+
+def test_analyze_groups_power_runs(tmp_path):
+    import json
+    from benchmarks.analyze import load_groups
+    for name, e in [("power-x-10k-r1-1", 1.0), ("power-x-10k-r2-2", 2.0), ("power-y-10k-r1-3", 3.0)]:
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "metrics.json").write_text(json.dumps({"energy_per_event_uj": e, "lag_ms": {"p95": 5}}))
+    g = load_groups(tmp_path)
+    assert sorted(g) == ["power-x-10k", "power-y-10k"] and len(g["power-x-10k"]) == 2
+    assert g["power-y-10k"][0]["lag_ms.p95"] == 5

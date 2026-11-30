@@ -72,6 +72,7 @@ public final class OlxReplayProducer {
     private static final AtomicLong ERRORS = new AtomicLong();
     private static final AtomicReference<String> FIRST_ERROR = new AtomicReference<>();
     private static final Map<Integer, Long> LAST_OFFSET = new ConcurrentHashMap<>();
+    private static final Map<Integer, Long> FIRST_OFFSET = new ConcurrentHashMap<>();
     private static volatile boolean stop = false;
     private static volatile boolean finished = false;
 
@@ -151,6 +152,7 @@ public final class OlxReplayProducer {
             if (ex == null) {
                 ACKED.incrementAndGet();
                 LAST_OFFSET.merge(md.partition(), md.offset(), Math::max);
+                FIRST_OFFSET.merge(md.partition(), md.offset(), Math::min);
             } else {
                 ERRORS.incrementAndGet();
                 FIRST_ERROR.compareAndSet(null, ex.toString());
@@ -253,6 +255,11 @@ public final class OlxReplayProducer {
         Map<String, Object> lastOffsets = new TreeMap<>();
         LAST_OFFSET.forEach((k, v) -> lastOffsets.put(String.valueOf(k), v));
         r.put("last_offsets", lastOffsets);
+        // lowest acked offset per partition: the stream treats a first committed offset above it as
+        // data loss (retention deleted records before they were read)
+        Map<String, Object> firstOffsets = new TreeMap<>();
+        FIRST_OFFSET.forEach((k, v) -> firstOffsets.put(String.valueOf(k), v));
+        r.put("first_offsets", firstOffsets);
         r.put("topic", topic);
         r.put("partitions", partitions);
         r.put("dry_run", dryRun);

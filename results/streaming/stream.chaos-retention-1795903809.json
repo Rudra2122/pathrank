@@ -1,0 +1,83 @@
+{
+ "source": "kafka",
+ "topic": "job-events-retention",
+ "trigger": "5 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "mode": "benchmark",
+ "instrument": true,
+ "producer_rate": 150000,
+ "spark": "4.0.1",
+ "master": "local[*]",
+ "cores": 8,
+ "clock": "lag = driver wall clock when data files are durable - Kafka record timestamp (CreateTime, producer clock). Same host in the laptop runs; negative values counted.",
+ "topology": "three_queries",
+ "dedup_state": "reread",
+ "run_id": "chaos-retention-1795903809",
+ "batches": 1,
+ "foreign_manifests": [],
+ "counts": {
+  "accepted": 63813,
+  "deduplicated": 0,
+  "input": 63813,
+  "quarantined": 0
+ },
+ "events": 63813,
+ "reject_reasons": {},
+ "committed_offsets": {
+  "2": [
+   0,
+   63812
+  ]
+ },
+ "lag_ms": {
+  "p50": 107316,
+  "p95": 107520,
+  "p99": 107560,
+  "max": 107619,
+  "min": 107176,
+  "mean": 107329.8
+ },
+ "negative_lag_rows": 0,
+ "sink_window_s": 7.98,
+ "accepted_per_s_in_sink_window": 7994,
+ "stage_ms_total": {
+  "dedup": 2767,
+  "lag_hist": 103,
+  "partials": 0,
+  "validate_stats": 3156,
+  "write_bronze": 1947,
+  "write_quarantine": 0
+ },
+ "stage_share": {
+  "dedup": 0.347,
+  "lag_hist": 0.013,
+  "partials": 0.0,
+  "validate_stats": 0.396,
+  "write_bronze": 0.244,
+  "write_quarantine": 0.0
+ },
+ "per_batch": [
+  {
+   "batch_id": 0,
+   "accepted": 63813,
+   "deduplicated": 0,
+   "input": 63813,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2767,
+    "lag_hist": 103,
+    "partials": 0,
+    "validate_stats": 3156,
+    "write_bronze": 1947,
+    "write_quarantine": 0
+   },
+   "write_s": 7.875,
+   "commit_ms": 1795903919348
+  }
+ ],
+ "status": "incomplete",
+ "wall_since_job_start_s": 300.27
+}

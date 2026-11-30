@@ -1,0 +1,250 @@
+
+================ preflight ================
++ make stream-producer-build
+cd streaming/producer && mvn -q -DskipTests package
+
+================ ML: cold start + rolling temporal evaluation on OLX (long) ================
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python scripts/run_pipeline.py --config configs/olx.yaml --stages all
+00:57:00 INFO ===== stage: data =====
+00:57:00 INFO download_olx: 0.0s
+00:57:00 INFO olx interactions at data/raw/olx/interactions.csv
+00:57:00 INFO stage_data: 0.0s
+00:57:00 INFO ===== stage: features =====
+00:57:16 INFO olx events: 65,502,201 rows; click=58,817,263, contact_phone_click_1=1,721,338, bookmark=1,644,602, chat_click=1,399,051, contact_chat=948,470, contact_partner_click=459,305, contact_phone_click_2=444,497, contact_phone_click_3=67,675
+00:57:25 INFO subsampled 300,000 random users with >=2 interactions
+00:57:26 INFO 300,000 users, 137,290 jobs, 5,412,323 positive user-job pairs
+00:57:26 INFO encoding 137,290 job texts with none backend (dim=16)
+00:57:28 INFO feature store written: {'version': 'v1', 'source': 'olx', 'content_hash': '2069887abe7e', 'n_users': 300000, 'n_jobs': 137290, 'n_apps': 5412323, 'text_backend': 'none', 'text_dim': 16, 'cutoffs': {'start': '2020-02-12 00:00:00', 'ctx': '2020-02-20 00:00:00', 'val': '2020-02-22 00:00:00', 'test': '2020-02-23 00:00:00', 'end': '2020-02-25 23:59:59'}, 'apps_per_split': {'retriever_train': 897452, 'ranker_train': 436254, 'test': 925130}}
+00:57:28 INFO build_feature_store: 28.5s
+00:57:28 INFO stage_features: 28.5s
+00:57:28 INFO ===== stage: validate =====
+00:57:29 INFO validate: 22 checks, 0 errors, 4 warnings
+00:57:29 WARNING data WARN sanity.job_embeddings_nonzero: 100.00% zero vectors
+00:57:29 WARNING data WARN completeness.users.city: 100.0% empty (limit 20%)
+00:57:29 WARNING data WARN completeness.users.state: 100.0% empty (limit 10%)
+00:57:29 WARNING data WARN completeness.jobs.description: 100.0% empty
+00:57:29 INFO stage_validate: 0.7s
+00:57:29 INFO ===== stage: featurestore =====
+00:57:33 INFO user snapshot 2020-02-23 00:00:00: 300,000 users
+00:57:33 INFO user snapshot 2020-02-20 00:00:00: 2,000 users
+00:57:33 INFO user snapshot 2020-02-22 00:00:00: 2,000 users
+00:57:37 INFO feast repo at /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/artifacts/olx/v1/feature_repo
+00:58:21 INFO feast_materialize: 51.5s
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/scripts/run_pipeline.py:144: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  test = AsOf(store, c["test"], c["end"] + pd.Timedelta(seconds=1), hb)
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/featurestore/online.py:34: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  end = store.cutoffs["end"] + pd.Timedelta(seconds=1)
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+00:58:50 INFO online catalog refresh: 126,460 jobs in 3.5s
+00:58:50 INFO featurestore: {'user_snapshot_rows': 304000, 'job_snapshot_rows': 385969, 'online_users': 300000, 'online_jobs': 126460, 'online_store': 'sqlite', 'serving_cutoff': '2020-02-23 00:00:00', 'user_snapshot_mb': 14.3, 'job_snapshot_mb': 4.2, 'online_db_mb': 363.9, 'pit_rows_returned': 300, 'pit_parity_text_max_abs_diff': 0.0, 'pit_parity_tokens_equal': True, 'pit_parity_n_apps_equal': True, 'online_parity_text_max_abs_diff': 0.0, 'online_parity_tokens_equal': True, 'online_parity_num_max_abs_diff': 0.0, 'online_parity_activity_equal': True, 'online_job_parity_equal': True, 'online_user_fetch_ms_p50': 0.13, 'online_user_fetch_ms_p95': 0.13}
+00:58:50 INFO stage_featurestore: 81.6s
+00:58:50 INFO ===== stage: retrieval =====
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/scripts/run_pipeline.py:53: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  "test": AsOf(store, c["test"], c["end"] + pd.Timedelta(seconds=1), hb)}
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/mlflow/store/tracking/sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+  sqlalchemy.orm.configure_mappers()
+2026/11/29 00:58:54 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/11/29 00:58:54 INFO mlflow.store.db.utils: Updating database tables
+2026/11/29 00:58:54 INFO mlflow.tracking.fluent: Experiment with name 'pathrank-olx' does not exist. Creating a new experiment.
+00:58:54 INFO two-tower: 897,452 training pairs, 110,297 users, 99,386 items
+00:58:55 INFO two-tower training on cpu
+00:59:31 INFO two-tower epoch 1 loss 7.1513
+01:00:05 INFO two-tower epoch 2 loss 6.9096
+01:00:40 INFO two-tower epoch 3 loss 6.6728
+01:00:40 INFO train_two_tower: 105.3s
+01:00:40 INFO lightgcn: 250,909 users, 133,426 items, 4,050,939 edges
+01:00:40 INFO lightgcn training on cpu
+01:08:40 INFO lightgcn epoch 1 bpr 0.2518
+01:16:40 INFO lightgcn epoch 2 bpr 0.1100
+01:24:39 INFO lightgcn epoch 3 bpr 0.0836
+01:32:40 INFO lightgcn epoch 4 bpr 0.0677
+01:40:40 INFO lightgcn epoch 5 bpr 0.0568
+01:48:40 INFO lightgcn epoch 6 bpr 0.0484
+01:56:41 INFO lightgcn epoch 7 bpr 0.0428
+02:04:48 INFO lightgcn epoch 8 bpr 0.0382
+02:12:48 INFO lightgcn epoch 9 bpr 0.0347
+02:20:48 INFO lightgcn epoch 10 bpr 0.0314
+02:20:49 INFO train_lightgcn: 4809.4s
+02:20:58 INFO test_candidates: 8.3s
+02:21:01 INFO retrieval results: {'tt': 0.01014806453182647, 'txt': 0.0006323278655333395, 'gcn': 0.0838052954464496, 'lp': 0.005560926669560371, 'popularity': 0.009959727047917078, 'union_candidates': 0.03607955423867328, 'union_candidates_recall_all': 0.1056898004646409, 'avg_candidates_per_user': 542.8691, 'test_apps_in_open_catalog_share': 0.9894955303578956, 'test_apps_to_jobs_unseen_before_cutoff': 0.011902111054662589, 'gcn_catalog_coverage': 0.96944488375771, 'gcn_user_coverage': 0.6421, 'catalog_size_test': 126460, 'two_tower_device': 'cpu', 'two_tower_pairs_per_s': 25945, 'lightgcn_device': 'cpu', 'lightgcn_train_s': 4807.4, 'time_train_two_tower_s': 105.33, 'time_train_lightgcn_s': 4809.41, 'time_test_candidates_s': 8.28}
+02:21:01 INFO stage_retrieval: 4930.9s
+02:21:01 INFO ===== stage: rank =====
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/scripts/run_pipeline.py:53: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  "test": AsOf(store, c["test"], c["end"] + pd.Timedelta(seconds=1), hb)}
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+02:21:17 INFO ranker_train_features: 12.0s
+02:21:31 INFO ranker_v1 trained: {'train_groups': 3093, 'val_groups': 343, 'train_rows': 1768784, 'best_iter': 50, 'val_ndcg@10_inner': 0.07538989272350011}
+02:21:47 INFO ranker_v2 trained: {'train_groups': 3093, 'val_groups': 343, 'train_rows': 1768784, 'best_iter': 58, 'val_ndcg@10_inner': 0.12954929613354627}
+02:21:47 INFO train_rankers: 30.4s
+02:21:58 INFO test_features: 10.9s
+02:22:26 INFO shap: 6.6s
+02:22:43 INFO fairness_sweep: 15.9s
+02:22:45 INFO rank: popularity ndcg@10=0.0019  locpop=0.0019  v1=0.0130  v2=0.0194
+02:22:45 INFO stage_rank: 103.8s
+02:22:45 INFO ===== stage: export =====
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/scripts/run_pipeline.py:376: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  T = AsOf(store, c["test"], c["end"] + pd.Timedelta(seconds=1), cfg.two_tower.hash_buckets)
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/inference/export.py:86: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(wrapper.eval(), sample, str(path), input_names=names, output_names=["embedding"],
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:218: DeprecationWarning: The feature will be removed. Please remove usage of this function
+  setup_onnx_logging(verbose) as log_ctx,
+02:22:47 INFO triton repository at artifacts/olx/v1/model_repository: {'sizes': {'HIST': 48, 'TITLE': 12, 'TEXT': 16}, 'embedding_dim': 64, 'user_tower_parity': {'max_abs_diff': 1.7881393432617188e-07, 'batch1_max_abs_diff': 5.960464477539063e-08, 'rows': 512}, 'user_tower_trt_source_parity': {'max_abs_diff': 1.7881393432617188e-07}, 'user_tower_trt_fp16_source': {'max_abs_diff': 0.0002281665802001953}, 'item_tower_parity': {'max_abs_diff': 1.7881393432617188e-07, 'batch1_max_abs_diff': 1.043081283569336e-07, 'rows': 512}, 'configs_validated': ['item_tower', 'ranker', 'user_tower', 'user_tower_trt']}
+2026-11-29 02:22:47.942 python[66853:14055261] 2026-11-29 02:22:47.942340 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 4 number of nodes in the graph: 24 number of nodes supported by CoreML: 18
+2026-11-29 02:22:48.554 python[66853:14055261] 2026-11-29 02:22:48.554755 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 4 number of nodes in the graph: 21 number of nodes supported by CoreML: 15
+02:22:50 INFO export: {'user_tower_parity': {'max_abs_diff': 1.7881393432617188e-07, 'batch1_max_abs_diff': 5.960464477539063e-08, 'rows': 512}, 'user_tower_trt_source_parity': {'max_abs_diff': 1.7881393432617188e-07}, 'item_tower_parity': {'max_abs_diff': 1.7881393432617188e-07, 'batch1_max_abs_diff': 1.043081283569336e-07, 'rows': 512}, 'e2e_top10_identical_share': 0.9935, 'user_tower_torch_bs1_ms_p50': 0.065, 'user_tower_onnxruntime_bs1_ms_p50': 1.508, 'user_tower_torch_bs1024_ms_p50': 0.996, 'user_tower_onnxruntime_bs1024_ms_p50': 3.423}
+02:22:50 INFO stage_export: 4.8s
+02:22:50 INFO ===== stage: notify =====
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:56: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  gap = pd.Timedelta(days=max(n.horizon_days, n.return_cap_days))
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:35: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df["active_days_30d"] = h[h.ts >= t - pd.Timedelta(days=30)].assign(d=lambda x: x.ts.dt.floor("D")) \
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:44: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  fut = a[(a.ts >= t) & (a.ts < t + pd.Timedelta(days=max(horizon, cap)))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:35: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df["active_days_30d"] = h[h.ts >= t - pd.Timedelta(days=30)].assign(d=lambda x: x.ts.dt.floor("D")) \
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:44: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  fut = a[(a.ts >= t) & (a.ts < t + pd.Timedelta(days=max(horizon, cap)))]
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:33: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df[f"n_apps_{w}d"] = h[h.ts >= t - pd.Timedelta(days=w)].groupby("uidx").size()
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:35: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  df["active_days_30d"] = h[h.ts >= t - pd.Timedelta(days=30)].assign(d=lambda x: x.ts.dt.floor("D")) \
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/notify/models.py:44: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  fut = a[(a.ts >= t) & (a.ts < t + pd.Timedelta(days=max(horizon, cap)))]
+02:22:51 INFO snapshots: 1.1s
+02:23:02 INFO notify: {'clf_auc': 0.8645780518180014, 'clf_pr_auc': 0.77037496555481, 'clf_base_rate': 0.31679051853896484, 'recency_baseline_auc': 0.8145871318445295, 'recency_baseline_pr_auc': 0.645243133972531, 'n_train_rows': 320537, 'n_test_users': 231863, 'reg_mae_days': 0.6432623761027454, 'reg_rmse_days': 0.9140377485193231, 'reg_median_baseline_mae': 0.7081338692172026, 'reg_n_test_returners': 85995, 'send_frac_for_50pct_applicants': 0.1964608411001324, 'send_reduction_vs_all_at_50pct': 0.8035391588998676, 'send_reduction_vs_random_at_50pct': 0.6070783177997352, 'send_frac_for_80pct_applicants': 0.391049887217883, 'send_reduction_vs_all_at_80pct': 0.6089501127821171, 'send_reduction_vs_random_at_80pct': 0.5111876409776464, 'send_frac_for_90pct_applicants': 0.5764740385486257, 'send_reduction_vs_all_at_90pct': 0.42352596145137433, 'send_reduction_vs_random_at_90pct': 0.3594732905015271}
+02:23:02 INFO stage_notify: 12.1s
+02:23:02 INFO ===== stage: agent =====
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/serve/service.py:28: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  self._t_end = store.cutoffs["end"] + pd.Timedelta(seconds=1) if cutoff == "test" else None
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/featurestore/online.py:34: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  end = store.cutoffs["end"] + pd.Timedelta(seconds=1)
+/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/pathrank/features/pipeline.py:168: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  h = a[(a.ts < t) & (a.ts >= t - pd.Timedelta(days=active_days))]
+02:23:07 INFO online catalog refresh: 126,460 jobs in 4.0s
+02:23:10 INFO agent_eval: 1.6s
+02:23:10 INFO agent: {'llm_backend': 'template', 'n_users': 50, 'ready_rate': 1.0, 'blocked_rate': 0.0, 'mean_attempts': 1.0, 'judge_mean': 0.875, 'frequency_cap_enforced': True, 'adversarial_caught': '3/3'}
+02:23:10 INFO agent eval (evalwright):
+### pathrank-agent (20261129-022310449-f2d7)
+
+50 cases x 1 trials, 0 errors, latency p50 112.0 ms / p95 196.2 ms
+
+| score | mean | 95% CI | n | vs baseline |
+|---|---|---|---|---|
+| delivered | 1.000 | [1.000, 1.000] | 50 | - |
+| first_try | 1.000 | [1.000, 1.000] | 50 | - |
+| judge_quality | 0.875 | [0.875, 0.875] | 50 | - |
+02:23:10 INFO stage_agent: 8.2s
+02:23:10 INFO ===== stage: monitor =====
+02:23:10 INFO evidently report skipped (ModuleNotFoundError: No module named 'evidently'); PSI table still written
+02:23:10 INFO monitor: {'retrain_required': False, 'n_drifting': 2, 'n_watch': 0, 'top_psi': [{'feature': 'job_age_days', 'psi': 2.2875, 'status': 'drift'}, {'feature': 'user_n_apps', 'psi': 0.0469, 'status': 'stable'}, {'feature': 'user_cold', 'psi': 0.0368, 'status': 'stable'}, {'feature': 'title_overlap', 'psi': 0.0368, 'status': 'stable'}, {'feature': 'user_days_since_last', 'psi': 0.0318, 'status': 'stable'}], 'evidently_html': False}
+02:23:10 INFO stage_monitor: 0.2s
+02:23:10 INFO ===== stage: register =====
+Successfully registered model 'pathrank-olx-ranker'.
+Created version '1' of model 'pathrank-olx-ranker'.
+Successfully registered model 'pathrank-olx-two-tower'.
+Created version '1' of model 'pathrank-olx-two-tower'.
+02:23:23 INFO registry: {'run_id': '33f0244c60f344eea5d923e067576852', 'lineage': {'feature_version': 'v1', 'feature_content_hash': '2069887abe7e', 'data_source': 'olx', 'git_sha': 'ebdc3eb', 'text_backend': 'none'}, 'versions': {'ranker': 1, 'two_tower': 1}, 'gate': {'promoted': True, 'reason': 'first registered model'}, 'challenger_ndcg@10': 0.019439796164121056}
+02:23:23 INFO stage_register: 12.3s
+02:23:23 INFO ===== stage: report =====
+02:23:24 INFO stage_report: 1.4s
+Materializing [1m[32m2[0m feature views from [1m[32m2020-02-22 23:59:59+00:00[0m to [1m[32m2020-02-23 00:00:01+00:00[0m into the [1m[32msqlite[0m online store.
+
+[1m[32muser_dynamic[0m:
+[1m[32mjob_dynamic[0m:
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python scripts/cold_start_experiment.py --config configs/olx.yaml --users 10000
+popularity (baseline) 100 {'cold': {'ndcg@10': 0.0015248189505662083, 'cand_recall@100': 0.008804787321697882, 'users': 3175}, 'warm': {'ndcg@10': 0.0021076466143546196, 'cand_recall@100': 0.010497006700773628, 'users': 6825}} 11.9 ms
+popularity (baseline) 200 {'cold': {'ndcg@10': 0.0015248189505662083, 'cand_recall@200': 0.015793782512101423, 'users': 3175}, 'warm': {'ndcg@10': 0.0021076466143546196, 'cand_recall@200': 0.01604722068427742, 'users': 6825}} 11.1 ms
+popularity (baseline) 500 {'cold': {'ndcg@10': 0.0015248189505662083, 'cand_recall@500': 0.032785648357711104, 'users': 3175}, 'warm': {'ndcg@10': 0.0021076466143546196, 'cand_recall@500': 0.030935960866988275, 'users': 6825}} 11.2 ms
+popularity (baseline) 1000 {'cold': {'ndcg@10': 0.0015248189505662083, 'cand_recall@1000': 0.053724732775006674, 'users': 3175}, 'warm': {'ndcg@10': 0.0021076466143546196, 'cand_recall@1000': 0.05068501634894606, 'users': 6825}} 11.2 ms
+decayed hl=1d 100 {'cold': {'ndcg@10': 0.0014793670289770776, 'cand_recall@100': 0.007957440900544486, 'users': 3175}, 'warm': {'ndcg@10': 0.001966459855624659, 'cand_recall@100': 0.010350417640518729, 'users': 6825}} 62.1 ms
+decayed hl=1d 200 {'cold': {'ndcg@10': 0.0014793670289770776, 'cand_recall@200': 0.01512948133892267, 'users': 3175}, 'warm': {'ndcg@10': 0.001966459855624659, 'cand_recall@200': 0.017120512914281533, 'users': 6825}} 10.5 ms
+decayed hl=1d 500 {'cold': {'ndcg@10': 0.0014793670289770776, 'cand_recall@500': 0.03299977222389712, 'users': 3175}, 'warm': {'ndcg@10': 0.001966459855624659, 'cand_recall@500': 0.03392520371062571, 'users': 6825}} 10.4 ms
+decayed hl=1d 1000 {'cold': {'ndcg@10': 0.0014793670289770776, 'cand_recall@1000': 0.05672830282349566, 'users': 3175}, 'warm': {'ndcg@10': 0.001966459855624659, 'cand_recall@1000': 0.05789072352097516, 'users': 6825}} 10.4 ms
+decayed hl=3d 100 {'cold': {'ndcg@10': 0.0015339609906330058, 'cand_recall@100': 0.00874687109061433, 'users': 3175}, 'warm': {'ndcg@10': 0.0021290084791795254, 'cand_recall@100': 0.010506573746524158, 'users': 6825}} 63.2 ms
+decayed hl=3d 200 {'cold': {'ndcg@10': 0.0015339609906330058, 'cand_recall@200': 0.01717571417871346, 'users': 3175}, 'warm': {'ndcg@10': 0.0021290084791795254, 'cand_recall@200': 0.017716458304449473, 'users': 6825}} 10.4 ms
+decayed hl=3d 500 {'cold': {'ndcg@10': 0.0015339609906330058, 'cand_recall@500': 0.03265524399366226, 'users': 3175}, 'warm': {'ndcg@10': 0.0021290084791795254, 'cand_recall@500': 0.033011385442657006, 'users': 6825}} 10.4 ms
+decayed hl=3d 1000 {'cold': {'ndcg@10': 0.0015339609906330058, 'cand_recall@1000': 0.056820502277228596, 'users': 3175}, 'warm': {'ndcg@10': 0.0021290084791795254, 'cand_recall@1000': 0.055165535284993565, 'users': 6825}} 10.5 ms
+decayed hl=7d 100 {'cold': {'ndcg@10': 0.0014688548719472682, 'cand_recall@100': 0.008108045714969885, 'users': 3175}, 'warm': {'ndcg@10': 0.0019435780949237803, 'cand_recall@100': 0.009882544428987306, 'users': 6825}} 64.2 ms
+decayed hl=7d 200 {'cold': {'ndcg@10': 0.0014688548719472682, 'cand_recall@200': 0.01522785292208582, 'users': 3175}, 'warm': {'ndcg@10': 0.0019435780949237803, 'cand_recall@200': 0.017310225033674357, 'users': 6825}} 10.3 ms
+decayed hl=7d 500 {'cold': {'ndcg@10': 0.0014688548719472682, 'cand_recall@500': 0.03238166615122879, 'users': 3175}, 'warm': {'ndcg@10': 0.0019435780949237803, 'cand_recall@500': 0.03182292039397929, 'users': 6825}} 10.3 ms
+decayed hl=7d 1000 {'cold': {'ndcg@10': 0.0014688548719472682, 'cand_recall@1000': 0.053649621478973945, 'users': 3175}, 'warm': {'ndcg@10': 0.0019435780949237803, 'cand_recall@1000': 0.052961405594106115, 'users': 6825}} 10.3 ms
+trending 1d/7d 100 {'cold': {'ndcg@10': 0.0004299714228635735, 'cand_recall@100': 0.0037165542633423566, 'users': 3175}, 'warm': {'ndcg@10': 0.0015155220864762641, 'cand_recall@100': 0.005493773299695256, 'users': 6825}} 47.8 ms
+trending 1d/7d 200 {'cold': {'ndcg@10': 0.0004299714228635735, 'cand_recall@200': 0.008730952576130064, 'users': 3175}, 'warm': {'ndcg@10': 0.0015155220864762641, 'cand_recall@200': 0.010628386030787225, 'users': 6825}} 6.9 ms
+trending 1d/7d 500 {'cold': {'ndcg@10': 0.0004299714228635735, 'cand_recall@500': 0.018327004116481575, 'users': 3175}, 'warm': {'ndcg@10': 0.0015155220864762641, 'cand_recall@500': 0.022038297263016458, 'users': 6825}} 6.4 ms
+trending 1d/7d 1000 {'cold': {'ndcg@10': 0.0004299714228635735, 'cand_recall@1000': 0.03359852069295948, 'users': 3175}, 'warm': {'ndcg@10': 0.0015155220864762641, 'cand_recall@1000': 0.040147772552605245, 'users': 6825}} 6.3 ms
+blend 70% decayed3d + 30% trending 100 {'cold': {'ndcg@10': 0.001193223659961268, 'cand_recall@100': 0.007607189280314524, 'users': 3175}, 'warm': {'ndcg@10': 0.002004652120025342, 'cand_recall@100': 0.010532116399801686, 'users': 6825}} 17.2 ms
+blend 70% decayed3d + 30% trending 200 {'cold': {'ndcg@10': 0.0015339609906330058, 'cand_recall@200': 0.014549233988569775, 'users': 3175}, 'warm': {'ndcg@10': 0.0021290084791795254, 'cand_recall@200': 0.01710376841321115, 'users': 6825}} 17.3 ms
+blend 70% decayed3d + 30% trending 500 {'cold': {'ndcg@10': 0.0015339609906330058, 'cand_recall@500': 0.032294952561904254, 'users': 3175}, 'warm': {'ndcg@10': 0.0021290084791795254, 'cand_recall@500': 0.0336866710234222, 'users': 6825}} 17.5 ms
+blend 70% decayed3d + 30% trending 1000 {'cold': {'ndcg@10': 0.0015339609906330058, 'cand_recall@1000': 0.054888631532372674, 'users': 3175}, 'warm': {'ndcg@10': 0.0021290084791795254, 'cand_recall@1000': 0.056263314052830256, 'users': 6825}} 17.6 ms
+-> artifacts/olx/v1/cold_start.json
++ /Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/bin/python scripts/rolling_eval.py --config configs/olx.yaml --windows 3
+{'window': 'w0', 'quantiles': {'ctx': 0.6, 'val': 0.8, 'test': 0.9, 'end': 1.0}, 'cutoff_test': '2020-02-23 00:00:00', 'ranker_v2_ndcg10': 0.019439796164121056, 'popularity_ndcg10': 0.0019225988311017985, 'cold_ndcg10': 0.0010969617136108462, 'warm_ndcg10': 0.027972909626446316}
+{'window': 'w1', 'quantiles': {'ctx': 0.5499999999999999, 'val': 0.75, 'test': 0.85, 'end': 0.95}, 'cutoff_test': '2020-02-23 00:00:00', 'ranker_v2_ndcg10': 0.017543678790956013, 'popularity_ndcg10': 0.001363181953903744, 'cold_ndcg10': 0.0008591879173445935, 'warm_ndcg10': 0.023717786182328036}
+{'window': 'w2', 'quantiles': {'ctx': 0.5, 'val': 0.7000000000000001, 'test': 0.8, 'end': 0.9}, 'cutoff_test': '2020-02-22 00:00:00', 'ranker_v2_ndcg10': 0.018000361623228763, 'popularity_ndcg10': 0.0015046589819014042, 'cold_ndcg10': 0.0017537297291632741, 'warm_ndcg10': 0.02498643657038377}
+{
+ "ranker_v2_ndcg10": {
+  "mean": 0.01832794552610194,
+  "std": 0.0009895952118269343,
+  "min": 0.017543678790956013,
+  "max": 0.019439796164121056,
+  "n_windows": 3
+ },
+ "popularity_ndcg10": {
+  "mean": 0.0015968132556356488,
+  "std": 0.00029087130874171893,
+  "min": 0.001363181953903744,
+  "max": 0.0019225988311017985,
+  "n_windows": 3
+ },
+ "cold_ndcg10": {
+  "mean": 0.0012366264533729045,
+  "std": 0.0004633367489446144,
+  "min": 0.0008591879173445935,
+  "max": 0.0017537297291632741,
+  "n_windows": 3
+ },
+ "warm_ndcg10": {
+  "mean": 0.02555904412638604,
+  "std": 0.0021845888494324106,
+  "min": 0.023717786182328036,
+  "max": 0.027972909626446316,
+  "n_windows": 3
+ }
+} -> artifacts/olx/rolling_eval.json
+GPU: open colab_gpu.ipynb on an A100, run scripts/gpu_benchmark.py then scripts/check_gpu_parity.py <gpu_benchmark.json>
+
+ALL PHASES PASSED

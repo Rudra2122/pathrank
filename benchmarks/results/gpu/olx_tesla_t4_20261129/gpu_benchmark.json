@@ -1,0 +1,398 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "gpu_mem_gb": 14.6,
+    "compute_capability": "7.5",
+    "cuda_runtime": "13.0",
+    "onnxruntime": "1.32.0",
+    "ort_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "tensorrt": "11.5.0.63"
+  },
+  "batches": [
+    1,
+    8,
+    64,
+    256,
+    1024,
+    4096
+  ],
+  "iters": 50,
+  "user_tower": {
+    "torch_cuda": {
+      "parity": {
+        "max_abs_diff": 1.7881393432617188e-07,
+        "min_cosine": 0.9999998807907104
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.7096,
+          "p99": 0.7723
+        },
+        "8": {
+          "p50": 0.7128,
+          "p99": 0.8171
+        },
+        "64": {
+          "p50": 0.7617,
+          "p99": 0.8418
+        },
+        "256": {
+          "p50": 0.8249,
+          "p99": 1.0208
+        },
+        "1024": {
+          "p50": 1.1101,
+          "p99": 1.2609
+        },
+        "4096": {
+          "p50": 2.6207,
+          "p99": 2.6422
+        }
+      },
+      "throughput_rows_s": {
+        "1": 1409,
+        "8": 11223,
+        "64": 84025,
+        "256": 310322,
+        "1024": 922456,
+        "4096": 1562921
+      },
+      "throughput_vs_torch_cuda_b1024": 1.0
+    },
+    "torch_cuda_fp16": {
+      "parity": {
+        "max_abs_diff": 0.0003147721290588379,
+        "min_cosine": 0.9999998211860657
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.9716,
+          "p99": 1.0887
+        },
+        "8": {
+          "p50": 0.9629,
+          "p99": 1.1194
+        },
+        "64": {
+          "p50": 1.0073,
+          "p99": 1.1191
+        },
+        "256": {
+          "p50": 1.0811,
+          "p99": 1.3678
+        },
+        "1024": {
+          "p50": 1.3418,
+          "p99": 1.5766
+        },
+        "4096": {
+          "p50": 2.4479,
+          "p99": 2.5404
+        }
+      },
+      "throughput_rows_s": {
+        "1": 1029,
+        "8": 8309,
+        "64": 63534,
+        "256": 236787,
+        "1024": 763159,
+        "4096": 1673280
+      },
+      "throughput_vs_torch_cuda_b1024": 0.83
+    },
+    "ort_cpu": {
+      "parity": {
+        "max_abs_diff": 1.7881393432617188e-07,
+        "min_cosine": 0.9999998807907104
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.0985,
+          "p99": 0.1464
+        },
+        "8": {
+          "p50": 0.1806,
+          "p99": 0.2158
+        },
+        "64": {
+          "p50": 0.3776,
+          "p99": 0.4321
+        },
+        "256": {
+          "p50": 0.9201,
+          "p99": 1.0352
+        },
+        "1024": {
+          "p50": 2.8233,
+          "p99": 2.977
+        }
+      },
+      "throughput_rows_s": {
+        "1": 10155,
+        "8": 44288,
+        "64": 169495,
+        "256": 278218,
+        "1024": 362699
+      },
+      "throughput_vs_torch_cuda_b1024": 0.39
+    },
+    "ort_cuda": {
+      "parity": {
+        "max_abs_diff": 1.7881393432617188e-07,
+        "min_cosine": 0.9999998807907104
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.3211,
+          "p99": 0.3616
+        },
+        "8": {
+          "p50": 0.3294,
+          "p99": 0.3713
+        },
+        "64": {
+          "p50": 0.345,
+          "p99": 0.4369
+        },
+        "256": {
+          "p50": 0.4764,
+          "p99": 0.5252
+        },
+        "1024": {
+          "p50": 0.9554,
+          "p99": 0.9926
+        },
+        "4096": {
+          "p50": 2.5225,
+          "p99": 2.5512
+        }
+      },
+      "throughput_rows_s": {
+        "1": 3114,
+        "8": 24285,
+        "64": 185507,
+        "256": 537347,
+        "1024": 1071779,
+        "4096": 1623756
+      },
+      "throughput_vs_torch_cuda_b1024": 1.16
+    },
+    "tensorrt": {
+      "parity": {
+        "max_abs_diff": 0.0009880661964416504,
+        "min_cosine": 0.9999991059303284
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.3798,
+          "p99": 0.4216
+        },
+        "8": {
+          "p50": 0.3755,
+          "p99": 0.4187
+        },
+        "64": {
+          "p50": 0.3733,
+          "p99": 0.4167
+        },
+        "256": {
+          "p50": 0.4138,
+          "p99": 0.4619
+        },
+        "1024": {
+          "p50": 0.6147,
+          "p99": 0.6683
+        },
+        "4096": {
+          "p50": 1.3772,
+          "p99": 1.4204
+        }
+      },
+      "throughput_rows_s": {
+        "1": 2633,
+        "8": 21307,
+        "64": 171438,
+        "256": 618687,
+        "1024": 1665920,
+        "4096": 2974131
+      },
+      "throughput_vs_torch_cuda_b1024": 1.81
+    }
+  },
+  "item_tower": {
+    "torch_cuda": {
+      "parity": {
+        "max_abs_diff": 1.4901161193847656e-07,
+        "min_cosine": 0.9999998807907104
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.6433,
+          "p99": 0.9413
+        },
+        "8": {
+          "p50": 0.6762,
+          "p99": 0.845
+        },
+        "64": {
+          "p50": 0.6575,
+          "p99": 0.7454
+        },
+        "256": {
+          "p50": 0.7359,
+          "p99": 1.0258
+        },
+        "1024": {
+          "p50": 0.9059,
+          "p99": 1.2406
+        },
+        "4096": {
+          "p50": 1.3457,
+          "p99": 1.4591
+        }
+      },
+      "throughput_rows_s": {
+        "1": 1554,
+        "8": 11831,
+        "64": 97345,
+        "256": 347862,
+        "1024": 1130360,
+        "4096": 3043715
+      },
+      "throughput_vs_torch_cuda_b1024": 1.0
+    },
+    "torch_cuda_fp16": {
+      "parity": {
+        "max_abs_diff": 0.0001583695411682129,
+        "min_cosine": 0.9999998807907104
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.8507,
+          "p99": 1.0244
+        },
+        "8": {
+          "p50": 0.899,
+          "p99": 1.0731
+        },
+        "64": {
+          "p50": 0.8137,
+          "p99": 0.9747
+        },
+        "256": {
+          "p50": 0.862,
+          "p99": 0.9928
+        },
+        "1024": {
+          "p50": 1.0541,
+          "p99": 1.1772
+        },
+        "4096": {
+          "p50": 1.3063,
+          "p99": 1.37
+        }
+      },
+      "throughput_rows_s": {
+        "1": 1176,
+        "8": 8899,
+        "64": 78657,
+        "256": 296979,
+        "1024": 971475,
+        "4096": 3135478
+      },
+      "throughput_vs_torch_cuda_b1024": 0.86
+    },
+    "ort_cpu": {
+      "parity": {
+        "max_abs_diff": 5.960464477539063e-08,
+        "min_cosine": 0.9999998807907104
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.0703,
+          "p99": 0.1422
+        },
+        "8": {
+          "p50": 0.1015,
+          "p99": 0.1861
+        },
+        "64": {
+          "p50": 0.3838,
+          "p99": 0.4707
+        },
+        "256": {
+          "p50": 0.5444,
+          "p99": 0.7902
+        },
+        "1024": {
+          "p50": 1.4421,
+          "p99": 1.5462
+        }
+      },
+      "throughput_rows_s": {
+        "1": 14228,
+        "8": 78780,
+        "64": 166746,
+        "256": 470278,
+        "1024": 710087
+      },
+      "throughput_vs_torch_cuda_b1024": 0.63
+    },
+    "ort_cuda": {
+      "parity": {
+        "max_abs_diff": 1.1920928955078125e-07,
+        "min_cosine": 0.9999998807907104
+      },
+      "latency_ms": {
+        "1": {
+          "p50": 0.2951,
+          "p99": 0.4159
+        },
+        "8": {
+          "p50": 0.3249,
+          "p99": 0.4499
+        },
+        "64": {
+          "p50": 0.3114,
+          "p99": 0.4114
+        },
+        "256": {
+          "p50": 0.3665,
+          "p99": 0.4636
+        },
+        "1024": {
+          "p50": 0.6376,
+          "p99": 0.7141
+        },
+        "4096": {
+          "p50": 1.3548,
+          "p99": 1.4061
+        }
+      },
+      "throughput_rows_s": {
+        "1": 3389,
+        "8": 24624,
+        "64": 205500,
+        "256": 698471,
+        "1024": 1605905,
+        "4096": 3023274
+      },
+      "throughput_vs_torch_cuda_b1024": 1.42
+    }
+  },
+  "skipped": {
+    "user_tower.ort_tensorrt": "RuntimeError: TensorrtExecutionProvider not active (got ['CUDAExecutionProvider', 'CPUExecutionProvider'])",
+    "user_tower.torch_cpu": "RuntimeError: Expected all tensors to be on the same device, but got index is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA__index_select)",
+    "item_tower.ort_tensorrt": "RuntimeError: TensorrtExecutionProvider not active (got ['CUDAExecutionProvider', 'CPUExecutionProvider'])",
+    "item_tower.torch_cpu": "RuntimeError: Expected all tensors to be on the same device, but got index is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA__index_select)"
+  },
+  "tensorrt_engine_build_s": 3.3,
+  "tensorrt_precision_mode": "fp16 via strongly typed fp16 graph"
+}

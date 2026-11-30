@@ -1,7 +1,7 @@
 {
   "parquet": "data/chaos/events.parquet",
   "dataset_version": "e13a4d3344ddc3de",
-  "replay_run_id": "chaos-minio_outage-1795899385",
+  "replay_run_id": "chaos-minio_outage-1795902281",
   "start_row": 0,
   "last_offsets": {
   "0": 147236,
@@ -31,21 +31,21 @@
   "errors": 0,
   "first_error": null,
   "interrupted": false,
-  "seconds": 50.023,
-  "send_loop_seconds": 50.021,
-  "events_per_sec": 39982,
+  "seconds": 50.017,
+  "send_loop_seconds": 50.013,
+  "events_per_sec": 39986,
   "mb_per_sec": 8.69,
   "payload_bytes": 434626750,
   "min_event_ts": 1581465600,
   "max_event_ts": 1582675199,
   "producer_metrics": {
-  "request-latency-avg": 33.04302477183833,
+  "request-latency-avg": 33.16093040847201,
   "record-retry-total": 0.0,
-  "compression-rate-avg": 0.17374041245595828,
-  "records-per-request-avg": 372.50884708511825,
-  "request-latency-max": 1048.0,
-  "batch-size-avg": 3656.1745107176143,
-  "record-send-rate": 40365.71336306941
+  "compression-rate-avg": 0.17304218759714896,
+  "records-per-request-avg": 378.21482602118004,
+  "request-latency-max": 813.0,
+  "batch-size-avg": 3705.657129344999,
+  "record-send-rate": 40453.89267582273
 },
   "java": "17.0.21.1",
   "cpus": 8

@@ -147,3 +147,52 @@ def test_cohort_and_funnel_endpoints(tmp_path, monkeypatch):
     f = c.get("/funnel?max_rows=5000").json()
     assert [s["step"] for s in f["steps"]] == ["click", "bookmark", "contact"]
     assert c.get("/funnel?gap_s=5").status_code == 422
+
+
+def test_cohorts_cover_the_whole_time_range_not_a_prefix(tmp_path, monkeypatch):
+    """v2.0 built cohorts from the first 2M rows of a time-ordered file = the first hours of OLX."""
+    import numpy as np
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from fastapi.testclient import TestClient
+    n = 20000
+    r = np.random.default_rng(1)
+    ts = np.sort(1_581_465_600 + r.integers(0, 14 * 86400, n))
+    pq.write_table(pa.table({"user": r.integers(1, 2000, n), "item": r.integers(1, 50, n),
+                             "event": r.choice(["click", "chat_click"], n), "timestamp": ts}), tmp_path / "ev.parquet")
+    monkeypatch.setenv("PATHRANK_EVENTS", str(tmp_path / "ev.parquet"))
+    from pathrank.analytics import api
+    api._EVENTS_CACHE.clear()
+    c = TestClient(api.app)
+    co = c.get("/cohorts?period=D&sample_users=500").json()
+    import pandas as pd
+    span = pd.Timestamp(co["time_range"][1]) - pd.Timestamp(co["time_range"][0])
+    assert co["period"] == "day" and span.days >= 13                    # the whole two weeks, not a prefix
+    assert len(co["periods"]) >= 13
+    assert 300 <= co["users_used"] <= 800                                # ~500 of 2000 users, hash-sampled
+    f = c.get("/funnel?max_rows=5000").json()
+    assert f["steps"][2]["rate_base"] == "click"
+
+
+def test_console_shows_a_kafka_run_after_minio_is_gone(tmp_path):
+    """Runs written to MinIO used to show nothing in the console (it only read a local lake). With
+    MinIO unreachable, per-batch detail now comes from the run summary, labeled approximate."""
+    import json
+    from pathrank.analytics.queries import RunStore
+    summ = {"run_id": "k1", "status": "complete", "lake_root": "s3a://pathrank/bench/k1",
+            "per_batch": [{"batch_id": i, "input": 100, "accepted": 98, "quarantined": 1, "deduplicated": 1,
+                           "stage_ms": {"dedup": 50}, "write_s": 1.5, "commit_ms": 1000 * i + 2000,
+                           "started_ms": 1000 * i, "durable_ms": 1000 * i + 1500, "cpu": {"host_busy_pct": 40},
+                           "reject_reasons": {"invalid_id": 1}, "lag_pct_ms": {"p50": 100 * i, "p95": 300 * i, "max": 400 * i}}
+                          for i in range(1, 4)]}
+    (tmp_path / "stream.k1.json").write_text(json.dumps(summ))
+    import os
+    os.environ["PATHRANK_S3_ENDPOINT"] = "http://127.0.0.1:1"      # nothing listens: MinIO "down"
+    s = RunStore(tmp_path)
+    b = s.batch_series("k1")
+    assert len(b) == 3 and b[2]["p95_ms"] == 900 and b[0]["host_busy_pct"] == 40
+    lat = s.latency("k1")
+    assert lat["exact"] is False and lat["p95"] == 900
+    assert s.summary("k1")["manifest_source"] == "run summary"
+    assert s.data_quality("k1")["reject_reasons"] == {"invalid_id": 3}
+    del os.environ["PATHRANK_S3_ENDPOINT"]

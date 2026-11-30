@@ -42,7 +42,7 @@
   },
   {
    "type": "timeseries",
-   "title": "Kafka consumer lag",
+   "title": "Kafka lag (broker end offset - committed)",
    "datasource": {
     "type": "prometheus",
     "uid": "prom"
@@ -62,13 +62,18 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "pathrank_kafka_consumer_lag_records",
-     "legendFormat": "p{{partition}}"
+     "expr": "pathrank_kafka_broker_lag_records_total",
+     "legendFormat": "broker-measured total"
     },
     {
      "refId": "B",
+     "expr": "pathrank_kafka_broker_lag_records",
+     "legendFormat": "p{{partition}}"
+    },
+    {
+     "refId": "C",
      "expr": "pathrank_kafka_consumer_lag_records_total",
-     "legendFormat": "total"
+     "legendFormat": "Spark progress (planning-time)"
     }
    ]
   },
@@ -205,9 +210,22 @@
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "short"
+     "unit": "s"
     },
-    "overrides": []
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "short"
+       }
+      ]
+     }
+    ]
    },
    "targets": [
     {
@@ -264,9 +282,26 @@
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "short"
+     "unit": "bytes"
     },
-    "overrides": []
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "percentunit"
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       }
+      ]
+     }
+    ]
    },
    "targets": [
     {
@@ -277,7 +312,7 @@
     {
      "refId": "B",
      "expr": "rate(pathrank_jvm_gc_seconds_total[1m])",
-     "legendFormat": "gc {{collector}}"
+     "legendFormat": "GC time share {{collector}}"
     }
    ]
   },

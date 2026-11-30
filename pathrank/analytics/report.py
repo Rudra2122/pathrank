@@ -25,17 +25,20 @@ def _img(fig) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
-def cohort_retention(apps: pd.DataFrame) -> pd.DataFrame:
-    a = apps.assign(week=apps.ts.dt.to_period("W").dt.start_time)
+def cohort_retention(apps: pd.DataFrame, period: str = "W") -> pd.DataFrame:
+    """Share of each cohort (users by first active period) active again k periods later. period "W"
+    (weekly) or "D" (daily; OLX only covers two weeks, so weekly gives two columns)."""
+    days = {"W": 7, "D": 1}[period]
+    a = apps.assign(week=apps.ts.dt.to_period(period).dt.start_time)
     first = a.groupby("uidx")["week"].min().rename("cohort")
     a = a.join(first, on="uidx")
-    a["age"] = ((a.week - a.cohort).dt.days // 7).astype(int)
+    a["age"] = ((a.week - a.cohort).dt.days // days).astype(int)
     tab = a.groupby(["cohort", "age"])["uidx"].nunique().unstack(fill_value=0)
     ret = tab.div(tab[0], axis=0).astype(float)
-    # weeks that haven't happened yet for late cohorts are unknown, not zero
+    # periods that haven't happened yet for late cohorts are unknown, not zero
     last = a.week.max()
     for cohort in ret.index:
-        ret.loc[cohort, ret.columns[cohort + pd.to_timedelta(ret.columns * 7, "D") > last]] = np.nan
+        ret.loc[cohort, ret.columns[cohort + pd.to_timedelta(ret.columns * days, "D") > last]] = np.nan
     return ret
 
 

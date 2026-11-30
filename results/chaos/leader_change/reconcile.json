@@ -1,8 +1,8 @@
 {
- "run_id": "chaos-leader_change-1795898939",
+ "run_id": "chaos-leader_change-1795901612",
  "source_events": 2000000,
- "canonical_events": 0,
- "missing_event_ids": 2000000,
+ "canonical_events": 2000000,
+ "missing_event_ids": 0,
  "unexpected_event_ids": 0,
  "duplicate_event_ids": 0,
  "duplicate_rows": 0,
@@ -12,7 +12,7 @@
  "accounting_errors": [],
  "foreign_manifests": [],
  "quarantined": 0,
- "deduplicated": 2000000,
+ "deduplicated": 0,
  "offsets": {
   "in_batch_holes": [],
   "gaps_between_batches": [],
@@ -20,7 +20,7 @@
   "uncovered_expected": {},
   "ok": true
  },
- "pass": false,
+ "pass": true,
  "windows": {
   "closed_by": 1582671599,
   "job_popularity": {
@@ -61,5 +61,5 @@
   },
   "pass": true
  },
- "pass_events": false
+ "pass_events": true
 }

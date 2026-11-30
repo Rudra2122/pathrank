@@ -1,0 +1,114 @@
+{
+ "source": "kafka",
+ "topic": "job-events-retention",
+ "trigger": "5 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "mode": "benchmark",
+ "instrument": true,
+ "producer_rate": 150000,
+ "spark": "4.0.1",
+ "master": "local[*]",
+ "cores": 8,
+ "clock": "lag = driver wall clock when data files are durable - Kafka record timestamp (CreateTime, producer clock). Same host in the laptop runs; negative values counted.",
+ "topology": "three_queries",
+ "dedup_state": "reread",
+ "run_id": "chaos-retention-1795908622",
+ "batches": 1,
+ "foreign_manifests": [],
+ "counts": {
+  "accepted": 170000,
+  "deduplicated": 0,
+  "input": 170000,
+  "quarantined": 0
+ },
+ "events": 170000,
+ "reject_reasons": {},
+ "committed_offsets": {
+  "0": [
+   10000,
+   69651
+  ],
+  "1": [
+   10000,
+   66534
+  ],
+  "2": [
+   10000,
+   63812
+  ]
+ },
+ "lag_ms": {
+  "p50": 29900,
+  "p95": 30148,
+  "p99": 30180,
+  "max": 30191,
+  "min": 29761,
+  "mean": 29920.8
+ },
+ "negative_lag_rows": 0,
+ "sink_window_s": 18.94,
+ "accepted_per_s_in_sink_window": 8977,
+ "stage_ms_total": {
+  "dedup": 8358,
+  "lag_hist": 616,
+  "partials": 0,
+  "validate_stats": 6273,
+  "write_bronze": 3676,
+  "write_quarantine": 0
+ },
+ "stage_share": {
+  "dedup": 0.442,
+  "lag_hist": 0.033,
+  "partials": 0.0,
+  "validate_stats": 0.332,
+  "write_bronze": 0.194,
+  "write_quarantine": 0.0
+ },
+ "per_batch": [
+  {
+   "batch_id": 0,
+   "accepted": 170000,
+   "deduplicated": 0,
+   "input": 170000,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8358,
+    "lag_hist": 616,
+    "partials": 0,
+    "validate_stats": 6273,
+    "write_bronze": 3676,
+    "write_quarantine": 0
+   },
+   "write_s": 18.315,
+   "commit_ms": 1795908655604
+  }
+ ],
+ "status": "data_loss",
+ "wall_since_job_start_s": 20.22,
+ "data_loss": {
+  "0": {
+   "kind": "start_gap",
+   "missing": [
+    0,
+    9999
+   ]
+  },
+  "1": {
+   "kind": "start_gap",
+   "missing": [
+    0,
+    9999
+   ]
+  },
+  "2": {
+   "kind": "start_gap",
+   "missing": [
+    0,
+    9999
+   ]
+  }
+ }
+}

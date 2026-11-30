@@ -1,0 +1,880 @@
+== 2/5 lag run: 65502201 events at 36000 events/s, Kafka -> Spark -> MinIO
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+created topic job-events with 12 partitions, rf=1
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+topic job-events exists with 12 partitions
+WARNING: Using incubator modules: jdk.incubator.vector
+dataset_version fe33661113ee6314, replay_run_id sustained_30min-rate36000-r1-1796047225, start_row 0
+waiting for results/streaming/stream.sustained_30min-rate36000-r1-1796047225.ready
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 08:00:32 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/30 08:00:32 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-3e103dbf-aaa1-4ab6-ba81-1047e0a00c27;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in local-m2-cache
+	found org.xerial.snappy#snappy-java;1.1.10.7 in central
+	found org.slf4j#slf4j-api;2.0.16 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.1 in local-m2-cache
+	found org.apache.hadoop#hadoop-client-api;3.4.1 in local-m2-cache
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.0 in central
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 202ms :: artifacts dl 5ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.0 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.1 from local-m2-cache in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.1 from local-m2-cache in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from local-m2-cache in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.16 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-3e103dbf-aaa1-4ab6-ba81-1047e0a00c27
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/4ms)
+26/11/30 08:00:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+08:00:36 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/30 08:00:36 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/30 08:00:37 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:00:37 INFO streaming run sustained_30min-rate36000-r1-1796047225 started (kafka, mode=benchmark)
+sent 181,248  acked 181,248  errors 0  36178 events/s
+26/11/30 08:00:46 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to bench/sustained_30min-rate36000-r1-1796047225/bronze/data/run_id=sustained_30min-rate36000-r1-1796047225/batch_id=1/attempt=5d9a5537ec00/_temporary/0/_temporary/attempt_202611300800455731673295008449811_0024_m_000007_133/part-00007-449eb150-8c08-4e07-b4e8-b79a0c183e1d-c000.snappy.parquet. This is Unsupported
+08:00:47 INFO batch 1 committed: in 61,541, accepted 61,541, quarantined 0, dedup 0 (6.1s)
+26/11/30 08:00:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6220 milliseconds
+sent 361,472  acked 361,472  errors 0  36093 events/s
+08:00:52 INFO batch 2 committed: in 244,635, accepted 244,635, quarantined 0, dedup 0 (4.5s)
+sent 541,696  acked 541,696  errors 0  36062 events/s
+08:00:55 INFO batch 3 committed: in 164,864, accepted 164,864, quarantined 0, dedup 0 (2.8s)
+08:00:58 INFO batch 4 committed: in 105,472, accepted 105,472, quarantined 0, dedup 0 (2.7s)
+sent 721,920  acked 721,920  errors 0  36033 events/s
+08:01:02 INFO batch 5 committed: in 164,864, accepted 164,864, quarantined 0, dedup 0 (2.4s)
+sent 902,144  acked 901,120  errors 0  36027 events/s
+08:01:40 INFO batch 6 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (35.6s)
+26/11/30 08:01:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 35703 milliseconds
+sent 1,082,368  acked 1,082,368  errors 0  36021 events/s
+08:01:43 INFO batch 7 committed: in 99,328, accepted 99,328, quarantined 0, dedup 0 (2.3s)
+sent 1,262,592  acked 1,262,592  errors 0  36021 events/s
+08:01:49 INFO batch 8 committed: in 154,624, accepted 154,624, quarantined 0, dedup 0 (4.5s)
+08:01:52 INFO batch 9 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 1,442,816  acked 1,442,816  errors 0  36023 events/s
+sent 1,623,040  acked 1,623,040  errors 0  36013 events/s
+08:01:57 INFO batch 10 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 1,803,264  acked 1,802,240  errors 0  36010 events/s
+08:02:02 INFO batch 11 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+08:02:07 INFO batch 12 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 1,983,488  acked 1,983,488  errors 0  36011 events/s
+08:02:12 INFO batch 13 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 2,164,736  acked 2,164,736  errors 0  36013 events/s
+sent 2,344,960  acked 2,344,960  errors 0  36014 events/s
+08:02:17 INFO batch 14 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.5s)
+08:02:22 INFO batch 15 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.3s)
+sent 2,525,184  acked 2,525,184  errors 0  36012 events/s
+08:02:27 INFO batch 16 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 2,705,408  acked 2,705,408  errors 0  36012 events/s
+08:02:32 INFO batch 17 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 2,885,632  acked 2,885,632  errors 0  36008 events/s
+08:02:36 INFO batch 18 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 3,066,880  acked 3,066,880  errors 0  36011 events/s
+08:02:41 INFO batch 19 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 3,247,104  acked 3,247,104  errors 0  36009 events/s
+08:02:47 INFO batch 20 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 3,427,328  acked 3,427,328  errors 0  36006 events/s
+08:02:52 INFO batch 21 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.3s)
+sent 3,608,576  acked 3,608,576  errors 0  36008 events/s
+08:02:57 INFO batch 22 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 3,788,800  acked 3,788,800  errors 0  36006 events/s
+08:03:02 INFO batch 23 committed: in 180,392, accepted 180,392, quarantined 0, dedup 0 (2.0s)
+sent 3,970,048  acked 3,970,048  errors 0  36009 events/s
+08:03:07 INFO batch 24 committed: in 179,032, accepted 179,032, quarantined 0, dedup 0 (2.1s)
+sent 4,150,272  acked 4,150,272  errors 0  36005 events/s
+08:03:12 INFO batch 25 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 4,330,496  acked 4,330,496  errors 0  36005 events/s
+08:03:16 INFO batch 26 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 4,510,720  acked 4,510,720  errors 0  36005 events/s
+08:03:22 INFO batch 27 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 4,691,968  acked 4,691,968  errors 0  36007 events/s
+sent 4,872,192  acked 4,850,784  errors 0  36005 events/s
+08:03:31 INFO batch 28 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (6.4s)
+26/11/30 08:03:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6686 milliseconds
+sent 5,052,416  acked 5,052,416  errors 0  36006 events/s
+08:03:34 INFO batch 29 committed: in 239,616, accepted 239,616, quarantined 0, dedup 0 (2.3s)
+08:03:37 INFO batch 30 committed: in 118,784, accepted 118,784, quarantined 0, dedup 0 (2.0s)
+sent 5,232,640  acked 5,232,640  errors 0  36006 events/s
+08:03:42 INFO batch 31 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.5s)
+sent 5,412,864  acked 5,412,864  errors 0  36006 events/s
+08:03:47 INFO batch 32 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.5s)
+sent 5,593,088  acked 5,593,088  errors 0  36006 events/s
+08:03:51 INFO batch 33 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 5,773,312  acked 5,773,312  errors 0  36005 events/s
+08:03:57 INFO batch 34 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 5,953,536  acked 5,953,536  errors 0  36005 events/s
+08:04:02 INFO batch 35 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 6,133,760  acked 6,133,760  errors 0  36006 events/s
+08:04:07 INFO batch 36 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.1s)
+sent 6,313,984  acked 6,313,984  errors 0  36005 events/s
+08:04:11 INFO batch 37 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 6,494,208  acked 6,494,208  errors 0  36005 events/s
+08:04:16 INFO batch 38 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 6,674,432  acked 6,674,432  errors 0  36004 events/s
+08:04:22 INFO batch 39 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 6,854,656  acked 6,854,656  errors 0  36004 events/s
+08:04:26 INFO batch 40 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.9s)
+sent 7,034,880  acked 7,034,880  errors 0  36005 events/s
+08:04:32 INFO batch 41 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.1s)
+sent 7,215,104  acked 7,215,104  errors 0  36004 events/s
+08:04:37 INFO batch 42 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.2s)
+sent 7,395,328  acked 7,395,328  errors 0  36004 events/s
+08:04:41 INFO batch 43 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 7,575,552  acked 7,575,552  errors 0  36004 events/s
+08:04:46 INFO batch 44 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 7,755,776  acked 7,755,776  errors 0  36003 events/s
+08:04:52 INFO batch 45 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 7,936,000  acked 7,936,000  errors 0  36004 events/s
+08:04:56 INFO batch 46 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 8,116,224  acked 8,116,224  errors 0  36004 events/s
+08:05:02 INFO batch 47 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 8,296,448  acked 8,296,448  errors 0  36003 events/s
+08:05:06 INFO batch 48 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 8,476,672  acked 8,476,672  errors 0  36003 events/s
+08:05:12 INFO batch 49 committed: in 179,891, accepted 179,891, quarantined 0, dedup 0 (1.9s)
+sent 8,656,896  acked 8,656,896  errors 0  36003 events/s
+08:05:17 INFO batch 50 committed: in 179,533, accepted 179,533, quarantined 0, dedup 0 (2.0s)
+sent 8,837,120  acked 8,837,120  errors 0  36004 events/s
+08:05:22 INFO batch 51 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 9,017,344  acked 9,017,344  errors 0  36003 events/s
+08:05:27 INFO batch 52 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.2s)
+sent 9,197,568  acked 9,197,568  errors 0  36003 events/s
+08:05:32 INFO batch 53 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.2s)
+sent 9,377,792  acked 9,377,792  errors 0  36003 events/s
+08:05:37 INFO batch 54 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 9,558,016  acked 9,558,016  errors 0  36002 events/s
+08:05:42 INFO batch 55 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 9,739,264  acked 9,739,264  errors 0  36003 events/s
+08:05:47 INFO batch 56 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 9,919,488  acked 9,919,488  errors 0  36003 events/s
+08:05:52 INFO batch 57 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 10,099,712  acked 10,099,712  errors 0  36002 events/s
+08:05:57 INFO batch 58 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 10,279,936  acked 10,279,936  errors 0  36003 events/s
+08:06:02 INFO batch 59 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 10,460,160  acked 10,460,160  errors 0  36002 events/s
+08:06:06 INFO batch 60 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 10,640,384  acked 10,640,384  errors 0  36003 events/s
+08:06:11 INFO batch 61 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 10,820,608  acked 10,820,608  errors 0  36003 events/s
+08:06:17 INFO batch 62 committed: in 182,272, accepted 182,272, quarantined 0, dedup 0 (2.4s)
+sent 11,000,832  acked 11,000,000  errors 0  35999 events/s
+08:06:21 INFO batch 63 committed: in 177,152, accepted 177,152, quarantined 0, dedup 0 (1.9s)
+sent 11,182,080  acked 11,182,080  errors 0  36003 events/s
+08:06:27 INFO batch 64 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 11,362,304  acked 11,362,304  errors 0  36002 events/s
+08:06:32 INFO batch 65 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.6s)
+sent 11,542,528  acked 11,542,528  errors 0  36002 events/s
+08:06:37 INFO batch 66 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 11,722,752  acked 11,722,752  errors 0  36003 events/s
+08:06:42 INFO batch 67 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.2s)
+sent 11,902,976  acked 11,902,976  errors 0  36003 events/s
+08:06:46 INFO batch 68 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 12,083,200  acked 12,083,200  errors 0  36002 events/s
+08:06:51 INFO batch 69 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 12,263,424  acked 12,263,424  errors 0  36002 events/s
+08:06:57 INFO batch 70 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 12,443,648  acked 12,443,648  errors 0  36002 events/s
+08:07:02 INFO batch 71 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 12,623,872  acked 12,623,872  errors 0  36002 events/s
+08:07:06 INFO batch 72 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 12,804,096  acked 12,804,096  errors 0  36002 events/s
+08:07:11 INFO batch 73 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 12,984,320  acked 12,984,320  errors 0  36002 events/s
+08:07:16 INFO batch 74 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 13,164,544  acked 13,164,544  errors 0  36002 events/s
+08:07:21 INFO batch 75 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 13,344,768  acked 13,344,768  errors 0  36002 events/s
+08:07:27 INFO batch 76 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 13,524,992  acked 13,524,992  errors 0  36002 events/s
+08:07:31 INFO batch 77 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 13,705,216  acked 13,705,216  errors 0  36002 events/s
+08:07:36 INFO batch 78 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 13,885,440  acked 13,885,440  errors 0  36002 events/s
+08:07:41 INFO batch 79 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 14,065,664  acked 14,065,664  errors 0  36002 events/s
+08:07:46 INFO batch 80 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 14,245,888  acked 14,245,888  errors 0  36002 events/s
+08:07:52 INFO batch 81 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 14,426,112  acked 14,426,112  errors 0  36002 events/s
+08:07:57 INFO batch 82 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 14,606,336  acked 14,606,336  errors 0  36002 events/s
+08:08:01 INFO batch 83 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 14,786,560  acked 14,786,560  errors 0  36002 events/s
+08:08:06 INFO batch 84 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.6s)
+sent 14,966,784  acked 14,966,784  errors 0  36002 events/s
+08:08:12 INFO batch 85 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (1.9s)
+sent 15,147,008  acked 15,147,008  errors 0  36002 events/s
+08:08:16 INFO batch 86 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.7s)
+sent 15,327,232  acked 15,327,232  errors 0  36002 events/s
+08:08:21 INFO batch 87 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 15,507,456  acked 15,507,456  errors 0  36002 events/s
+08:08:27 INFO batch 88 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.3s)
+sent 15,687,680  acked 15,687,680  errors 0  36002 events/s
+08:08:32 INFO batch 89 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 15,867,904  acked 15,867,904  errors 0  36002 events/s
+08:08:37 INFO batch 90 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 16,048,128  acked 16,048,128  errors 0  36002 events/s
+08:08:42 INFO batch 91 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.1s)
+sent 16,228,352  acked 16,228,352  errors 0  36002 events/s
+08:08:47 INFO batch 92 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 16,408,576  acked 16,408,576  errors 0  36002 events/s
+08:08:52 INFO batch 93 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.1s)
+sent 16,588,800  acked 16,588,800  errors 0  36002 events/s
+08:08:57 INFO batch 94 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 16,769,024  acked 16,769,024  errors 0  36002 events/s
+08:09:02 INFO batch 95 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 16,949,248  acked 16,949,248  errors 0  36002 events/s
+08:09:06 INFO batch 96 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.6s)
+sent 17,129,472  acked 17,129,472  errors 0  36002 events/s
+08:09:12 INFO batch 97 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 17,309,696  acked 17,309,696  errors 0  36002 events/s
+08:09:16 INFO batch 98 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 17,489,920  acked 17,489,920  errors 0  36002 events/s
+08:09:22 INFO batch 99 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.3s)
+sent 17,670,144  acked 17,670,144  errors 0  36002 events/s
+08:09:26 INFO batch 100 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 17,850,368  acked 17,850,368  errors 0  36002 events/s
+08:09:32 INFO batch 101 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 18,030,592  acked 18,030,592  errors 0  36002 events/s
+08:09:37 INFO batch 102 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.0s)
+sent 18,210,816  acked 18,210,816  errors 0  36002 events/s
+08:09:41 INFO batch 103 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.9s)
+sent 18,391,040  acked 18,391,040  errors 0  36002 events/s
+08:09:46 INFO batch 104 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 18,571,264  acked 18,571,264  errors 0  36002 events/s
+08:09:52 INFO batch 105 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 18,751,488  acked 18,751,488  errors 0  36002 events/s
+08:09:56 INFO batch 106 committed: in 179,256, accepted 179,256, quarantined 0, dedup 0 (1.7s)
+sent 18,931,712  acked 18,931,712  errors 0  36002 events/s
+08:10:02 INFO batch 107 committed: in 181,192, accepted 181,192, quarantined 0, dedup 0 (2.0s)
+sent 19,111,936  acked 19,111,936  errors 0  36001 events/s
+08:10:06 INFO batch 108 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.9s)
+sent 19,292,160  acked 19,292,160  errors 0  36001 events/s
+08:10:11 INFO batch 109 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 19,472,384  acked 19,472,384  errors 0  36001 events/s
+08:10:17 INFO batch 110 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 19,652,608  acked 19,652,608  errors 0  36002 events/s
+08:10:22 INFO batch 111 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 19,832,832  acked 19,832,832  errors 0  36002 events/s
+08:10:27 INFO batch 112 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.1s)
+sent 20,013,056  acked 20,013,056  errors 0  36001 events/s
+08:10:32 INFO batch 113 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 20,193,280  acked 20,193,280  errors 0  36001 events/s
+08:10:36 INFO batch 114 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 20,373,504  acked 20,373,504  errors 0  36001 events/s
+08:10:41 INFO batch 115 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 20,553,728  acked 20,553,728  errors 0  36001 events/s
+08:10:46 INFO batch 116 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 20,733,952  acked 20,733,952  errors 0  36001 events/s
+08:10:52 INFO batch 117 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 20,914,176  acked 20,914,176  errors 0  36001 events/s
+08:10:57 INFO batch 118 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 21,094,400  acked 21,094,400  errors 0  36001 events/s
+08:11:02 INFO batch 119 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 21,274,624  acked 21,274,624  errors 0  36001 events/s
+08:11:07 INFO batch 120 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 21,454,848  acked 21,454,848  errors 0  36002 events/s
+08:11:11 INFO batch 121 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.9s)
+sent 21,635,072  acked 21,635,072  errors 0  36001 events/s
+08:11:17 INFO batch 122 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 21,815,296  acked 21,815,296  errors 0  36001 events/s
+08:11:21 INFO batch 123 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 21,995,520  acked 21,995,520  errors 0  36001 events/s
+08:11:26 INFO batch 124 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 22,175,744  acked 22,175,744  errors 0  36001 events/s
+08:11:31 INFO batch 125 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 22,355,968  acked 22,355,968  errors 0  36001 events/s
+08:11:36 INFO batch 126 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 22,536,192  acked 22,536,192  errors 0  36001 events/s
+08:11:42 INFO batch 127 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.5s)
+sent 22,716,416  acked 22,716,416  errors 0  36001 events/s
+08:11:46 INFO batch 128 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 22,896,640  acked 22,896,640  errors 0  36001 events/s
+08:11:52 INFO batch 129 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.4s)
+sent 23,076,864  acked 23,076,864  errors 0  36001 events/s
+08:11:56 INFO batch 130 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (1.8s)
+sent 23,257,088  acked 23,257,088  errors 0  36001 events/s
+08:12:02 INFO batch 131 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 23,437,312  acked 23,437,312  errors 0  36001 events/s
+08:12:06 INFO batch 132 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.9s)
+sent 23,617,536  acked 23,617,536  errors 0  36001 events/s
+08:12:12 INFO batch 133 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.2s)
+sent 23,797,760  acked 23,797,760  errors 0  36001 events/s
+08:12:17 INFO batch 134 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.6s)
+sent 23,977,984  acked 23,977,984  errors 0  36001 events/s
+08:12:22 INFO batch 135 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 24,158,208  acked 24,158,208  errors 0  36001 events/s
+08:12:26 INFO batch 136 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.8s)
+sent 24,338,432  acked 24,338,432  errors 0  36001 events/s
+08:12:31 INFO batch 137 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.7s)
+sent 24,518,656  acked 24,518,656  errors 0  36001 events/s
+08:12:37 INFO batch 138 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 24,698,880  acked 24,698,880  errors 0  36001 events/s
+08:12:42 INFO batch 139 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.1s)
+sent 24,879,104  acked 24,879,104  errors 0  36001 events/s
+08:12:47 INFO batch 140 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.0s)
+sent 25,059,328  acked 25,059,328  errors 0  36001 events/s
+08:12:52 INFO batch 141 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.2s)
+sent 25,239,552  acked 25,239,552  errors 0  36001 events/s
+08:12:57 INFO batch 142 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 25,419,776  acked 25,419,776  errors 0  36001 events/s
+08:13:02 INFO batch 143 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 25,600,000  acked 25,600,000  errors 0  36001 events/s
+08:13:07 INFO batch 144 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.4s)
+sent 25,780,224  acked 25,780,224  errors 0  36001 events/s
+08:13:12 INFO batch 145 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.7s)
+sent 25,960,448  acked 25,960,448  errors 0  36001 events/s
+08:13:17 INFO batch 146 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.3s)
+sent 26,140,672  acked 26,140,672  errors 0  36001 events/s
+08:13:22 INFO batch 147 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 26,320,896  acked 26,320,896  errors 0  36001 events/s
+08:13:27 INFO batch 148 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 26,501,120  acked 26,501,120  errors 0  36001 events/s
+08:13:32 INFO batch 149 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.5s)
+sent 26,681,344  acked 26,681,344  errors 0  36001 events/s
+08:13:37 INFO batch 150 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.7s)
+sent 26,861,568  acked 26,861,568  errors 0  36001 events/s
+08:13:42 INFO batch 151 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 27,041,792  acked 27,041,792  errors 0  36001 events/s
+08:13:47 INFO batch 152 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.6s)
+sent 27,222,016  acked 27,222,016  errors 0  36001 events/s
+08:13:52 INFO batch 153 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.7s)
+sent 27,402,240  acked 27,402,240  errors 0  36001 events/s
+08:13:57 INFO batch 154 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.3s)
+sent 27,582,464  acked 27,582,464  errors 0  36001 events/s
+08:14:02 INFO batch 155 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 27,762,688  acked 27,762,688  errors 0  36001 events/s
+08:14:07 INFO batch 156 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.9s)
+sent 27,942,912  acked 27,942,912  errors 0  36001 events/s
+08:14:13 INFO batch 157 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.9s)
+sent 28,123,136  acked 28,123,136  errors 0  36001 events/s
+08:14:17 INFO batch 158 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.4s)
+sent 28,303,360  acked 28,303,360  errors 0  36001 events/s
+08:14:22 INFO batch 159 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.8s)
+sent 28,483,584  acked 28,483,584  errors 0  36001 events/s
+08:14:28 INFO batch 160 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.4s)
+sent 28,664,832  acked 28,664,832  errors 0  36001 events/s
+08:14:32 INFO batch 161 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 28,845,056  acked 28,845,056  errors 0  36001 events/s
+sent 29,025,280  acked 29,025,280  errors 0  36001 events/s
+08:14:39 INFO batch 162 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.1s)
+sent 29,205,504  acked 29,205,504  errors 0  36001 events/s
+08:14:44 INFO batch 163 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.1s)
+sent 29,385,728  acked 29,385,728  errors 0  36001 events/s
+08:14:48 INFO batch 164 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.6s)
+08:14:52 INFO batch 165 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 29,565,952  acked 29,565,952  errors 0  36001 events/s
+08:14:57 INFO batch 166 committed: in 179,370, accepted 179,370, quarantined 0, dedup 0 (2.2s)
+sent 29,746,176  acked 29,746,176  errors 0  36001 events/s
+08:15:02 INFO batch 167 committed: in 180,054, accepted 180,054, quarantined 0, dedup 0 (2.0s)
+sent 29,926,400  acked 29,926,400  errors 0  36001 events/s
+08:15:07 INFO batch 168 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 30,106,624  acked 30,106,624  errors 0  36001 events/s
+08:15:12 INFO batch 169 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.3s)
+sent 30,286,848  acked 30,286,848  errors 0  36001 events/s
+08:15:17 INFO batch 170 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 30,467,072  acked 30,467,072  errors 0  36001 events/s
+08:15:22 INFO batch 171 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 30,647,296  acked 30,647,296  errors 0  36001 events/s
+08:15:26 INFO batch 172 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 30,827,520  acked 30,827,520  errors 0  36001 events/s
+08:15:32 INFO batch 173 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 31,007,744  acked 31,007,744  errors 0  36001 events/s
+08:15:37 INFO batch 174 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 31,187,968  acked 31,187,968  errors 0  36001 events/s
+08:15:43 INFO batch 175 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.0s)
+sent 31,368,192  acked 31,368,192  errors 0  36001 events/s
+08:15:48 INFO batch 176 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.9s)
+sent 31,549,440  acked 31,549,440  errors 0  36001 events/s
+08:15:52 INFO batch 177 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.5s)
+sent 31,729,664  acked 31,729,664  errors 0  36001 events/s
+08:15:57 INFO batch 178 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 31,909,888  acked 31,909,888  errors 0  36001 events/s
+08:16:02 INFO batch 179 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.6s)
+sent 32,090,112  acked 32,090,112  errors 0  36001 events/s
+sent 32,270,336  acked 32,270,336  errors 0  36001 events/s
+08:16:09 INFO batch 180 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.1s)
+sent 32,450,560  acked 32,450,560  errors 0  36001 events/s
+08:16:16 INFO batch 181 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (5.5s)
+26/11/30 08:16:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6191 milliseconds
+sent 32,625,664  acked 32,570,244  errors 0  35995 events/s
+sent 32,811,008  acked 32,809,984  errors 0  36001 events/s
+08:16:28 INFO batch 182 committed: in 222,208, accepted 222,208, quarantined 0, dedup 0 (12.0s)
+26/11/30 08:16:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 12122 milliseconds
+sent 32,991,232  acked 32,990,208  errors 0  36001 events/s
+sent 33,171,456  acked 33,169,408  errors 0  36000 events/s
+sent 33,352,704  acked 33,352,704  errors 0  36001 events/s
+08:16:40 INFO batch 183 committed: in 436,224, accepted 436,224, quarantined 0, dedup 0 (12.4s)
+26/11/30 08:16:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 12532 milliseconds
+sent 33,531,904  acked 33,527,069  errors 0  36000 events/s
+sent 33,713,152  acked 33,713,152  errors 0  36001 events/s
+08:16:52 INFO batch 184 committed: in 451,584, accepted 451,584, quarantined 0, dedup 0 (11.0s)
+26/11/30 08:16:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 11592 milliseconds
+sent 33,893,376  acked 33,893,376  errors 0  36001 events/s
+sent 34,073,600  acked 34,073,600  errors 0  36001 events/s
+08:17:01 INFO batch 185 committed: in 416,768, accepted 416,768, quarantined 0, dedup 0 (8.6s)
+26/11/30 08:17:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8768 milliseconds
+sent 34,253,824  acked 34,250,935  errors 0  36001 events/s
+08:17:08 INFO batch 186 committed: in 316,416, accepted 316,416, quarantined 0, dedup 0 (7.2s)
+26/11/30 08:17:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 7415 milliseconds
+sent 34,433,024  acked 34,428,928  errors 0  36000 events/s
+sent 34,615,296  acked 34,615,296  errors 0  36001 events/s
+08:17:14 INFO batch 187 committed: in 266,240, accepted 266,240, quarantined 0, dedup 0 (5.5s)
+26/11/30 08:17:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5716 milliseconds
+sent 34,795,520  acked 34,795,520  errors 0  36001 events/s
+08:17:19 INFO batch 188 committed: in 205,824, accepted 205,824, quarantined 0, dedup 0 (4.6s)
+sent 34,975,744  acked 34,975,744  errors 0  36001 events/s
+08:17:24 INFO batch 189 committed: in 172,032, accepted 172,032, quarantined 0, dedup 0 (5.5s)
+26/11/30 08:17:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5641 milliseconds
+sent 35,155,968  acked 35,155,968  errors 0  36001 events/s
+08:17:30 INFO batch 190 committed: in 202,752, accepted 202,752, quarantined 0, dedup 0 (6.1s)
+26/11/30 08:17:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6296 milliseconds
+sent 35,336,192  acked 35,332,096  errors 0  36000 events/s
+sent 35,516,416  acked 35,516,416  errors 0  36001 events/s
+08:17:39 INFO batch 191 committed: in 227,328, accepted 227,328, quarantined 0, dedup 0 (8.4s)
+26/11/30 08:17:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8680 milliseconds
+sent 35,696,640  acked 35,695,616  errors 0  36001 events/s
+sent 35,870,720  acked 35,870,084  errors 0  35992 events/s
+08:17:51 INFO batch 192 committed: in 312,320, accepted 312,320, quarantined 0, dedup 0 (11.8s)
+26/11/30 08:17:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 12001 milliseconds
+sent 36,056,064  acked 36,054,016  errors 0  35997 events/s
+sent 36,240,384  acked 36,240,384  errors 0  36001 events/s
+sent 36,420,608  acked 36,418,560  errors 0  36000 events/s
+sent 36,600,832  acked 36,597,760  errors 0  36000 events/s
+sent 36,783,104  acked 36,783,104  errors 0  36001 events/s
+08:18:16 INFO batch 193 committed: in 432,128, accepted 432,128, quarantined 0, dedup 0 (24.5s)
+26/11/30 08:18:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 24650 milliseconds
+sent 36,963,328  acked 36,962,304  errors 0  36001 events/s
+sent 37,143,552  acked 37,143,552  errors 0  36001 events/s
+sent 37,323,776  acked 37,323,776  errors 0  36001 events/s
+sent 37,504,000  acked 37,416,376  errors 0  36000 events/s
+sent 37,659,648  acked 37,572,210  errors 0  35973 events/s
+sent 37,869,568  acked 37,846,016  errors 0  36001 events/s
+08:18:48 INFO batch 194 committed: in 886,784, accepted 886,784, quarantined 0, dedup 0 (31.9s)
+26/11/30 08:18:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 32146 milliseconds
+sent 38,049,792  acked 38,049,792  errors 0  36001 events/s
+sent 38,230,016  acked 38,230,016  errors 0  36001 events/s
+sent 38,410,240  acked 38,410,240  errors 0  36001 events/s
+sent 38,590,464  acked 38,589,440  errors 0  36001 events/s
+sent 38,758,400  acked 38,683,759  errors 0  35989 events/s
+sent 38,950,912  acked 38,949,991  errors 0  36000 events/s
+08:19:17 INFO batch 195 committed: in 1,158,144, accepted 1,158,144, quarantined 0, dedup 0 (28.9s)
+26/11/30 08:19:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 29135 milliseconds
+sent 39,131,136  acked 39,127,829  errors 0  36000 events/s
+sent 39,311,360  acked 39,309,312  errors 0  35999 events/s
+sent 39,493,632  acked 39,489,715  errors 0  36001 events/s
+sent 39,674,880  acked 39,673,856  errors 0  36001 events/s
+sent 39,855,104  acked 39,842,586  errors 0  36000 events/s
+sent 40,036,352  acked 40,028,171  errors 0  36000 events/s
+sent 40,217,600  acked 40,217,600  errors 0  36001 events/s
+sent 40,397,824  acked 40,396,800  errors 0  36001 events/s
+08:19:54 INFO batch 196 committed: in 1,048,576, accepted 1,048,576, quarantined 0, dedup 0 (37.1s)
+26/11/30 08:19:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 37360 milliseconds
+sent 40,578,048  acked 40,560,641  errors 0  36000 events/s
+sent 40,759,296  acked 40,759,296  errors 0  36001 events/s
+sent 40,933,376  acked 40,928,256  errors 0  35995 events/s
+sent 41,118,720  acked 41,081,562  errors 0  35999 events/s
+sent 41,300,992  acked 41,296,896  errors 0  36000 events/s
+sent 41,481,216  acked 41,481,216  errors 0  36001 events/s
+08:20:24 INFO batch 197 committed: in 1,345,536, accepted 1,345,536, quarantined 0, dedup 0 (29.6s)
+26/11/30 08:20:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 29843 milliseconds
+sent 41,661,440  acked 41,659,392  errors 0  36001 events/s
+sent 41,841,664  acked 41,841,664  errors 0  36001 events/s
+sent 42,021,888  acked 42,021,888  errors 0  36001 events/s
+08:20:41 INFO batch 198 committed: in 1,073,152, accepted 1,073,152, quarantined 0, dedup 0 (16.8s)
+26/11/30 08:20:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 16986 milliseconds
+sent 42,202,112  acked 42,201,101  errors 0  36000 events/s
+sent 42,383,360  acked 42,382,336  errors 0  36001 events/s
+08:20:53 INFO batch 199 committed: in 612,352, accepted 612,352, quarantined 0, dedup 0 (11.8s)
+26/11/30 08:20:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 11949 milliseconds
+sent 42,564,608  acked 42,564,608  errors 0  36001 events/s
+sent 42,744,832  acked 42,741,679  errors 0  36001 events/s
+sent 42,923,008  acked 42,911,556  errors 0  35999 events/s
+sent 43,105,280  acked 43,095,861  errors 0  36001 events/s
+08:21:10 INFO batch 200 committed: in 430,080, accepted 430,080, quarantined 0, dedup 0 (16.8s)
+26/11/30 08:21:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 16982 milliseconds
+sent 43,285,504  acked 43,284,480  errors 0  36001 events/s
+sent 43,465,728  acked 43,463,680  errors 0  36000 events/s
+sent 43,645,952  acked 43,644,928  errors 0  36001 events/s
+sent 43,826,176  acked 43,826,176  errors 0  36001 events/s
+08:21:31 INFO batch 201 committed: in 611,328, accepted 611,328, quarantined 0, dedup 0 (21.1s)
+26/11/30 08:21:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 21429 milliseconds
+sent 44,006,400  acked 44,005,376  errors 0  36001 events/s
+sent 44,180,480  acked 44,119,460  errors 0  35996 events/s
+sent 44,366,848  acked 44,257,307  errors 0  36001 events/s
+sent 44,546,048  acked 44,515,075  errors 0  35999 events/s
+sent 44,726,272  acked 44,723,200  errors 0  35997 events/s
+sent 44,871,680  acked 44,804,023  errors 0  35966 events/s
+sent 45,054,976  acked 44,965,492  errors 0  35968 events/s
+sent 45,276,160  acked 45,272,064  errors 0  36001 events/s
+08:22:14 INFO batch 202 committed: in 772,096, accepted 772,096, quarantined 0, dedup 0 (41.7s)
+26/11/30 08:22:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 42055 milliseconds
+sent 45,456,384  acked 45,456,384  errors 0  36000 events/s
+sent 45,636,608  acked 45,612,124  errors 0  36001 events/s
+sent 45,816,832  acked 45,816,832  errors 0  36001 events/s
+sent 45,997,056  acked 45,997,056  errors 0  36001 events/s
+sent 46,177,280  acked 46,177,280  errors 0  36001 events/s
+sent 46,357,504  acked 46,356,480  errors 0  36001 events/s
+sent 46,537,728  acked 46,537,728  errors 0  36001 events/s
+08:22:46 INFO batch 203 committed: in 1,513,472, accepted 1,513,472, quarantined 0, dedup 0 (31.8s)
+26/11/30 08:22:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 32439 milliseconds
+sent 46,717,952  acked 46,715,904  errors 0  36000 events/s
+sent 46,899,200  acked 46,895,104  errors 0  36000 events/s
+sent 47,080,448  acked 47,079,424  errors 0  36001 events/s
+sent 47,260,672  acked 47,260,672  errors 0  36001 events/s
+08:23:08 INFO batch 204 committed: in 1,167,360, accepted 1,167,360, quarantined 0, dedup 0 (22.1s)
+26/11/30 08:23:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 22218 milliseconds
+sent 47,440,896  acked 47,440,896  errors 0  36001 events/s
+sent 47,622,144  acked 47,621,120  errors 0  36000 events/s
+sent 47,802,368  acked 47,799,296  errors 0  36001 events/s
+08:23:24 INFO batch 205 committed: in 799,744, accepted 799,744, quarantined 0, dedup 0 (15.6s)
+26/11/30 08:23:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 15780 milliseconds
+sent 47,982,592  acked 47,982,592  errors 0  36001 events/s
+sent 48,162,816  acked 48,162,816  errors 0  36000 events/s
+sent 48,343,040  acked 48,343,040  errors 0  36001 events/s
+08:23:36 INFO batch 206 committed: in 569,344, accepted 569,344, quarantined 0, dedup 0 (11.8s)
+26/11/30 08:23:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 11908 milliseconds
+sent 48,520,192  acked 48,512,000  errors 0  35998 events/s
+sent 48,703,488  acked 48,700,427  errors 0  36001 events/s
+sent 48,883,712  acked 48,881,664  errors 0  36001 events/s
+08:23:53 INFO batch 207 committed: in 428,032, accepted 428,032, quarantined 0, dedup 0 (16.3s)
+26/11/30 08:23:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 16499 milliseconds
+sent 49,063,936  acked 49,063,936  errors 0  36001 events/s
+sent 49,244,160  acked 49,243,200  errors 0  36001 events/s
+sent 49,424,384  acked 49,421,067  errors 0  35999 events/s
+sent 49,605,632  acked 49,595,404  errors 0  35997 events/s
+sent 49,788,928  acked 49,784,832  errors 0  35999 events/s
+08:24:17 INFO batch 208 committed: in 593,920, accepted 593,920, quarantined 0, dedup 0 (24.3s)
+26/11/30 08:24:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 24608 milliseconds
+sent 49,971,200  acked 49,959,936  errors 0  36001 events/s
+sent 50,151,424  acked 50,116,068  errors 0  36001 events/s
+sent 50,331,648  acked 50,331,648  errors 0  36000 events/s
+sent 50,511,872  acked 50,506,752  errors 0  36001 events/s
+sent 50,692,096  acked 50,692,096  errors 0  36000 events/s
+sent 50,872,320  acked 50,851,483  errors 0  36000 events/s
+08:24:48 INFO batch 209 committed: in 885,760, accepted 885,760, quarantined 0, dedup 0 (30.5s)
+26/11/30 08:24:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 30812 milliseconds
+sent 51,052,544  acked 51,052,544  errors 0  36001 events/s
+sent 51,232,768  acked 51,232,768  errors 0  36000 events/s
+sent 51,412,992  acked 51,411,968  errors 0  36000 events/s
+sent 51,588,096  acked 51,548,160  errors 0  35996 events/s
+sent 51,774,464  acked 51,734,506  errors 0  36001 events/s
+sent 51,954,688  acked 51,950,592  errors 0  36000 events/s
+sent 52,134,912  acked 52,126,290  errors 0  36000 events/s
+sent 52,315,136  acked 52,306,944  errors 0  36001 events/s
+08:25:27 INFO batch 210 committed: in 1,111,040, accepted 1,111,040, quarantined 0, dedup 0 (38.4s)
+26/11/30 08:25:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 38681 milliseconds
+sent 52,495,360  acked 52,477,853  errors 0  36001 events/s
+sent 52,675,584  acked 52,620,288  errors 0  36000 events/s
+sent 52,856,832  acked 52,856,832  errors 0  36000 events/s
+sent 53,037,056  acked 53,029,888  errors 0  36001 events/s
+sent 53,217,280  acked 53,217,280  errors 0  36000 events/s
+sent 53,397,504  acked 53,397,504  errors 0  36000 events/s
+sent 53,577,728  acked 53,577,251  errors 0  36001 events/s
+08:26:02 INFO batch 211 committed: in 1,390,592, accepted 1,390,592, quarantined 0, dedup 0 (35.5s)
+26/11/30 08:26:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 35711 milliseconds
+sent 53,757,952  acked 53,751,808  errors 0  36000 events/s
+sent 53,938,176  acked 53,932,051  errors 0  36000 events/s
+sent 54,117,376  acked 54,113,280  errors 0  35999 events/s
+sent 54,278,144  acked 54,239,941  errors 0  35986 events/s
+sent 54,479,872  acked 54,479,872  errors 0  36000 events/s
+sent 54,658,048  acked 54,644,736  errors 0  35999 events/s
+sent 54,840,320  acked 54,839,296  errors 0  36001 events/s
+sent 55,020,544  acked 55,020,544  errors 0  36001 events/s
+08:26:42 INFO batch 212 committed: in 1,286,144, accepted 1,286,144, quarantined 0, dedup 0 (39.5s)
+26/11/30 08:26:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 39714 milliseconds
+sent 55,200,768  acked 55,149,568  errors 0  36000 events/s
+sent 55,380,992  acked 55,379,968  errors 0  36000 events/s
+sent 55,561,216  acked 55,558,364  errors 0  36000 events/s
+sent 55,741,440  acked 55,741,440  errors 0  36000 events/s
+sent 55,917,568  acked 55,915,520  errors 0  35997 events/s
+sent 56,101,888  acked 56,083,456  errors 0  36000 events/s
+sent 56,283,136  acked 56,283,136  errors 0  36000 events/s
+sent 56,463,360  acked 56,463,360  errors 0  36000 events/s
+sent 56,643,584  acked 56,643,584  errors 0  36001 events/s
+08:27:26 INFO batch 213 committed: in 1,429,504, accepted 1,429,504, quarantined 0, dedup 0 (43.6s)
+26/11/30 08:27:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 43781 milliseconds
+sent 56,823,808  acked 56,773,632  errors 0  36001 events/s
+sent 57,000,960  acked 56,944,640  errors 0  35997 events/s
+sent 57,187,328  acked 57,187,328  errors 0  36001 events/s
+sent 57,367,552  acked 57,367,552  errors 0  36000 events/s
+sent 57,544,704  acked 57,535,488  errors 0  35998 events/s
+sent 57,728,000  acked 57,722,880  errors 0  36000 events/s
+sent 57,909,248  acked 57,903,148  errors 0  36000 events/s
+sent 58,089,472  acked 58,058,752  errors 0  36000 events/s
+sent 58,269,696  acked 58,266,624  errors 0  36000 events/s
+sent 58,449,920  acked 58,447,872  errors 0  36000 events/s
+08:28:18 INFO batch 214 committed: in 1,575,936, accepted 1,575,936, quarantined 0, dedup 0 (52.2s)
+26/11/30 08:28:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 52416 milliseconds
+sent 58,630,144  acked 58,629,120  errors 0  36000 events/s
+sent 58,810,368  acked 58,807,301  errors 0  36000 events/s
+sent 58,990,592  acked 58,986,496  errors 0  36000 events/s
+sent 59,170,816  acked 59,154,256  errors 0  36000 events/s
+sent 59,347,968  acked 59,327,468  errors 0  35996 events/s
+sent 59,532,288  acked 59,507,919  errors 0  35998 events/s
+sent 59,715,584  acked 59,715,541  errors 0  36000 events/s
+sent 59,896,832  acked 59,892,736  errors 0  36000 events/s
+sent 60,077,056  acked 60,066,816  errors 0  36000 events/s
+sent 60,256,256  acked 60,252,195  errors 0  35999 events/s
+sent 60,438,528  acked 60,434,432  errors 0  36000 events/s
+sent 60,618,752  acked 60,618,752  errors 0  36000 events/s
+sent 60,800,000  acked 60,796,928  errors 0  36000 events/s
+sent 60,980,224  acked 60,980,224  errors 0  36001 events/s
+08:29:27 INFO batch 215 committed: in 1,888,256, accepted 1,888,256, quarantined 0, dedup 0 (68.0s)
+26/11/30 08:29:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 68553 milliseconds
+sent 61,160,448  acked 61,156,718  errors 0  36000 events/s
+sent 61,340,672  acked 61,337,600  errors 0  36000 events/s
+sent 61,520,896  acked 61,519,872  errors 0  36000 events/s
+sent 61,702,144  acked 61,702,144  errors 0  36000 events/s
+sent 61,883,392  acked 61,882,368  errors 0  36000 events/s
+sent 62,063,616  acked 62,044,549  errors 0  36000 events/s
+sent 62,244,864  acked 62,241,792  errors 0  36000 events/s
+sent 62,424,064  acked 62,423,442  errors 0  35999 events/s
+sent 62,598,144  acked 62,588,928  errors 0  35993 events/s
+sent 62,790,656  acked 62,788,608  errors 0  36000 events/s
+sent 62,971,904  acked 62,970,880  errors 0  36000 events/s
+sent 63,151,104  acked 63,139,840  errors 0  36000 events/s
+sent 63,329,280  acked 63,311,019  errors 0  35998 events/s
+sent 63,513,600  acked 63,493,815  errors 0  36000 events/s
+08:30:39 INFO batch 216 committed: in 1,999,994, accepted 1,999,994, quarantined 0, dedup 0 (71.8s)
+26/11/30 08:30:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 72492 milliseconds
+sent 63,693,824  acked 63,689,728  errors 0  36000 events/s
+sent 63,874,048  acked 63,791,016  errors 0  36000 events/s
+sent 64,055,296  acked 64,054,272  errors 0  36000 events/s
+sent 64,235,520  acked 64,235,520  errors 0  36000 events/s
+sent 64,411,648  acked 64,409,600  errors 0  35997 events/s
+sent 64,598,016  acked 64,594,944  errors 0  36000 events/s
+sent 64,778,240  acked 64,778,240  errors 0  36001 events/s
+sent 64,958,464  acked 64,945,152  errors 0  36000 events/s
+sent 65,138,688  acked 65,136,640  errors 0  36000 events/s
+sent 65,315,840  acked 65,314,542  errors 0  35997 events/s
+sent 65,501,184  acked 65,463,472  errors 0  36000 events/s
+08:31:32 INFO batch 217 committed: in 1,999,993, accepted 1,999,993, quarantined 0, dedup 0 (51.8s)
+26/11/30 08:31:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 52322 milliseconds
+{
+  "parquet": "data/raw/olx/events_head65502201.parquet",
+  "dataset_version": "fe33661113ee6314",
+  "replay_run_id": "sustained_30min-rate36000-r1-1796047225",
+  "start_row": 0,
+  "last_offsets": {
+  "0": 5468238,
+  "1": 5429698,
+  "10": 5448089,
+  "11": 5446652,
+  "2": 5509765,
+  "3": 5453239,
+  "4": 5459183,
+  "5": 5475500,
+  "6": 5441889,
+  "7": 5491499,
+  "8": 5470050,
+  "9": 5408387
+},
+  "first_offsets": {
+  "0": 0,
+  "1": 0,
+  "10": 0,
+  "11": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0
+},
+  "topic": "job-events",
+  "partitions": 12,
+  "dry_run": false,
+  "acks": "all",
+  "idempotence": true,
+  "compression": "lz4",
+  "linger_ms": 10,
+  "batch_size": 262144,
+  "rate_limit": 36000,
+  "sent": 65502201,
+  "acked": 65502201,
+  "errors": 0,
+  "first_error": null,
+  "interrupted": false,
+  "seconds": 1819.759,
+  "send_loop_seconds": 1819.672,
+  "events_per_sec": 35995,
+  "mb_per_sec": 8.3,
+  "payload_bytes": 15098163455,
+  "min_event_ts": 1581465600,
+  "max_event_ts": 1582675199,
+  "producer_metrics": {
+  "request-latency-avg": 76.28738621586476,
+  "record-retry-total": 0.0,
+  "compression-rate-avg": 0.18768270620618144,
+  "records-per-request-avg": 1263.3158123370981,
+  "request-latency-max": 2600.0,
+  "batch-size-avg": 4437.361528615835,
+  "record-send-rate": 36308.795804981586
+},
+  "java": "17.0.21.1",
+  "cpus": 8
+}
+08:32:24 INFO batch 218 committed: in 1,999,996, accepted 1,999,996, quarantined 0, dedup 0 (51.5s)
+26/11/30 08:32:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 51853 milliseconds
+08:32:38 INFO batch 219 committed: in 947,850, accepted 947,850, quarantined 0, dedup 0 (14.1s)
+26/11/30 08:32:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 14244 milliseconds
+26/11/30 08:32:48 WARN DAGScheduler: Failed to cancel job group 0157fda1-015c-4d43-b06d-4f509f3afb0b. Cannot find active jobs for it.
+26/11/30 08:32:48 WARN DAGScheduler: Failed to cancel job group 0157fda1-015c-4d43-b06d-4f509f3afb0b. Cannot find active jobs for it.
+08:34:00 INFO stream sustained_30min-rate36000-r1-1796047225: complete, 65,502,201 accepted, lag {'p50': 9774, 'p95': 109396, 'p99': 129802, 'max': 139496, 'min': 1631, 'mean': 31749.2}
+== 3/5 stream vs batch windows, Kafka -> S3 completeness
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 08:34:02 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/30 08:34:02 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-28545b9e-d179-4399-91cc-2adf79c13410;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 224ms :: artifacts dl 11ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-28545b9e-d179-4399-91cc-2adf79c13410
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/7ms)
+26/11/30 08:34:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+08:34:08 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/30 08:34:13 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+08:34:56 INFO job_popularity: {'matched': 17284050, 'stream_only': 0, 'open_at_end': 0, 'missing_closed': 0, 'events_in_open_windows': 0, 'batch_or_stream_windows': 17284050, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'duplicate_window_keys': 0}
+08:35:23 INFO user_activity: {'matched': 16874174, 'stream_only': 0, 'open_at_end': 0, 'missing_closed': 0, 'events_in_open_windows': 0, 'batch_or_stream_windows': 16874174, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'last_ts_max_abs_diff': 0, 'last_ts_null_mismatches': 0, 'duplicate_window_keys': 0}
+08:57:33 INFO stream parity: PASS
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 08:57:35 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/30 08:57:35 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-54dc9b61-93c1-41be-86f9-6767eb331eb4;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 168ms :: artifacts dl 5ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-54dc9b61-93c1-41be-86f9-6767eb331eb4
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/5ms)
+26/11/30 08:57:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+08:57:40 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/30 08:58:23 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+09:19:46 INFO reconcile sustained_30min-rate36000-r1-1796047225: PASS
+{
+ "run_id": "sustained_30min-rate36000-r1-1796047225",
+ "source_events": 65502201,
+ "canonical_events": 65502201,
+ "missing_event_ids": 0,
+ "unexpected_event_ids": 0,
+ "duplicate_event_ids": 0,
+ "duplicate_rows": 0,
+ "duplicate_source_ids": 0,
+ "payload_mismatches": 0,
+ "batches": 219,
+ "accounting_errors": [],
+ "foreign_manifests": [],
+ "quarantined": 0,
+ "deduplicated": 0,
+ "offsets": {
+  "in_batch_holes": [],
+  "gaps_between_batches": [],
+  "overlaps": [],
+  "uncovered_expected": {},
+  "ok": true
+ },
+ "pass": true,
+ "windows": {
+  "skipped": "65,502,201 rows > pandas_limit; run on a high-RAM machine",
+  "pass": null
+ },
+ "pass_events": true
+}
+== 5/5 report
+| Metric | Result |
+|---|---|
+| Producer throughput (Java, max rate) | not run |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **9,774 ms / 109,396 ms** (p99 129,802 ms) at a 36,000 events/s replay, trigger 5 seconds, 65,502,201 events in 219 micro-batches |
+| Spark batch vs pandas, same features + data | **Spark 78.3 s vs pandas 47.8 s** (0.61x; 46,441,920 user-job pairs, Spark local[*] on 8 cores) |
+| Feature parity, Spark vs pandas `AsOf` | **max diff 0** over job_pop_all, job_pop_7d, user_n_apps, user_last (2,570,548 users, 176,644 jobs, cutoff 2020-02-23 00:00:00); PASS |
+| Stream vs batch windows (1 h) | max diff 0; 17,284,050 job windows + 16,874,174 user windows matched; 0 closed windows missing; PASS |
+| Kafka -> S3 completeness | not run rows landed / 65,502,201 produced, ? duplicates |

@@ -9,7 +9,7 @@
 ## Checkpoint lost
 The job refuses to start ("has committed batches but its checkpoint is missing"). Either restore the
 checkpoint directory, or set a new `streaming.run_id`. The new run deduplicates every event already
-in committed bronze (within `dedup_horizon_s`), so nothing is double-counted. Then run `reconcile`
+in committed bronze (matched on each event's own event time), so nothing is double-counted. Then run `reconcile`
 across both runs.
 
 ## CommitConflict

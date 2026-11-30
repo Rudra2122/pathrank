@@ -1,0 +1,1073 @@
+== 2/5 lag run: 65502201 events at 36000 events/s, Kafka -> Spark -> MinIO
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+created topic job-events with 12 partitions, rf=1
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+topic job-events exists with 12 partitions
+06:22:40 INFO created bucket pathrank at http://localhost:9000
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 06:22:41 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/30 06:22:41 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-134e086a-4354-47ba-ada8-9565dcc8bffd;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in local-m2-cache
+	found org.xerial.snappy#snappy-java;1.1.10.7 in central
+	found org.slf4j#slf4j-api;2.0.16 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.1 in local-m2-cache
+	found org.apache.hadoop#hadoop-client-api;3.4.1 in local-m2-cache
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.0 in central
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 202ms :: artifacts dl 5ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.0 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.1 from local-m2-cache in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.1 from local-m2-cache in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from local-m2-cache in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.16 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-134e086a-4354-47ba-ada8-9565dcc8bffd
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/4ms)
+dataset_version fe33661113ee6314, replay_run_id sustained_30min-rate36000-r0-1796041359, start_row 0
+waiting for results/streaming/stream.sustained_30min-rate36000-r0-1796041359.ready
+26/11/30 06:22:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+06:22:45 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/30 06:22:45 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/30 06:22:46 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+06:22:46 INFO streaming run sustained_30min-rate36000-r0-1796041359 started (kafka, mode=benchmark)
+sent 181,248  acked 181,248  errors 0  36135 events/s
+26/11/30 06:22:55 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to bench/sustained_30min-rate36000-r0-1796041359/bronze/data/run_id=sustained_30min-rate36000-r0-1796041359/batch_id=1/attempt=eddafea14904/_temporary/0/_temporary/attempt_202611300622543353793034935987546_0024_m_000002_128/part-00002-ace066c3-00e5-412e-be4a-93a3a1e8aac0-c000.snappy.parquet. This is Unsupported
+sent 362,496  acked 362,496  errors 0  36081 events/s
+06:22:57 INFO batch 1 committed: in 104,448, accepted 104,448, quarantined 0, dedup 0 (7.2s)
+26/11/30 06:22:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 7298 milliseconds
+06:23:01 INFO batch 2 committed: in 263,168, accepted 263,168, quarantined 0, dedup 0 (4.4s)
+sent 542,720  acked 542,720  errors 0  36059 events/s
+06:23:04 INFO batch 3 committed: in 161,792, accepted 161,792, quarantined 0, dedup 0 (2.8s)
+sent 722,944  acked 722,944  errors 0  36041 events/s
+06:23:07 INFO batch 4 committed: in 114,688, accepted 114,688, quarantined 0, dedup 0 (2.6s)
+sent 903,168  acked 903,168  errors 0  36038 events/s
+06:23:12 INFO batch 5 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.7s)
+sent 1,083,392  acked 1,083,392  errors 0  36032 events/s
+06:23:17 INFO batch 6 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.7s)
+sent 1,263,616  acked 1,263,616  errors 0  36025 events/s
+06:23:22 INFO batch 7 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 1,443,840  acked 1,443,840  errors 0  36022 events/s
+06:23:27 INFO batch 8 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.8s)
+sent 1,624,064  acked 1,624,064  errors 0  36013 events/s
+06:23:32 INFO batch 9 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 1,805,312  acked 1,805,312  errors 0  36018 events/s
+06:23:37 INFO batch 10 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.3s)
+sent 1,985,536  acked 1,985,536  errors 0  36015 events/s
+06:23:42 INFO batch 11 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 2,165,760  acked 2,165,760  errors 0  36015 events/s
+06:23:47 INFO batch 12 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.3s)
+06:23:52 INFO batch 13 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 2,345,984  acked 2,345,984  errors 0  36014 events/s
+sent 2,526,208  acked 2,526,208  errors 0  36013 events/s
+06:23:57 INFO batch 14 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.8s)
+sent 2,706,432  acked 2,706,432  errors 0  36011 events/s
+06:24:02 INFO batch 15 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.5s)
+sent 2,886,656  acked 2,886,656  errors 0  36010 events/s
+06:24:07 INFO batch 16 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.2s)
+06:24:11 INFO batch 17 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.9s)
+sent 3,066,880  acked 3,066,880  errors 0  36011 events/s
+sent 3,247,104  acked 3,247,104  errors 0  36009 events/s
+06:24:17 INFO batch 18 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.4s)
+sent 3,427,328  acked 3,427,328  errors 0  36010 events/s
+06:24:22 INFO batch 19 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.5s)
+sent 3,607,552  acked 3,607,552  errors 0  36009 events/s
+06:24:27 INFO batch 20 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.3s)
+sent 3,787,776  acked 3,787,776  errors 0  36008 events/s
+06:24:32 INFO batch 21 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+06:24:37 INFO batch 22 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 3,968,000  acked 3,968,000  errors 0  36009 events/s
+sent 4,148,224  acked 4,148,224  errors 0  36008 events/s
+06:24:42 INFO batch 23 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.7s)
+sent 4,328,448  acked 4,328,448  errors 0  36007 events/s
+06:24:47 INFO batch 24 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.8s)
+06:24:52 INFO batch 25 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 4,508,672  acked 4,508,672  errors 0  36007 events/s
+06:24:57 INFO batch 26 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 4,688,896  acked 4,688,896  errors 0  36007 events/s
+06:25:02 INFO batch 27 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 4,869,120  acked 4,869,120  errors 0  36007 events/s
+06:25:07 INFO batch 28 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.1s)
+sent 5,049,344  acked 5,049,344  errors 0  36006 events/s
+06:25:12 INFO batch 29 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 5,229,568  acked 5,229,568  errors 0  36005 events/s
+sent 5,410,816  acked 5,410,816  errors 0  36006 events/s
+06:25:17 INFO batch 30 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.5s)
+sent 5,591,040  acked 5,591,040  errors 0  36005 events/s
+06:25:23 INFO batch 31 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.0s)
+sent 5,771,264  acked 5,771,264  errors 0  36006 events/s
+06:25:27 INFO batch 32 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (2.6s)
+sent 5,951,488  acked 5,951,488  errors 0  36005 events/s
+06:25:32 INFO batch 33 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.7s)
+06:25:37 INFO batch 34 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 6,131,712  acked 6,131,712  errors 0  36005 events/s
+06:25:41 INFO batch 35 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (1.9s)
+sent 6,311,936  acked 6,311,936  errors 0  36005 events/s
+sent 6,492,160  acked 6,492,160  errors 0  36005 events/s
+06:25:47 INFO batch 36 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+06:25:51 INFO batch 37 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.8s)
+sent 6,672,384  acked 6,672,384  errors 0  36004 events/s
+06:25:57 INFO batch 38 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 6,852,608  acked 6,852,608  errors 0  36004 events/s
+06:26:02 INFO batch 39 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 7,032,832  acked 7,032,832  errors 0  36004 events/s
+06:26:07 INFO batch 40 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 7,213,056  acked 7,213,056  errors 0  36004 events/s
+06:26:12 INFO batch 41 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (1.9s)
+sent 7,393,280  acked 7,393,280  errors 0  36004 events/s
+06:26:17 INFO batch 42 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 7,573,504  acked 7,573,504  errors 0  36005 events/s
+sent 7,753,728  acked 7,753,728  errors 0  36004 events/s
+06:26:22 INFO batch 43 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.6s)
+06:26:27 INFO batch 44 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.0s)
+sent 7,933,952  acked 7,933,952  errors 0  36004 events/s
+06:26:32 INFO batch 45 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 8,114,176  acked 8,114,176  errors 0  36004 events/s
+06:26:37 INFO batch 46 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 8,294,400  acked 8,294,400  errors 0  36004 events/s
+06:26:42 INFO batch 47 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.1s)
+sent 8,474,624  acked 8,474,624  errors 0  36004 events/s
+06:26:47 INFO batch 48 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.2s)
+sent 8,654,848  acked 8,654,848  errors 0  36003 events/s
+06:26:52 INFO batch 49 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 8,835,072  acked 8,835,072  errors 0  36004 events/s
+06:26:57 INFO batch 50 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 9,015,296  acked 9,015,296  errors 0  36004 events/s
+06:27:02 INFO batch 51 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.1s)
+sent 9,195,520  acked 9,195,520  errors 0  36003 events/s
+06:27:07 INFO batch 52 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.3s)
+sent 9,375,744  acked 9,375,744  errors 0  36003 events/s
+06:27:12 INFO batch 53 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.4s)
+sent 9,555,968  acked 9,555,968  errors 0  36003 events/s
+sent 9,736,192  acked 9,736,192  errors 0  36004 events/s
+06:27:18 INFO batch 54 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.0s)
+06:27:22 INFO batch 55 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.0s)
+sent 9,916,416  acked 9,916,416  errors 0  36003 events/s
+sent 10,096,640  acked 10,096,640  errors 0  36003 events/s
+06:27:27 INFO batch 56 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.5s)
+sent 10,276,864  acked 10,276,864  errors 0  36003 events/s
+06:27:33 INFO batch 57 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (3.5s)
+sent 10,457,088  acked 10,457,088  errors 0  36003 events/s
+06:27:38 INFO batch 58 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.4s)
+sent 10,637,312  acked 10,637,312  errors 0  36003 events/s
+06:27:42 INFO batch 59 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.8s)
+sent 10,817,536  acked 10,817,536  errors 0  36003 events/s
+06:27:50 INFO batch 60 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:27:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5452 milliseconds
+sent 10,997,760  acked 10,997,618  errors 0  36002 events/s
+06:27:54 INFO batch 61 committed: in 196,608, accepted 196,608, quarantined 0, dedup 0 (3.9s)
+sent 11,179,008  acked 11,179,008  errors 0  36003 events/s
+06:27:58 INFO batch 62 committed: in 163,840, accepted 163,840, quarantined 0, dedup 0 (3.5s)
+sent 11,359,232  acked 11,359,232  errors 0  36002 events/s
+06:28:03 INFO batch 63 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.8s)
+sent 11,539,456  acked 11,530,240  errors 0  36001 events/s
+06:28:11 INFO batch 64 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.9s)
+26/11/30 06:28:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6082 milliseconds
+sent 11,720,704  acked 11,720,704  errors 0  36003 events/s
+06:28:14 INFO batch 65 committed: in 218,112, accepted 218,112, quarantined 0, dedup 0 (3.6s)
+sent 11,900,928  acked 11,900,928  errors 0  36002 events/s
+06:28:18 INFO batch 66 committed: in 141,312, accepted 141,312, quarantined 0, dedup 0 (3.6s)
+sent 12,081,152  acked 12,081,152  errors 0  36002 events/s
+06:28:24 INFO batch 67 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.9s)
+sent 12,261,376  acked 12,261,376  errors 0  36002 events/s
+06:28:30 INFO batch 68 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.6s)
+26/11/30 06:28:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5832 milliseconds
+sent 12,441,600  acked 12,441,600  errors 0  36002 events/s
+06:28:35 INFO batch 69 committed: in 209,920, accepted 209,920, quarantined 0, dedup 0 (4.3s)
+sent 12,621,824  acked 12,621,824  errors 0  36003 events/s
+06:28:38 INFO batch 70 committed: in 157,696, accepted 157,696, quarantined 0, dedup 0 (3.0s)
+sent 12,802,048  acked 12,801,024  errors 0  36002 events/s
+06:28:43 INFO batch 71 committed: in 172,032, accepted 172,032, quarantined 0, dedup 0 (3.0s)
+sent 12,983,296  acked 12,983,296  errors 0  36003 events/s
+06:28:48 INFO batch 72 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.1s)
+sent 13,163,520  acked 13,163,520  errors 0  36002 events/s
+06:28:53 INFO batch 73 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.0s)
+sent 13,343,744  acked 13,343,744  errors 0  36002 events/s
+06:28:57 INFO batch 74 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.7s)
+sent 13,524,992  acked 13,524,992  errors 0  36002 events/s
+06:29:02 INFO batch 75 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.8s)
+sent 13,705,216  acked 13,704,540  errors 0  36002 events/s
+06:29:08 INFO batch 76 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.2s)
+sent 13,885,440  acked 13,885,440  errors 0  36002 events/s
+06:29:13 INFO batch 77 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (3.2s)
+sent 14,065,664  acked 14,065,664  errors 0  36001 events/s
+06:29:18 INFO batch 78 committed: in 179,536, accepted 179,536, quarantined 0, dedup 0 (3.2s)
+06:29:22 INFO batch 79 committed: in 180,907, accepted 180,907, quarantined 0, dedup 0 (2.7s)
+sent 14,246,912  acked 14,246,912  errors 0  36002 events/s
+sent 14,427,136  acked 14,427,136  errors 0  36002 events/s
+06:29:28 INFO batch 80 committed: in 179,205, accepted 179,205, quarantined 0, dedup 0 (3.1s)
+sent 14,607,360  acked 14,607,360  errors 0  36002 events/s
+06:29:33 INFO batch 81 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.5s)
+sent 14,787,584  acked 14,787,584  errors 0  36002 events/s
+06:29:39 INFO batch 82 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.4s)
+sent 14,967,808  acked 14,967,808  errors 0  36002 events/s
+06:29:44 INFO batch 83 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (4.8s)
+sent 15,148,032  acked 15,148,032  errors 0  36001 events/s
+06:29:48 INFO batch 84 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.3s)
+06:29:52 INFO batch 85 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.5s)
+sent 15,329,280  acked 15,329,280  errors 0  36002 events/s
+sent 15,509,504  acked 15,509,504  errors 0  36002 events/s
+06:29:58 INFO batch 86 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.4s)
+sent 15,689,728  acked 15,689,728  errors 0  36002 events/s
+06:30:03 INFO batch 87 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (3.8s)
+sent 15,869,952  acked 15,869,952  errors 0  36002 events/s
+06:30:08 INFO batch 88 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.6s)
+sent 16,050,176  acked 16,050,176  errors 0  36002 events/s
+06:30:13 INFO batch 89 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.8s)
+sent 16,230,400  acked 16,229,712  errors 0  36001 events/s
+06:30:19 INFO batch 90 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.4s)
+sent 16,411,648  acked 16,410,624  errors 0  36002 events/s
+06:30:23 INFO batch 91 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.5s)
+06:30:27 INFO batch 92 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.8s)
+sent 16,591,872  acked 16,591,872  errors 0  36002 events/s
+sent 16,772,096  acked 16,772,096  errors 0  36001 events/s
+06:30:34 INFO batch 93 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.0s)
+sent 16,953,344  acked 16,953,344  errors 0  36002 events/s
+06:30:38 INFO batch 94 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.6s)
+sent 17,133,568  acked 17,133,568  errors 0  36002 events/s
+06:30:43 INFO batch 95 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.3s)
+06:30:47 INFO batch 96 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (2.8s)
+sent 17,313,792  acked 17,313,792  errors 0  36002 events/s
+06:30:53 INFO batch 97 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.9s)
+sent 17,494,016  acked 17,494,016  errors 0  36002 events/s
+sent 17,674,240  acked 17,674,240  errors 0  36002 events/s
+06:31:00 INFO batch 98 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:31:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5203 milliseconds
+sent 17,854,464  acked 17,854,464  errors 0  36002 events/s
+06:31:05 INFO batch 99 committed: in 187,392, accepted 187,392, quarantined 0, dedup 0 (4.9s)
+26/11/30 06:31:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5064 milliseconds
+sent 18,032,640  acked 18,031,616  errors 0  35998 events/s
+06:31:10 INFO batch 100 committed: in 182,272, accepted 182,272, quarantined 0, dedup 0 (4.8s)
+sent 18,214,912  acked 18,214,912  errors 0  36002 events/s
+06:31:14 INFO batch 101 committed: in 177,152, accepted 177,152, quarantined 0, dedup 0 (4.4s)
+sent 18,395,136  acked 18,395,136  errors 0  36002 events/s
+06:31:19 INFO batch 102 committed: in 173,056, accepted 173,056, quarantined 0, dedup 0 (4.4s)
+sent 18,575,360  acked 18,575,360  errors 0  36001 events/s
+06:31:23 INFO batch 103 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.8s)
+sent 18,755,584  acked 18,754,560  errors 0  36001 events/s
+06:31:29 INFO batch 104 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.9s)
+sent 18,935,808  acked 18,935,808  errors 0  36002 events/s
+06:31:35 INFO batch 105 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:31:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5456 milliseconds
+sent 19,115,008  acked 19,096,597  errors 0  36000 events/s
+sent 19,296,256  acked 19,295,232  errors 0  36001 events/s
+06:31:45 INFO batch 106 committed: in 195,584, accepted 195,584, quarantined 0, dedup 0 (9.7s)
+26/11/30 06:31:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 9866 milliseconds
+sent 19,477,504  acked 19,477,504  errors 0  36001 events/s
+06:31:52 INFO batch 107 committed: in 355,328, accepted 355,328, quarantined 0, dedup 0 (7.3s)
+26/11/30 06:31:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 7445 milliseconds
+sent 19,658,752  acked 19,658,752  errors 0  36001 events/s
+sent 19,838,976  acked 19,838,976  errors 0  36001 events/s
+06:31:59 INFO batch 108 committed: in 268,288, accepted 268,288, quarantined 0, dedup 0 (6.8s)
+26/11/30 06:31:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6960 milliseconds
+sent 20,019,200  acked 20,018,176  errors 0  36001 events/s
+06:32:05 INFO batch 109 committed: in 250,116, accepted 250,116, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:32:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5515 milliseconds
+sent 20,200,448  acked 20,200,448  errors 0  36001 events/s
+06:32:10 INFO batch 110 committed: in 199,420, accepted 199,420, quarantined 0, dedup 0 (4.7s)
+sent 20,380,672  acked 20,380,672  errors 0  36002 events/s
+06:32:14 INFO batch 111 committed: in 175,104, accepted 175,104, quarantined 0, dedup 0 (4.2s)
+sent 20,560,896  acked 20,560,896  errors 0  36002 events/s
+06:32:19 INFO batch 112 committed: in 175,104, accepted 175,104, quarantined 0, dedup 0 (4.3s)
+sent 20,741,120  acked 20,741,120  errors 0  36002 events/s
+06:32:24 INFO batch 113 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.3s)
+sent 20,921,344  acked 20,921,344  errors 0  36002 events/s
+06:32:28 INFO batch 114 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.9s)
+sent 21,101,568  acked 21,101,568  errors 0  36002 events/s
+06:32:33 INFO batch 115 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.3s)
+sent 21,281,792  acked 21,281,792  errors 0  36002 events/s
+06:32:38 INFO batch 116 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.9s)
+sent 21,462,016  acked 21,462,016  errors 0  36002 events/s
+06:32:44 INFO batch 117 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.3s)
+sent 21,642,240  acked 21,641,216  errors 0  36001 events/s
+06:32:48 INFO batch 118 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.8s)
+sent 21,822,464  acked 21,822,464  errors 0  36002 events/s
+06:32:53 INFO batch 119 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.4s)
+sent 22,002,688  acked 22,002,688  errors 0  36001 events/s
+06:32:58 INFO batch 120 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.7s)
+sent 22,182,912  acked 22,182,912  errors 0  36001 events/s
+06:33:04 INFO batch 121 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.9s)
+26/11/30 06:33:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5028 milliseconds
+sent 22,363,136  acked 22,363,136  errors 0  36001 events/s
+06:33:10 INFO batch 122 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.4s)
+26/11/30 06:33:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5487 milliseconds
+sent 22,543,360  acked 22,543,360  errors 0  36002 events/s
+06:33:14 INFO batch 123 committed: in 197,632, accepted 197,632, quarantined 0, dedup 0 (4.1s)
+sent 22,723,584  acked 22,723,584  errors 0  36001 events/s
+06:33:19 INFO batch 124 committed: in 161,792, accepted 161,792, quarantined 0, dedup 0 (4.7s)
+sent 22,903,808  acked 22,903,808  errors 0  36001 events/s
+06:33:25 INFO batch 125 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.9s)
+26/11/30 06:33:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5078 milliseconds
+sent 23,084,032  acked 23,084,032  errors 0  36001 events/s
+06:33:29 INFO batch 126 committed: in 182,272, accepted 182,272, quarantined 0, dedup 0 (4.3s)
+sent 23,264,256  acked 23,264,256  errors 0  36001 events/s
+06:33:34 INFO batch 127 committed: in 177,152, accepted 177,152, quarantined 0, dedup 0 (4.7s)
+sent 23,444,480  acked 23,444,480  errors 0  36001 events/s
+06:33:39 INFO batch 128 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.0s)
+sent 23,624,704  acked 23,624,704  errors 0  36001 events/s
+06:33:43 INFO batch 129 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.6s)
+sent 23,804,928  acked 23,804,928  errors 0  36001 events/s
+06:33:50 INFO batch 130 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:33:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5372 milliseconds
+sent 23,985,152  acked 23,984,554  errors 0  36001 events/s
+06:33:54 INFO batch 131 committed: in 193,536, accepted 193,536, quarantined 0, dedup 0 (4.3s)
+sent 24,166,400  acked 24,166,400  errors 0  36001 events/s
+06:33:58 INFO batch 132 committed: in 165,888, accepted 165,888, quarantined 0, dedup 0 (3.6s)
+sent 24,346,624  acked 24,346,624  errors 0  36001 events/s
+06:34:07 INFO batch 133 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (7.5s)
+26/11/30 06:34:07 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 7672 milliseconds
+sent 24,526,848  acked 24,526,848  errors 0  36001 events/s
+06:34:12 INFO batch 134 committed: in 275,456, accepted 275,456, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:34:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5246 milliseconds
+sent 24,707,072  acked 24,707,072  errors 0  36001 events/s
+06:34:18 INFO batch 135 committed: in 189,440, accepted 189,440, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:34:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5301 milliseconds
+sent 24,887,296  acked 24,887,296  errors 0  36001 events/s
+sent 25,067,520  acked 25,067,520  errors 0  36001 events/s
+06:34:24 INFO batch 136 committed: in 190,464, accepted 190,464, quarantined 0, dedup 0 (5.7s)
+26/11/30 06:34:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5945 milliseconds
+06:34:27 INFO batch 137 committed: in 214,016, accepted 214,016, quarantined 0, dedup 0 (3.5s)
+sent 25,247,744  acked 25,247,744  errors 0  36001 events/s
+06:34:31 INFO batch 138 committed: in 132,096, accepted 132,096, quarantined 0, dedup 0 (3.7s)
+sent 25,427,968  acked 25,426,944  errors 0  36001 events/s
+06:34:34 INFO batch 139 committed: in 139,264, accepted 139,264, quarantined 0, dedup 0 (3.0s)
+sent 25,609,216  acked 25,609,216  errors 0  36001 events/s
+06:34:38 INFO batch 140 committed: in 118,784, accepted 118,784, quarantined 0, dedup 0 (3.8s)
+06:34:43 INFO batch 141 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.0s)
+sent 25,789,440  acked 25,789,440  errors 0  36001 events/s
+06:34:47 INFO batch 142 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (2.9s)
+sent 25,969,664  acked 25,969,664  errors 0  36001 events/s
+06:34:53 INFO batch 143 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.4s)
+sent 26,149,888  acked 26,149,888  errors 0  36001 events/s
+sent 26,330,112  acked 26,330,112  errors 0  36001 events/s
+06:34:58 INFO batch 144 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.7s)
+sent 26,510,336  acked 26,509,312  errors 0  36001 events/s
+06:35:04 INFO batch 145 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.2s)
+sent 26,689,536  acked 26,689,281  errors 0  35999 events/s
+06:35:09 INFO batch 146 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.1s)
+sent 26,871,808  acked 26,871,808  errors 0  36001 events/s
+06:35:14 INFO batch 147 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.8s)
+26/11/30 06:35:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5013 milliseconds
+sent 27,052,032  acked 27,051,008  errors 0  36001 events/s
+06:35:19 INFO batch 148 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.5s)
+sent 27,232,256  acked 27,232,256  errors 0  36001 events/s
+06:35:23 INFO batch 149 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (3.8s)
+sent 27,412,480  acked 27,412,480  errors 0  36001 events/s
+06:35:29 INFO batch 150 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.6s)
+sent 27,592,704  acked 27,592,704  errors 0  36001 events/s
+06:35:34 INFO batch 151 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.5s)
+sent 27,772,928  acked 27,772,928  errors 0  36001 events/s
+06:35:38 INFO batch 152 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.7s)
+sent 27,953,152  acked 27,953,152  errors 0  36001 events/s
+06:35:44 INFO batch 153 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.3s)
+sent 28,133,376  acked 28,133,376  errors 0  36001 events/s
+06:35:49 INFO batch 154 committed: in 181,071, accepted 181,071, quarantined 0, dedup 0 (4.4s)
+sent 28,313,600  acked 28,313,600  errors 0  36001 events/s
+06:35:53 INFO batch 155 committed: in 179,377, accepted 179,377, quarantined 0, dedup 0 (3.9s)
+sent 28,493,824  acked 28,492,800  errors 0  36001 events/s
+06:35:59 INFO batch 156 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.0s)
+sent 28,674,048  acked 28,674,048  errors 0  36001 events/s
+06:36:04 INFO batch 157 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.8s)
+sent 28,854,272  acked 28,854,272  errors 0  36001 events/s
+06:36:09 INFO batch 158 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.0s)
+sent 29,034,496  acked 29,034,496  errors 0  36001 events/s
+06:36:14 INFO batch 159 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.5s)
+sent 29,214,720  acked 29,214,720  errors 0  36001 events/s
+06:36:18 INFO batch 160 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.7s)
+sent 29,394,944  acked 29,394,944  errors 0  36001 events/s
+06:36:24 INFO batch 161 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.1s)
+sent 29,575,168  acked 29,575,168  errors 0  36001 events/s
+06:36:29 INFO batch 162 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.1s)
+sent 29,755,392  acked 29,755,392  errors 0  36001 events/s
+06:36:34 INFO batch 163 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.2s)
+sent 29,935,616  acked 29,935,616  errors 0  36001 events/s
+06:36:39 INFO batch 164 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.8s)
+06:36:43 INFO batch 165 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.5s)
+sent 30,115,840  acked 30,115,840  errors 0  36001 events/s
+sent 30,296,064  acked 30,296,064  errors 0  36001 events/s
+06:36:48 INFO batch 166 committed: in 180,058, accepted 180,058, quarantined 0, dedup 0 (3.9s)
+sent 30,476,288  acked 30,476,288  errors 0  36001 events/s
+06:36:54 INFO batch 167 committed: in 179,366, accepted 179,366, quarantined 0, dedup 0 (4.1s)
+sent 30,656,512  acked 30,656,512  errors 0  36001 events/s
+06:36:59 INFO batch 168 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.1s)
+sent 30,836,736  acked 30,836,736  errors 0  36001 events/s
+06:37:04 INFO batch 169 committed: in 181,248, accepted 181,248, quarantined 0, dedup 0 (3.9s)
+sent 31,016,960  acked 31,016,960  errors 0  36001 events/s
+06:37:09 INFO batch 170 committed: in 178,176, accepted 178,176, quarantined 0, dedup 0 (4.0s)
+sent 31,197,184  acked 31,197,184  errors 0  36001 events/s
+06:37:14 INFO batch 171 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.4s)
+sent 31,377,408  acked 31,377,408  errors 0  36001 events/s
+06:37:19 INFO batch 172 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.5s)
+sent 31,557,632  acked 31,557,632  errors 0  36001 events/s
+06:37:23 INFO batch 173 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.8s)
+sent 31,737,856  acked 31,737,856  errors 0  36001 events/s
+06:37:30 INFO batch 174 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.7s)
+26/11/30 06:37:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5897 milliseconds
+sent 31,918,080  acked 31,918,080  errors 0  36001 events/s
+06:37:35 INFO batch 175 committed: in 212,992, accepted 212,992, quarantined 0, dedup 0 (4.7s)
+sent 32,098,304  acked 32,098,304  errors 0  36001 events/s
+06:37:40 INFO batch 176 committed: in 175,104, accepted 175,104, quarantined 0, dedup 0 (4.4s)
+sent 32,278,528  acked 32,278,528  errors 0  36001 events/s
+06:37:44 INFO batch 177 committed: in 166,912, accepted 166,912, quarantined 0, dedup 0 (4.0s)
+sent 32,458,752  acked 32,458,752  errors 0  36001 events/s
+06:37:49 INFO batch 178 committed: in 165,888, accepted 165,888, quarantined 0, dedup 0 (4.2s)
+sent 32,638,976  acked 32,638,976  errors 0  36001 events/s
+06:37:55 INFO batch 179 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:37:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5378 milliseconds
+sent 32,819,200  acked 32,819,200  errors 0  36000 events/s
+06:38:01 INFO batch 180 committed: in 193,536, accepted 193,536, quarantined 0, dedup 0 (5.5s)
+26/11/30 06:38:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5755 milliseconds
+sent 33,000,448  acked 33,000,000  errors 0  36000 events/s
+06:38:07 INFO batch 181 committed: in 206,848, accepted 206,848, quarantined 0, dedup 0 (6.8s)
+26/11/30 06:38:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6910 milliseconds
+sent 33,181,696  acked 33,179,735  errors 0  36000 events/s
+sent 33,362,944  acked 33,361,920  errors 0  36001 events/s
+06:38:14 INFO batch 182 committed: in 248,832, accepted 248,832, quarantined 0, dedup 0 (6.4s)
+26/11/30 06:38:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6565 milliseconds
+sent 33,543,168  acked 33,543,168  errors 0  36001 events/s
+06:38:20 INFO batch 183 committed: in 236,544, accepted 236,544, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:38:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5559 milliseconds
+sent 33,723,392  acked 33,723,392  errors 0  36001 events/s
+06:38:25 INFO batch 184 committed: in 200,704, accepted 200,704, quarantined 0, dedup 0 (5.5s)
+26/11/30 06:38:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5760 milliseconds
+sent 33,903,616  acked 33,900,544  errors 0  36001 events/s
+06:38:32 INFO batch 185 committed: in 206,848, accepted 206,848, quarantined 0, dedup 0 (6.8s)
+26/11/30 06:38:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6920 milliseconds
+sent 34,083,840  acked 34,083,840  errors 0  36001 events/s
+06:38:38 INFO batch 186 committed: in 248,832, accepted 248,832, quarantined 0, dedup 0 (5.9s)
+sent 34,264,064  acked 34,264,064  errors 0  36001 events/s
+26/11/30 06:38:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6065 milliseconds
+06:38:43 INFO batch 187 committed: in 218,112, accepted 218,112, quarantined 0, dedup 0 (4.8s)
+sent 34,444,288  acked 34,444,288  errors 0  36001 events/s
+06:38:48 INFO batch 188 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.7s)
+sent 34,624,512  acked 34,624,512  errors 0  36001 events/s
+06:38:53 INFO batch 189 committed: in 175,104, accepted 175,104, quarantined 0, dedup 0 (4.5s)
+sent 34,804,736  acked 34,804,736  errors 0  36001 events/s
+sent 34,984,960  acked 34,984,960  errors 0  36001 events/s
+06:38:59 INFO batch 190 committed: in 169,984, accepted 169,984, quarantined 0, dedup 0 (5.6s)
+26/11/30 06:38:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5909 milliseconds
+sent 35,165,184  acked 35,165,184  errors 0  36001 events/s
+06:39:05 INFO batch 191 committed: in 212,992, accepted 212,992, quarantined 0, dedup 0 (5.9s)
+26/11/30 06:39:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6144 milliseconds
+sent 35,345,408  acked 35,345,408  errors 0  36001 events/s
+06:39:12 INFO batch 192 committed: in 220,160, accepted 220,160, quarantined 0, dedup 0 (6.6s)
+26/11/30 06:39:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6809 milliseconds
+sent 35,525,632  acked 35,525,632  errors 0  36001 events/s
+sent 35,706,880  acked 35,706,880  errors 0  36001 events/s
+06:39:19 INFO batch 193 committed: in 245,760, accepted 245,760, quarantined 0, dedup 0 (6.9s)
+26/11/30 06:39:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 7041 milliseconds
+sent 35,887,104  acked 35,887,104  errors 0  36001 events/s
+06:39:24 INFO batch 194 committed: in 252,928, accepted 252,928, quarantined 0, dedup 0 (4.8s)
+sent 36,068,352  acked 36,068,352  errors 0  36001 events/s
+06:39:29 INFO batch 195 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:39:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5381 milliseconds
+sent 36,248,576  acked 36,248,576  errors 0  36001 events/s
+06:39:35 INFO batch 196 committed: in 193,536, accepted 193,536, quarantined 0, dedup 0 (5.5s)
+26/11/30 06:39:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5605 milliseconds
+sent 36,428,800  acked 36,428,800  errors 0  36001 events/s
+06:39:39 INFO batch 197 committed: in 201,728, accepted 201,728, quarantined 0, dedup 0 (4.5s)
+sent 36,609,024  acked 36,609,024  errors 0  36001 events/s
+06:39:45 INFO batch 198 committed: in 167,936, accepted 167,936, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:39:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5228 milliseconds
+sent 36,789,248  acked 36,789,248  errors 0  36001 events/s
+06:39:50 INFO batch 199 committed: in 187,392, accepted 187,392, quarantined 0, dedup 0 (4.9s)
+26/11/30 06:39:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5059 milliseconds
+sent 36,969,472  acked 36,969,472  errors 0  36001 events/s
+06:39:55 INFO batch 200 committed: in 182,560, accepted 182,560, quarantined 0, dedup 0 (4.9s)
+26/11/30 06:39:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5043 milliseconds
+sent 37,149,696  acked 37,149,696  errors 0  36001 events/s
+06:40:00 INFO batch 201 committed: in 181,984, accepted 181,984, quarantined 0, dedup 0 (4.6s)
+sent 37,330,944  acked 37,330,944  errors 0  36001 events/s
+06:40:05 INFO batch 202 committed: in 174,080, accepted 174,080, quarantined 0, dedup 0 (4.8s)
+sent 37,511,168  acked 37,511,168  errors 0  36001 events/s
+06:40:09 INFO batch 203 committed: in 178,176, accepted 178,176, quarantined 0, dedup 0 (4.3s)
+sent 37,691,392  acked 37,691,392  errors 0  36001 events/s
+06:40:15 INFO batch 204 committed: in 175,104, accepted 175,104, quarantined 0, dedup 0 (4.9s)
+26/11/30 06:40:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5099 milliseconds
+sent 37,871,616  acked 37,871,616  errors 0  36001 events/s
+06:40:20 INFO batch 205 committed: in 184,320, accepted 184,320, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:40:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5465 milliseconds
+sent 38,051,840  acked 38,050,816  errors 0  36001 events/s
+06:40:25 INFO batch 206 committed: in 196,608, accepted 196,608, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:40:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5306 milliseconds
+sent 38,233,088  acked 38,233,088  errors 0  36001 events/s
+06:40:30 INFO batch 207 committed: in 190,464, accepted 190,464, quarantined 0, dedup 0 (4.5s)
+sent 38,413,312  acked 38,411,264  errors 0  36001 events/s
+06:40:36 INFO batch 208 committed: in 167,936, accepted 167,936, quarantined 0, dedup 0 (5.9s)
+26/11/30 06:40:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6060 milliseconds
+sent 38,593,536  acked 38,593,536  errors 0  36001 events/s
+06:40:42 INFO batch 209 committed: in 218,112, accepted 218,112, quarantined 0, dedup 0 (5.7s)
+26/11/30 06:40:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5803 milliseconds
+sent 38,773,760  acked 38,773,760  errors 0  36001 events/s
+06:40:47 INFO batch 210 committed: in 208,896, accepted 208,896, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:40:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5155 milliseconds
+sent 38,953,984  acked 38,952,960  errors 0  36001 events/s
+06:40:52 INFO batch 211 committed: in 186,368, accepted 186,368, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:40:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5332 milliseconds
+sent 39,135,232  acked 39,135,232  errors 0  36001 events/s
+06:40:59 INFO batch 212 committed: in 191,488, accepted 191,488, quarantined 0, dedup 0 (6.1s)
+26/11/30 06:40:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6247 milliseconds
+sent 39,315,456  acked 39,315,456  errors 0  36001 events/s
+sent 39,495,680  acked 39,495,680  errors 0  36001 events/s
+06:41:05 INFO batch 213 committed: in 225,280, accepted 225,280, quarantined 0, dedup 0 (6.3s)
+26/11/30 06:41:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6497 milliseconds
+sent 39,675,904  acked 39,675,904  errors 0  36001 events/s
+06:41:13 INFO batch 214 committed: in 233,472, accepted 233,472, quarantined 0, dedup 0 (7.8s)
+26/11/30 06:41:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8037 milliseconds
+sent 39,856,128  acked 39,856,128  errors 0  36001 events/s
+sent 40,036,352  acked 40,036,352  errors 0  36001 events/s
+06:41:21 INFO batch 215 committed: in 289,792, accepted 289,792, quarantined 0, dedup 0 (7.9s)
+26/11/30 06:41:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8108 milliseconds
+sent 40,216,576  acked 40,216,576  errors 0  36001 events/s
+06:41:28 INFO batch 216 committed: in 291,840, accepted 291,840, quarantined 0, dedup 0 (6.9s)
+26/11/30 06:41:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 7135 milliseconds
+sent 40,396,800  acked 40,395,488  errors 0  36001 events/s
+sent 40,577,024  acked 40,577,024  errors 0  36001 events/s
+06:41:34 INFO batch 217 committed: in 257,024, accepted 257,024, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:41:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5443 milliseconds
+sent 40,757,248  acked 40,757,248  errors 0  36001 events/s
+06:41:39 INFO batch 218 committed: in 195,584, accepted 195,584, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:41:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5162 milliseconds
+sent 40,937,472  acked 40,937,472  errors 0  36001 events/s
+06:41:45 INFO batch 219 committed: in 185,344, accepted 185,344, quarantined 0, dedup 0 (5.9s)
+26/11/30 06:41:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6026 milliseconds
+sent 41,117,696  acked 41,117,696  errors 0  36001 events/s
+06:41:52 INFO batch 220 committed: in 217,088, accepted 217,088, quarantined 0, dedup 0 (6.5s)
+26/11/30 06:41:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6602 milliseconds
+sent 41,297,920  acked 41,297,920  errors 0  36001 events/s
+06:41:57 INFO batch 221 committed: in 237,568, accepted 237,568, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:41:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5377 milliseconds
+sent 41,478,144  acked 41,478,144  errors 0  36000 events/s
+06:42:03 INFO batch 222 committed: in 194,560, accepted 194,560, quarantined 0, dedup 0 (6.0s)
+26/11/30 06:42:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6249 milliseconds
+sent 41,658,368  acked 41,657,344  errors 0  36000 events/s
+06:42:08 INFO batch 223 committed: in 224,256, accepted 224,256, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:42:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5258 milliseconds
+sent 41,839,616  acked 41,839,616  errors 0  36001 events/s
+06:42:13 INFO batch 224 committed: in 189,440, accepted 189,440, quarantined 0, dedup 0 (4.6s)
+sent 42,019,840  acked 42,018,816  errors 0  36001 events/s
+06:42:17 INFO batch 225 committed: in 173,056, accepted 173,056, quarantined 0, dedup 0 (4.0s)
+sent 42,200,064  acked 42,200,064  errors 0  36000 events/s
+06:42:20 INFO batch 226 committed: in 148,480, accepted 148,480, quarantined 0, dedup 0 (2.8s)
+sent 42,380,288  acked 42,380,288  errors 0  36001 events/s
+06:42:24 INFO batch 227 committed: in 108,544, accepted 108,544, quarantined 0, dedup 0 (3.5s)
+06:42:29 INFO batch 228 committed: in 144,384, accepted 144,384, quarantined 0, dedup 0 (4.1s)
+sent 42,560,512  acked 42,560,512  errors 0  36001 events/s
+06:42:34 INFO batch 229 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.2s)
+sent 42,740,736  acked 42,740,736  errors 0  36001 events/s
+sent 42,920,960  acked 42,920,960  errors 0  36001 events/s
+06:42:39 INFO batch 230 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.4s)
+sent 43,101,184  acked 43,101,184  errors 0  36001 events/s
+06:42:44 INFO batch 231 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.5s)
+sent 43,281,408  acked 43,280,739  errors 0  36000 events/s
+06:42:49 INFO batch 232 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.3s)
+06:42:54 INFO batch 233 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.1s)
+sent 43,462,656  acked 43,462,656  errors 0  36001 events/s
+sent 43,642,880  acked 43,642,880  errors 0  36001 events/s
+06:43:00 INFO batch 234 committed: in 179,688, accepted 179,688, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:43:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5156 milliseconds
+sent 43,823,104  acked 43,822,080  errors 0  36001 events/s
+06:43:05 INFO batch 235 committed: in 185,880, accepted 185,880, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:43:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5339 milliseconds
+sent 44,003,328  acked 44,003,328  errors 0  36001 events/s
+06:43:11 INFO batch 236 committed: in 192,512, accepted 192,512, quarantined 0, dedup 0 (6.2s)
+26/11/30 06:43:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6428 milliseconds
+sent 44,183,552  acked 44,183,552  errors 0  36001 events/s
+06:43:17 INFO batch 237 committed: in 231,424, accepted 231,424, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:43:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5297 milliseconds
+sent 44,363,776  acked 44,362,752  errors 0  36000 events/s
+06:43:22 INFO batch 238 committed: in 190,464, accepted 190,464, quarantined 0, dedup 0 (5.4s)
+26/11/30 06:43:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5553 milliseconds
+sent 44,545,024  acked 44,544,000  errors 0  36000 events/s
+06:43:28 INFO batch 239 committed: in 199,680, accepted 199,680, quarantined 0, dedup 0 (5.4s)
+26/11/30 06:43:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5512 milliseconds
+sent 44,726,272  acked 44,725,248  errors 0  36000 events/s
+06:43:34 INFO batch 240 committed: in 198,656, accepted 198,656, quarantined 0, dedup 0 (6.1s)
+sent 44,906,496  acked 44,906,496  errors 0  36001 events/s
+26/11/30 06:43:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6496 milliseconds
+sent 45,086,720  acked 45,086,720  errors 0  36000 events/s
+06:43:43 INFO batch 241 committed: in 234,496, accepted 234,496, quarantined 0, dedup 0 (8.2s)
+26/11/30 06:43:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8713 milliseconds
+sent 45,266,944  acked 45,266,944  errors 0  36001 events/s
+sent 45,448,192  acked 45,448,192  errors 0  36001 events/s
+06:43:52 INFO batch 242 committed: in 312,320, accepted 312,320, quarantined 0, dedup 0 (8.9s)
+26/11/30 06:43:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 9110 milliseconds
+sent 45,628,416  acked 45,626,381  errors 0  36000 events/s
+sent 45,809,664  acked 45,809,664  errors 0  36001 events/s
+06:44:03 INFO batch 243 committed: in 328,704, accepted 328,704, quarantined 0, dedup 0 (10.8s)
+26/11/30 06:44:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 10958 milliseconds
+sent 45,989,888  acked 45,986,816  errors 0  36001 events/s
+sent 46,170,112  acked 46,170,112  errors 0  36000 events/s
+06:44:13 INFO batch 244 committed: in 394,240, accepted 394,240, quarantined 0, dedup 0 (9.7s)
+26/11/30 06:44:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 9945 milliseconds
+sent 46,351,360  acked 46,350,336  errors 0  36000 events/s
+sent 46,531,584  acked 46,530,560  errors 0  36000 events/s
+sent 46,712,832  acked 46,712,832  errors 0  36001 events/s
+06:44:26 INFO batch 245 committed: in 358,400, accepted 358,400, quarantined 0, dedup 0 (12.5s)
+26/11/30 06:44:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 12729 milliseconds
+sent 46,893,056  acked 46,893,056  errors 0  36001 events/s
+06:44:34 INFO batch 246 committed: in 458,752, accepted 458,752, quarantined 0, dedup 0 (8.1s)
+26/11/30 06:44:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8280 milliseconds
+sent 47,073,280  acked 47,073,280  errors 0  36001 events/s
+sent 47,253,504  acked 47,253,504  errors 0  36001 events/s
+06:44:39 INFO batch 247 committed: in 296,960, accepted 296,960, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:44:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5334 milliseconds
+06:44:44 INFO batch 248 committed: in 192,512, accepted 192,512, quarantined 0, dedup 0 (4.4s)
+sent 47,433,728  acked 47,433,728  errors 0  36001 events/s
+06:44:48 INFO batch 249 committed: in 163,840, accepted 163,840, quarantined 0, dedup 0 (3.5s)
+sent 47,613,952  acked 47,612,928  errors 0  36001 events/s
+06:44:51 INFO batch 250 committed: in 133,120, accepted 133,120, quarantined 0, dedup 0 (3.8s)
+sent 47,794,176  acked 47,794,176  errors 0  36001 events/s
+06:44:56 INFO batch 251 committed: in 141,312, accepted 141,312, quarantined 0, dedup 0 (4.2s)
+sent 47,974,400  acked 47,974,400  errors 0  36001 events/s
+06:45:01 INFO batch 252 committed: in 161,792, accepted 161,792, quarantined 0, dedup 0 (4.4s)
+sent 48,154,624  acked 48,154,624  errors 0  36000 events/s
+06:45:05 INFO batch 253 committed: in 163,840, accepted 163,840, quarantined 0, dedup 0 (4.1s)
+06:45:09 INFO batch 254 committed: in 151,552, accepted 151,552, quarantined 0, dedup 0 (3.7s)
+sent 48,334,848  acked 48,334,848  errors 0  36001 events/s
+06:45:14 INFO batch 255 committed: in 168,960, accepted 168,960, quarantined 0, dedup 0 (4.2s)
+sent 48,515,072  acked 48,515,072  errors 0  36001 events/s
+sent 48,695,296  acked 48,695,296  errors 0  36001 events/s
+06:45:20 INFO batch 256 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:45:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5401 milliseconds
+06:45:24 INFO batch 257 committed: in 194,560, accepted 194,560, quarantined 0, dedup 0 (4.1s)
+sent 48,875,520  acked 48,875,520  errors 0  36001 events/s
+sent 49,055,744  acked 49,055,744  errors 0  36001 events/s
+06:45:30 INFO batch 258 committed: in 165,888, accepted 165,888, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:45:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5156 milliseconds
+sent 49,235,968  acked 49,233,920  errors 0  36000 events/s
+06:45:35 INFO batch 259 committed: in 185,344, accepted 185,344, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:45:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5248 milliseconds
+06:45:39 INFO batch 260 committed: in 188,687, accepted 188,687, quarantined 0, dedup 0 (4.1s)
+sent 49,417,216  acked 49,417,216  errors 0  36001 events/s
+06:45:44 INFO batch 261 committed: in 165,617, accepted 165,617, quarantined 0, dedup 0 (4.5s)
+sent 49,597,440  acked 49,597,440  errors 0  36001 events/s
+06:45:49 INFO batch 262 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.2s)
+sent 49,777,664  acked 49,777,664  errors 0  36001 events/s
+06:45:54 INFO batch 263 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.1s)
+sent 49,957,888  acked 49,957,888  errors 0  36001 events/s
+sent 50,138,112  acked 50,138,112  errors 0  36001 events/s
+06:46:00 INFO batch 264 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.9s)
+26/11/30 06:46:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5082 milliseconds
+sent 50,318,336  acked 50,318,336  errors 0  36001 events/s
+06:46:05 INFO batch 265 committed: in 182,272, accepted 182,272, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:46:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5365 milliseconds
+sent 50,498,560  acked 50,498,560  errors 0  36001 events/s
+06:46:10 INFO batch 266 committed: in 193,536, accepted 193,536, quarantined 0, dedup 0 (4.5s)
+sent 50,678,784  acked 50,678,784  errors 0  36001 events/s
+06:46:15 INFO batch 267 committed: in 168,960, accepted 168,960, quarantined 0, dedup 0 (5.4s)
+26/11/30 06:46:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5568 milliseconds
+sent 50,859,008  acked 50,859,008  errors 0  36001 events/s
+06:46:21 INFO batch 268 committed: in 199,680, accepted 199,680, quarantined 0, dedup 0 (5.4s)
+26/11/30 06:46:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5521 milliseconds
+sent 51,039,232  acked 51,039,232  errors 0  36000 events/s
+06:46:25 INFO batch 269 committed: in 198,656, accepted 198,656, quarantined 0, dedup 0 (4.7s)
+sent 51,219,456  acked 51,219,456  errors 0  36001 events/s
+06:46:30 INFO batch 270 committed: in 174,080, accepted 174,080, quarantined 0, dedup 0 (4.6s)
+sent 51,399,680  acked 51,399,680  errors 0  36001 events/s
+06:46:35 INFO batch 271 committed: in 172,032, accepted 172,032, quarantined 0, dedup 0 (4.8s)
+sent 51,579,904  acked 51,579,904  errors 0  36001 events/s
+06:46:40 INFO batch 272 committed: in 176,128, accepted 176,128, quarantined 0, dedup 0 (4.5s)
+sent 51,760,128  acked 51,760,128  errors 0  36001 events/s
+06:46:45 INFO batch 273 committed: in 167,936, accepted 167,936, quarantined 0, dedup 0 (4.7s)
+sent 51,940,352  acked 51,940,352  errors 0  36001 events/s
+06:46:50 INFO batch 274 committed: in 174,080, accepted 174,080, quarantined 0, dedup 0 (4.8s)
+06:46:54 INFO batch 275 committed: in 176,128, accepted 176,128, quarantined 0, dedup 0 (3.9s)
+sent 52,120,576  acked 52,120,576  errors 0  36001 events/s
+sent 52,300,800  acked 52,300,800  errors 0  36001 events/s
+06:47:00 INFO batch 276 committed: in 176,128, accepted 176,128, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:47:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5151 milliseconds
+sent 52,481,024  acked 52,481,024  errors 0  36001 events/s
+06:47:05 INFO batch 277 committed: in 185,344, accepted 185,344, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:47:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5244 milliseconds
+sent 52,661,248  acked 52,660,224  errors 0  36000 events/s
+06:47:11 INFO batch 278 committed: in 188,416, accepted 188,416, quarantined 0, dedup 0 (5.5s)
+26/11/30 06:47:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5685 milliseconds
+sent 52,842,496  acked 52,841,472  errors 0  36001 events/s
+06:47:16 INFO batch 279 committed: in 204,800, accepted 204,800, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:47:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5275 milliseconds
+sent 53,022,720  acked 53,022,720  errors 0  36001 events/s
+06:47:21 INFO batch 280 committed: in 190,464, accepted 190,464, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:47:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5202 milliseconds
+sent 53,202,944  acked 53,202,944  errors 0  36001 events/s
+06:47:25 INFO batch 281 committed: in 187,392, accepted 187,392, quarantined 0, dedup 0 (3.8s)
+sent 53,383,168  acked 53,383,168  errors 0  36001 events/s
+06:47:30 INFO batch 282 committed: in 142,336, accepted 142,336, quarantined 0, dedup 0 (4.5s)
+sent 53,563,392  acked 53,563,392  errors 0  36001 events/s
+06:47:35 INFO batch 283 committed: in 169,984, accepted 169,984, quarantined 0, dedup 0 (5.5s)
+26/11/30 06:47:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5814 milliseconds
+sent 53,743,616  acked 53,743,616  errors 0  36001 events/s
+06:47:40 INFO batch 284 committed: in 208,896, accepted 208,896, quarantined 0, dedup 0 (4.2s)
+sent 53,923,840  acked 53,923,840  errors 0  36000 events/s
+06:47:45 INFO batch 285 committed: in 155,648, accepted 155,648, quarantined 0, dedup 0 (4.8s)
+26/11/30 06:47:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5025 milliseconds
+06:47:49 INFO batch 286 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.6s)
+sent 54,104,064  acked 54,104,064  errors 0  36001 events/s
+06:47:54 INFO batch 287 committed: in 165,888, accepted 165,888, quarantined 0, dedup 0 (4.6s)
+sent 54,284,288  acked 54,284,288  errors 0  36001 events/s
+06:47:59 INFO batch 288 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.3s)
+sent 54,464,512  acked 54,464,512  errors 0  36001 events/s
+06:48:03 INFO batch 289 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (3.6s)
+sent 54,644,736  acked 54,644,736  errors 0  36001 events/s
+06:48:09 INFO batch 290 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.5s)
+sent 54,824,960  acked 54,824,960  errors 0  36000 events/s
+sent 55,005,184  acked 55,005,184  errors 0  36000 events/s
+06:48:15 INFO batch 291 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:48:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5454 milliseconds
+06:48:20 INFO batch 292 committed: in 195,584, accepted 195,584, quarantined 0, dedup 0 (4.5s)
+sent 55,186,432  acked 55,186,432  errors 0  36001 events/s
+06:48:24 INFO batch 293 committed: in 166,912, accepted 166,912, quarantined 0, dedup 0 (3.9s)
+sent 55,366,656  acked 55,366,656  errors 0  36000 events/s
+06:48:29 INFO batch 294 committed: in 177,731, accepted 177,731, quarantined 0, dedup 0 (4.8s)
+26/11/30 06:48:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5020 milliseconds
+sent 55,546,880  acked 55,546,880  errors 0  36001 events/s
+06:48:34 INFO batch 295 committed: in 179,645, accepted 179,645, quarantined 0, dedup 0 (4.6s)
+sent 55,727,104  acked 55,727,104  errors 0  36001 events/s
+06:48:39 INFO batch 296 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.3s)
+sent 55,907,328  acked 55,907,328  errors 0  36001 events/s
+sent 56,087,552  acked 56,087,552  errors 0  36000 events/s
+06:48:45 INFO batch 297 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:48:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5180 milliseconds
+06:48:50 INFO batch 298 committed: in 186,368, accepted 186,368, quarantined 0, dedup 0 (4.8s)
+sent 56,267,776  acked 56,267,776  errors 0  36001 events/s
+06:48:54 INFO batch 299 committed: in 177,152, accepted 177,152, quarantined 0, dedup 0 (4.5s)
+sent 56,448,000  acked 56,448,000  errors 0  36001 events/s
+sent 56,628,224  acked 56,628,224  errors 0  36001 events/s
+06:49:00 INFO batch 300 committed: in 177,152, accepted 177,152, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:49:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5471 milliseconds
+sent 56,808,448  acked 56,808,448  errors 0  36001 events/s
+06:49:06 INFO batch 301 committed: in 196,608, accepted 196,608, quarantined 0, dedup 0 (5.9s)
+26/11/30 06:49:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5996 milliseconds
+sent 56,988,672  acked 56,988,672  errors 0  36000 events/s
+06:49:11 INFO batch 302 committed: in 216,064, accepted 216,064, quarantined 0, dedup 0 (5.3s)
+26/11/30 06:49:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5451 milliseconds
+sent 57,168,896  acked 57,167,872  errors 0  36000 events/s
+06:49:16 INFO batch 303 committed: in 196,608, accepted 196,608, quarantined 0, dedup 0 (4.7s)
+sent 57,350,144  acked 57,350,144  errors 0  36001 events/s
+06:49:21 INFO batch 304 committed: in 173,056, accepted 173,056, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:49:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5093 milliseconds
+sent 57,530,368  acked 57,530,368  errors 0  36000 events/s
+06:49:26 INFO batch 305 committed: in 183,296, accepted 183,296, quarantined 0, dedup 0 (4.1s)
+sent 57,710,592  acked 57,709,568  errors 0  36000 events/s
+06:49:30 INFO batch 306 committed: in 154,624, accepted 154,624, quarantined 0, dedup 0 (4.2s)
+sent 57,891,840  acked 57,891,840  errors 0  36000 events/s
+06:49:35 INFO batch 307 committed: in 160,768, accepted 160,768, quarantined 0, dedup 0 (4.6s)
+06:49:40 INFO batch 308 committed: in 174,080, accepted 174,080, quarantined 0, dedup 0 (4.5s)
+sent 58,072,064  acked 58,072,064  errors 0  36000 events/s
+06:49:44 INFO batch 309 committed: in 166,912, accepted 166,912, quarantined 0, dedup 0 (4.5s)
+sent 58,252,288  acked 58,252,288  errors 0  36001 events/s
+06:49:49 INFO batch 310 committed: in 177,152, accepted 177,152, quarantined 0, dedup 0 (4.1s)
+sent 58,432,512  acked 58,432,512  errors 0  36000 events/s
+06:49:54 INFO batch 311 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.1s)
+sent 58,612,736  acked 58,612,736  errors 0  36000 events/s
+06:49:59 INFO batch 312 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.5s)
+sent 58,792,960  acked 58,792,960  errors 0  36000 events/s
+06:50:04 INFO batch 313 committed: in 180,059, accepted 180,059, quarantined 0, dedup 0 (4.8s)
+sent 58,973,184  acked 58,973,184  errors 0  36000 events/s
+06:50:09 INFO batch 314 committed: in 180,389, accepted 180,389, quarantined 0, dedup 0 (4.3s)
+sent 59,153,408  acked 59,153,408  errors 0  36001 events/s
+sent 59,333,632  acked 59,333,632  errors 0  36000 events/s
+06:50:15 INFO batch 315 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:50:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5406 milliseconds
+sent 59,513,856  acked 59,513,856  errors 0  36001 events/s
+06:50:20 INFO batch 316 committed: in 194,560, accepted 194,560, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:50:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5374 milliseconds
+06:50:25 INFO batch 317 committed: in 193,536, accepted 193,536, quarantined 0, dedup 0 (4.3s)
+sent 59,694,080  acked 59,694,080  errors 0  36001 events/s
+06:50:29 INFO batch 318 committed: in 161,792, accepted 161,792, quarantined 0, dedup 0 (4.5s)
+sent 59,874,304  acked 59,874,304  errors 0  36001 events/s
+06:50:33 INFO batch 319 committed: in 171,008, accepted 171,008, quarantined 0, dedup 0 (3.8s)
+sent 60,054,528  acked 60,054,528  errors 0  36000 events/s
+06:50:39 INFO batch 320 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.8s)
+sent 60,234,752  acked 60,233,950  errors 0  36000 events/s
+06:50:45 INFO batch 321 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.2s)
+26/11/30 06:50:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5273 milliseconds
+sent 60,416,000  acked 60,416,000  errors 0  36000 events/s
+sent 60,596,224  acked 60,596,224  errors 0  36001 events/s
+06:50:50 INFO batch 322 committed: in 189,440, accepted 189,440, quarantined 0, dedup 0 (5.4s)
+26/11/30 06:50:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5538 milliseconds
+sent 60,776,448  acked 60,776,448  errors 0  36001 events/s
+06:50:55 INFO batch 323 committed: in 199,680, accepted 199,680, quarantined 0, dedup 0 (4.7s)
+sent 60,956,672  acked 60,956,672  errors 0  36000 events/s
+06:51:00 INFO batch 324 committed: in 173,056, accepted 173,056, quarantined 0, dedup 0 (4.7s)
+sent 61,137,920  acked 61,137,920  errors 0  36001 events/s
+06:51:06 INFO batch 325 committed: in 173,056, accepted 173,056, quarantined 0, dedup 0 (5.6s)
+26/11/30 06:51:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5723 milliseconds
+sent 61,318,144  acked 61,318,144  errors 0  36000 events/s
+06:51:10 INFO batch 326 committed: in 205,824, accepted 205,824, quarantined 0, dedup 0 (4.6s)
+sent 61,498,368  acked 61,498,368  errors 0  36000 events/s
+06:51:15 INFO batch 327 committed: in 172,032, accepted 172,032, quarantined 0, dedup 0 (4.6s)
+sent 61,678,592  acked 61,678,592  errors 0  36000 events/s
+06:51:20 INFO batch 328 committed: in 172,032, accepted 172,032, quarantined 0, dedup 0 (4.7s)
+06:51:25 INFO batch 329 committed: in 175,104, accepted 175,104, quarantined 0, dedup 0 (4.3s)
+sent 61,858,816  acked 61,858,816  errors 0  36000 events/s
+06:51:29 INFO batch 330 committed: in 161,792, accepted 161,792, quarantined 0, dedup 0 (4.3s)
+sent 62,039,040  acked 62,039,040  errors 0  36000 events/s
+06:51:34 INFO batch 331 committed: in 178,176, accepted 178,176, quarantined 0, dedup 0 (4.1s)
+sent 62,219,264  acked 62,218,240  errors 0  36000 events/s
+06:51:39 INFO batch 332 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.1s)
+sent 62,400,512  acked 62,399,488  errors 0  36000 events/s
+06:51:44 INFO batch 333 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.0s)
+sent 62,580,736  acked 62,580,736  errors 0  36001 events/s
+06:51:49 INFO batch 334 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (4.7s)
+sent 62,760,960  acked 62,760,960  errors 0  36000 events/s
+06:51:54 INFO batch 335 committed: in 179,200, accepted 179,200, quarantined 0, dedup 0 (4.2s)
+sent 62,941,184  acked 62,940,160  errors 0  36000 events/s
+sent 63,121,408  acked 63,121,408  errors 0  36000 events/s
+06:52:00 INFO batch 336 committed: in 180,224, accepted 180,224, quarantined 0, dedup 0 (5.5s)
+26/11/30 06:52:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5650 milliseconds
+sent 63,301,632  acked 63,301,632  errors 0  36000 events/s
+06:52:06 INFO batch 337 committed: in 203,776, accepted 203,776, quarantined 0, dedup 0 (5.5s)
+26/11/30 06:52:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5627 milliseconds
+sent 63,481,856  acked 63,481,856  errors 0  36000 events/s
+06:52:15 INFO batch 338 committed: in 202,752, accepted 202,752, quarantined 0, dedup 0 (9.1s)
+sent 63,662,080  acked 63,662,080  errors 0  36000 events/s
+26/11/30 06:52:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 9332 milliseconds
+sent 63,842,304  acked 63,842,304  errors 0  36000 events/s
+sent 64,022,528  acked 64,021,504  errors 0  36000 events/s
+06:52:26 INFO batch 339 committed: in 335,872, accepted 335,872, quarantined 0, dedup 0 (10.5s)
+26/11/30 06:52:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 10731 milliseconds
+sent 64,204,800  acked 64,203,776  errors 0  36000 events/s
+sent 64,385,024  acked 64,385,024  errors 0  36000 events/s
+06:52:38 INFO batch 340 committed: in 386,048, accepted 386,048, quarantined 0, dedup 0 (12.3s)
+26/11/30 06:52:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 12585 milliseconds
+sent 64,565,248  acked 64,565,248  errors 0  36000 events/s
+sent 64,745,472  acked 64,745,472  errors 0  36000 events/s
+06:52:47 INFO batch 341 committed: in 453,632, accepted 453,632, quarantined 0, dedup 0 (8.5s)
+26/11/30 06:52:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 8914 milliseconds
+sent 64,925,696  acked 64,925,696  errors 0  36000 events/s
+06:52:53 INFO batch 342 committed: in 321,214, accepted 321,214, quarantined 0, dedup 0 (5.8s)
+26/11/30 06:52:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5964 milliseconds
+sent 65,105,920  acked 65,105,920  errors 0  36000 events/s
+06:52:58 INFO batch 343 committed: in 214,338, accepted 214,338, quarantined 0, dedup 0 (5.1s)
+26/11/30 06:52:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5220 milliseconds
+sent 65,286,144  acked 65,286,144  errors 0  36000 events/s
+06:53:04 INFO batch 344 committed: in 188,416, accepted 188,416, quarantined 0, dedup 0 (5.0s)
+26/11/30 06:53:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 5139 milliseconds
+sent 65,466,368  acked 65,466,368  errors 0  36000 events/s
+{
+  "parquet": "data/raw/olx/events_head65502201.parquet",
+  "dataset_version": "fe33661113ee6314",
+  "replay_run_id": "sustained_30min-rate36000-r0-1796041359",
+  "start_row": 0,
+  "last_offsets": {
+  "0": 5468238,
+  "1": 5429698,
+  "10": 5448089,
+  "11": 5446652,
+  "2": 5509765,
+  "3": 5453239,
+  "4": 5459183,
+  "5": 5475500,
+  "6": 5441889,
+  "7": 5491499,
+  "8": 5470050,
+  "9": 5408387
+},
+  "first_offsets": {
+  "0": 0,
+  "1": 0,
+  "10": 0,
+  "11": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0
+},
+  "topic": "job-events",
+  "partitions": 12,
+  "dry_run": false,
+  "acks": "all",
+  "idempotence": true,
+  "compression": "lz4",
+  "linger_ms": 10,
+  "batch_size": 262144,
+  "rate_limit": 36000,
+  "sent": 65502201,
+  "acked": 65502201,
+  "errors": 0,
+  "first_error": null,
+  "interrupted": false,
+  "seconds": 1819.521,
+  "send_loop_seconds": 1819.514,
+  "events_per_sec": 36000,
+  "mb_per_sec": 8.3,
+  "payload_bytes": 15098163455,
+  "min_event_ts": 1581465600,
+  "max_event_ts": 1582675199,
+  "producer_metrics": {
+  "request-latency-avg": 18.96970816401921,
+  "record-retry-total": 0.0,
+  "compression-rate-avg": 0.17686754741228808,
+  "records-per-request-avg": 1041.7175994108984,
+  "request-latency-max": 804.0,
+  "batch-size-avg": 3665.467798486806,
+  "record-send-rate": 36000.368998994796
+},
+  "java": "17.0.21.1",
+  "cpus": 8
+}
+06:53:08 INFO batch 345 committed: in 184,320, accepted 184,320, quarantined 0, dedup 0 (4.2s)
+06:53:11 INFO batch 346 committed: in 88,057, accepted 88,057, quarantined 0, dedup 0 (3.4s)
+26/11/30 06:53:23 WARN DAGScheduler: Failed to cancel job group 720bc867-c484-43e9-933d-2b470d3e205c. Cannot find active jobs for it.
+26/11/30 06:53:23 WARN DAGScheduler: Failed to cancel job group 720bc867-c484-43e9-933d-2b470d3e205c. Cannot find active jobs for it.
+06:54:12 INFO stream sustained_30min-rate36000-r0-1796041359: complete, 65,502,201 accepted, lag {'p50': 6865, 'p95': 12478, 'p99': 18407, 'max': 22757, 'min': 1855, 'mean': 7273.1}
+== 3/5 stream vs batch windows, Kafka -> S3 completeness
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 06:54:14 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/30 06:54:14 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-a14968e1-1a2c-4e3a-8dab-d4f720772444;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 135ms :: artifacts dl 4ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-a14968e1-1a2c-4e3a-8dab-d4f720772444
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/11/30 06:54:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+06:54:19 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/30 06:54:22 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+06:55:07 INFO job_popularity: {'matched': 17284050, 'stream_only': 0, 'open_at_end': 0, 'missing_closed': 0, 'events_in_open_windows': 0, 'batch_or_stream_windows': 17284050, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'duplicate_window_keys': 0}
+06:55:49 INFO user_activity: {'matched': 16874174, 'stream_only': 0, 'open_at_end': 0, 'missing_closed': 0, 'events_in_open_windows': 0, 'batch_or_stream_windows': 16874174, 'events_max_abs_diff': 0, 'events_null_mismatches': 0, 'contacts_max_abs_diff': 0, 'contacts_null_mismatches': 0, 'last_ts_max_abs_diff': 0, 'last_ts_null_mismatches': 0, 'duplicate_window_keys': 0}
+07:30:21 INFO stream parity: PASS
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 07:30:24 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/30 07:30:24 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-e518038a-9eaf-484f-98ac-7c007f92921a;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 138ms :: artifacts dl 5ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-e518038a-9eaf-484f-98ac-7c007f92921a
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/5ms)
+26/11/30 07:30:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+07:30:28 INFO spark 4.0.1, master=local[*], packages=['org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/30 07:31:30 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+08:00:24 INFO reconcile sustained_30min-rate36000-r0-1796041359: PASS
+{
+ "run_id": "sustained_30min-rate36000-r0-1796041359",
+ "source_events": 65502201,
+ "canonical_events": 65502201,
+ "missing_event_ids": 0,
+ "unexpected_event_ids": 0,
+ "duplicate_event_ids": 0,
+ "duplicate_rows": 0,
+ "duplicate_source_ids": 0,
+ "payload_mismatches": 0,
+ "batches": 346,
+ "accounting_errors": [],
+ "foreign_manifests": [],
+ "quarantined": 0,
+ "deduplicated": 0,
+ "offsets": {
+  "in_batch_holes": [],
+  "gaps_between_batches": [],
+  "overlaps": [],
+  "uncovered_expected": {},
+  "ok": true
+ },
+ "pass": true,
+ "windows": {
+  "skipped": "65,502,201 rows > pandas_limit; run on a high-RAM machine",
+  "pass": null
+ },
+ "pass_events": true
+}
+== 5/5 report
+| Metric | Result |
+|---|---|
+| Producer throughput (Java, max rate) | not run |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **6,865 ms / 12,478 ms** (p99 18,407 ms) at a 36,000 events/s replay, trigger 5 seconds, 65,502,201 events in 346 micro-batches |
+| Spark batch vs pandas, same features + data | **Spark 78.3 s vs pandas 47.8 s** (0.61x; 46,441,920 user-job pairs, Spark local[*] on 8 cores) |
+| Feature parity, Spark vs pandas `AsOf` | **max diff 0** over job_pop_all, job_pop_7d, user_n_apps, user_last (2,570,548 users, 176,644 jobs, cutoff 2020-02-23 00:00:00); PASS |
+| Stream vs batch windows (1 h) | max diff 0; 17,284,050 job windows + 16,874,174 user windows matched; 0 closed windows missing; PASS |
+| Kafka -> S3 completeness | not run rows landed / 65,502,201 produced, ? duplicates |

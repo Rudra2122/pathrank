@@ -24,3 +24,15 @@ benchmarks/results/**/lake/jp_partial/
 benchmarks/results/**/lake/up_partial/
 benchmarks/results/**/lake/features/
 *.crc
+labeling/.answer_key_hard_do_not_open.json
+dashboard/node_modules/
+dashboard/dist/
+.DS_Store
+*.zip
+*.patch
+kaggle.json
+.env
+labeling/labels_*.csv
+benchmarks/results/**/*.parquet
+benchmarks/results/**/kafka/
+*.jsonl

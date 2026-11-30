@@ -1,0 +1,160 @@
+14:44:48 INFO created bucket pathrank at http://localhost:9000
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/28 14:44:48 WARN Utils: Your hostname, Rudras-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 172.21.19.36 instead (on interface en0)
+26/11/28 14:44:48 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/rudrabrahmbhatt/Downloads/pathrank/pathrank-master/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/rudrabrahmbhatt/.ivy2.5.2/cache
+The jars for the packages stored in: /Users/rudrabrahmbhatt/.ivy2.5.2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-e2934e1a-9109-4e36-8375-44d76633d91f;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 in central
+	found org.apache.kafka#kafka-clients;3.9.1 in central
+	found org.lz4#lz4-java;1.8.0 in local-m2-cache
+	found org.xerial.snappy#snappy-java;1.1.10.7 in central
+	found org.slf4j#slf4j-api;2.0.16 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.4.1 in local-m2-cache
+	found org.apache.hadoop#hadoop-client-api;3.4.1 in local-m2-cache
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+	found org.apache.commons#commons-pool2;2.12.0 in central
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 185ms :: artifacts dl 5ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	org.apache.commons#commons-pool2;2.12.0 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.4.1 from local-m2-cache in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.4.1 from local-m2-cache in [default]
+	org.apache.kafka#kafka-clients;3.9.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.0.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from local-m2-cache in [default]
+	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.16 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.7 from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-e2934e1a-9109-4e36-8375-44d76633d91f
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/3ms)
+26/11/28 14:44:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+14:44:52 INFO spark 4.0.1, master=local[*], packages=['org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1', 'org.apache.hadoop:hadoop-aws:3.4.1'], sink=s3
+26/11/28 14:44:53 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/28 14:44:54 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 14:44:54 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/28 14:44:54 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+14:44:54 INFO streaming run chaos-broker_crash-1795898687 started (kafka, mode=benchmark)
+26/11/28 14:45:00 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to features/job_popularity_1h/run_id=chaos-broker_crash-1795898687/part-00000-86c6488b-b64d-4d09-a07d-4b8f0f7e6637-c000.snappy.parquet. This is Unsupported
+26/11/28 14:45:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 6734 milliseconds
+26/11/28 14:45:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 7507 milliseconds
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node -2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Bootstrap broker localhost:9094 (id: -2 rack: null) disconnected
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-36, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node -2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-36, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Bootstrap broker localhost:9094 (id: -2 rack: null) disconnected
+26/11/28 14:45:14 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:15 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:16 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:17 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:18 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+14:45:18 INFO batch 1 committed: in 68,271, accepted 68,271, quarantined 0, dedup 0 (20.7s)
+26/11/28 14:45:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 21310 milliseconds
+26/11/28 14:45:18 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:18 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:18 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:19 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:19 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:20 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:20 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:21 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:21 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:21 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:22 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-35, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:29 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor-34, groupId=spark-kafka-source-147c14e4-7729-444a-9e57-8a84d77a7e53--1381692081-executor] Bootstrap broker localhost:9094 (id: -2 rack: null) disconnected
+26/11/28 14:45:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 31052 milliseconds
+26/11/28 14:45:33 WARN NetworkClient: [Consumer clientId=consumer-spark-kafka-source-9fecde25-00be-40c8-99ec-b5c0817a5c59--1567692033-executor-20, groupId=spark-kafka-source-9fecde25-00be-40c8-99ec-b5c0817a5c59--1567692033-executor] Connection to node 2 (localhost/127.0.0.1:9094) could not be established. Node may not be available.
+26/11/28 14:45:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 50789 milliseconds
+26/11/28 14:46:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 56938 milliseconds
+26/11/28 14:47:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 91268 milliseconds
+26/11/28 14:47:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 55962 milliseconds
+14:47:28 INFO batch 2 committed: in 1,089,707, accepted 1,089,707, quarantined 0, dedup 0 (98.3s)
+26/11/28 14:47:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 130403 milliseconds
+14:47:45 INFO batch 3 committed: in 842,022, accepted 842,022, quarantined 0, dedup 0 (16.2s)
+26/11/28 14:47:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000} milliseconds, but spent 16555 milliseconds
+26/11/28 14:47:56 WARN DAGScheduler: Failed to cancel job group aadcfa51-04e7-4dab-a791-eb0f737aa3d2. Cannot find active jobs for it.
+26/11/28 14:47:56 WARN DAGScheduler: Failed to cancel job group aadcfa51-04e7-4dab-a791-eb0f737aa3d2. Cannot find active jobs for it.
+26/11/28 14:47:56 WARN DAGScheduler: Failed to cancel job group b90764e1-941b-4bcc-a79c-caa7c2eea958. Cannot find active jobs for it.
+26/11/28 14:47:56 WARN DAGScheduler: Failed to cancel job group b90764e1-941b-4bcc-a79c-caa7c2eea958. Cannot find active jobs for it.
+26/11/28 14:47:56 WARN DAGScheduler: Failed to cancel job group 5c317213-38f5-4142-910a-2ebabb7fb7a9. Cannot find active jobs for it.
+26/11/28 14:47:56 WARN DAGScheduler: Failed to cancel job group 5c317213-38f5-4142-910a-2ebabb7fb7a9. Cannot find active jobs for it.
+26/11/28 14:47:57 WARN NettyRpcEnv: Ignored failure: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@2477c052[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@4fe187b2[Wrapped task = org.apache.spark.rpc.netty.NettyRpcEnv$$anon$1@1a2fee9d]] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@2c6ac3bc[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+26/11/28 14:47:57 WARN NettyRpcEnv: Ignored failure: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@4f5ed0ab[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@5f00a9c[Wrapped task = org.apache.spark.rpc.netty.NettyRpcEnv$$anon$1@35fad192]] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@2c6ac3bc[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+26/11/28 14:47:57 WARN StateStore: Error managing HDFSStateStoreProvider[id = (op=0,part=0),dir = s3a://pathrank/_checkpoints/chaos-broker_crash-1795898687/job_popularity/state/0/0], unloading state store provider
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:53)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:342)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+	at org.apache.spark.util.RpcUtils$.makeDriverRef(RpcUtils.scala:36)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreCoordinatorRef$.forExecutor(StateStoreCoordinator.scala:84)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.coordinatorRef(StateStore.scala:1067)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.verifyIfStoreInstanceActive(StateStore.scala:1049)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$doMaintenance$3(StateStore.scala:981)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.rpc.RpcEnvStoppedException: RpcEnv already stopped.
+	at org.apache.spark.rpc.netty.Dispatcher.postMessage(Dispatcher.scala:179)
+	at org.apache.spark.rpc.netty.Dispatcher.postLocalMessage(Dispatcher.scala:146)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.askAbortable(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.NettyRpcEndpointRef.askAbortable(NettyRpcEnv.scala:561)
+	at org.apache.spark.rpc.netty.NettyRpcEndpointRef.ask(NettyRpcEnv.scala:565)
+	at org.apache.spark.rpc.RpcEndpointRef.ask(RpcEndpointRef.scala:72)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.asyncSetupEndpointRefByURI(NettyRpcEnv.scala:147)
+	... 10 more
+26/11/28 14:47:57 WARN StateStore: Error managing HDFSStateStoreProvider[id = (op=0,part=7),dir = s3a://pathrank/_checkpoints/chaos-broker_crash-1795898687/user_activity/state/0/7], unloading state store provider
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:53)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:342)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+	at org.apache.spark.util.RpcUtils$.makeDriverRef(RpcUtils.scala:36)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreCoordinatorRef$.forExecutor(StateStoreCoordinator.scala:84)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.coordinatorRef(StateStore.scala:1067)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.verifyIfStoreInstanceActive(StateStore.scala:1049)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$doMaintenance$3(StateStore.scala:981)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.rpc.RpcEnvStoppedException: RpcEnv already stopped.
+	at org.apache.spark.rpc.netty.Dispatcher.postMessage(Dispatcher.scala:179)
+	at org.apache.spark.rpc.netty.Dispatcher.postLocalMessage(Dispatcher.scala:146)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.askAbortable(NettyRpcEnv.scala:245)
+	at org.apache.spark.rpc.netty.NettyRpcEndpointRef.askAbortable(NettyRpcEnv.scala:561)
+	at org.apache.spark.rpc.netty.NettyRpcEndpointRef.ask(NettyRpcEnv.scala:565)
+	at org.apache.spark.rpc.RpcEndpointRef.ask(RpcEndpointRef.scala:72)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.asyncSetupEndpointRefByURI(NettyRpcEnv.scala:147)
+	... 10 more
+14:47:58 INFO stream chaos-broker_crash-1795898687: complete, 2,000,000 accepted, lag {'p50': 135084, 'p95': 148665, 'p99': 150756, 'max': 151622, 'min': 20963, 'mean': 129379.7}

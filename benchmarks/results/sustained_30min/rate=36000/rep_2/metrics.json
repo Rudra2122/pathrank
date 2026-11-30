@@ -1,0 +1,16 @@
+{
+ "rc": 2,
+ "wall_s": 49.46624750003684,
+ "cpu_s": 25.561792966,
+ "peak_rss_bytes": 416153600,
+ "status": null,
+ "accepted": null,
+ "p50_ms": null,
+ "p95_ms": null,
+ "p99_ms": null,
+ "producer_eps": null,
+ "sink_eps": null,
+ "events_per_bench_wall_s": 0.0,
+ "reconciled": null,
+ "stage_share": null
+}

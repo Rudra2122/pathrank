@@ -267,3 +267,52 @@ def test_readiness_and_notify_fail_closed_when_redis_is_down(monkeypatch):
         assert A._state["idem"].begin("1:abcdefgh1")[0] == "new"           # key released, retry allowed
     finally:
         A._state.clear()
+
+
+def test_nvidia_nim_backend_uses_openai_compatible_client_without_json_mode(monkeypatch):
+    """No network: a fake OpenAI-compatible client. NIM models aren't assumed to support JSON mode."""
+    from pathrank.agent.llm import NvidiaNIMLLM, get_llm
+
+    class Msg:
+        def __init__(self, c): self.message = type("M", (), {"content": c})()
+
+    class Fake:
+        def __init__(self): self.calls = []; self.chat = self; self.completions = self
+        def create(self, **kw):
+            self.calls.append(kw)
+            c = '{"subject": "s", "body": "b", "job_ids": [1]}' if "Return JSON" in kw["messages"][0]["content"] \
+                else "p95 rose; most likely storage."
+            return type("R", (), {"choices": [Msg(c)], "usage": None})()
+    f = Fake()
+    llm = NvidiaNIMLLM("nvidia/some-model", client=f)
+    assert llm.draft({}, [{"job_id": 1}])["job_ids"] == [1]
+    assert "response_format" not in f.calls[0]
+    assert llm.rephrase("x", []) == "p95 rose; most likely storage."
+    monkeypatch.delenv("NVIDIA_MODEL", raising=False)
+    monkeypatch.setenv("NVIDIA_API_KEY", "test")
+    import pytest
+    with pytest.raises((RuntimeError, ImportError)):
+        get_llm("nvidia_nim", "m")                         # no model id: refuses instead of guessing one
+
+
+def test_investigator_eval_reports_real_llm_rejections():
+    from pathrank.agent.investigator.eval import run
+
+    class Liar:
+        name, model = "fake", "fake"
+        def rephrase(self, text, table): return text + " It went up 7777.7%."
+    r = run(out=None, real_llm=Liar())
+    assert r["real_llm"]["drafts"] > 0 and r["real_llm"]["drafts_used"] == 0
+    assert r["real_llm"]["drafts_rejected_by_number_checker"] == r["real_llm"]["drafts"]
+
+
+def test_hard_investigator_set_exports_without_labels(tmp_path):
+    import json
+    from pathrank.agent.investigator.labeling import export, score
+    n = export(tmp_path / "hard.json", None, hard=True)
+    assert n == 24
+    d = json.loads((tmp_path / "hard.json").read_text())
+    assert d["hard"] and all("label" not in r for r in d["incidents"])
+    (tmp_path / "labels_x.csv").write_text("incident_id,label\ninc-000,storage_slowdown\n")
+    r = score(tmp_path / "hard.json", [tmp_path / "labels_x.csv"], None)
+    assert r["labelers"]["labels_x"]["scored"] == 1

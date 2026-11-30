@@ -88,7 +88,10 @@ def feats_for(spec, f: dict, n: int, int_dtype=np.int64) -> dict[str, np.ndarray
 def torch_backend(model, spec, device: str, fp16: bool = False):
     import torch
 
-    tower = (model.user if spec is USER_INPUTS else model.item).to(device).eval()
+    import copy
+    # a COPY per backend: .to() moves a module in place, so building the CUDA backend used to move the
+    # CPU backend's tower too, and torch_cpu then failed with "index is on cpu ... cuda:0" (Colab T4 run)
+    tower = copy.deepcopy(model.user if spec is USER_INPUTS else model.item).to(device).eval()
 
     def run(x):
         t = {k: torch.from_numpy(v).to(device, non_blocking=True) for k, v in x.items()}

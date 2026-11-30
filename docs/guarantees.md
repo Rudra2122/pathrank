@@ -27,15 +27,18 @@ storage keeps what it acknowledged, and the checkpoint is not lost (see "Checkpo
 |---|---|---|
 | Write-once attempt directories + one manifest per micro-batch, created exclusively | A crash before the manifest exists leaves invisible garbage, never a half-visible batch | `test_crash_then_restart_is_exactly_once[before_write/during_write/before_commit]` |
 | Manifest exists on replay → offsets compared → skip | Crash after the commit but before Spark's checkpoint commit | `[after_commit]` |
-| `event_id` dedup within the batch and against committed bronze in `[min_ts - dedup_horizon_s, max_ts]` | Producer replays, duplicate publishes | `test_replayed_producer_run_is_deduplicated`, `test_malformed_duplicate_late_and_future_events` |
+| `event_id` dedup within the batch and against committed bronze rows with the batch's own event times (v2.1: exact for duplicates of any age; work bounded per batch) | Producer replays, duplicate publishes | `test_replayed_producer_run_is_deduplicated`, `test_malformed_duplicate_late_and_future_events` |
 | Manifest for a batch already exists with different offsets → `CommitConflict` | A deleted checkpoint, or a second writer using the same run_id | `test_lost_checkpoint_is_refused_then_new_run_dedups`, `test_conflicting_writer_is_detected` |
 | Per-batch accounting `input = accepted + quarantined + deduplicated` | No silent disappearance | `reconcile_events` → `accounting_errors` |
 | Offset continuity per partition, within and across batches, and coverage of acked offsets | Skipped offsets, a source that read less than was produced | `test_offset_report_detects_gaps_overlaps_holes_and_uncovered` |
 
 **Not guaranteed:**
 
-- Duplicates older than `dedup_horizon_s` (2 days of event time by default) are not caught at
-  ingest. Reconciliation finds them, and `recompute` rebuilds aggregates from deduplicated bronze.
+- A "duplicate" whose event time was changed (same `event_id`, different `ts`) is not caught at
+  ingest: v2.1 dedups on the event's own time, because a real duplicate carries its source row's
+  time. Reconciliation flags it (payload mismatch / duplicate id). `dedup_horizon_s` > 0 adds slack
+  for producers that re-stamp time. (v2.0 looked back 2 days instead: older duplicates were missed,
+  and on a time-ordered replay the look-back covered the whole run, so dedup cost grew with run length.)
 - On S3A, the exclusive create is check-then-write (`create(overwrite=false)`), not an atomic
   conditional PUT. Two writers racing on the same run and batch in the same millisecond could both
   succeed. Single-writer-per-run is the operating rule, and ADR-003 explains when to move to Delta

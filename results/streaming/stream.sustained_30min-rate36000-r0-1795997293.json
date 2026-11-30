@@ -1,0 +1,705 @@
+{
+ "source": "kafka",
+ "topic": "job-events",
+ "trigger": "5 seconds",
+ "window": "1 hour",
+ "watermark": "1 hour",
+ "max_offsets_per_trigger": 2000000,
+ "sink": "s3",
+ "mode": "benchmark",
+ "instrument": true,
+ "producer_rate": 36000,
+ "spark": "4.0.1",
+ "master": "local[*]",
+ "cores": 8,
+ "clock": "lag = driver wall clock when data files are durable - Kafka record timestamp (CreateTime, producer clock). Same host in the laptop runs; negative values counted.",
+ "topology": "three_queries",
+ "dedup_state": "reread",
+ "run_id": "sustained_30min-rate36000-r0-1795997293",
+ "batches": 35,
+ "foreign_manifests": [],
+ "counts": {
+  "accepted": 65502201,
+  "deduplicated": 0,
+  "input": 65502201,
+  "quarantined": 0
+ },
+ "events": 65502201,
+ "reject_reasons": {},
+ "committed_offsets": {
+  "0": [
+   0,
+   5468238
+  ],
+  "1": [
+   0,
+   5429698
+  ],
+  "10": [
+   0,
+   5448089
+  ],
+  "11": [
+   0,
+   5446652
+  ],
+  "2": [
+   0,
+   5509765
+  ],
+  "3": [
+   0,
+   5453239
+  ],
+  "4": [
+   0,
+   5459183
+  ],
+  "5": [
+   0,
+   5475500
+  ],
+  "6": [
+   0,
+   5441889
+  ],
+  "7": [
+   0,
+   5491499
+  ],
+  "8": [
+   0,
+   5470050
+  ],
+  "9": [
+   0,
+   5408387
+  ]
+ },
+ "lag_ms": {
+  "p50": 2643350,
+  "p95": 3025284,
+  "p99": 3065565,
+  "max": 3086180,
+  "min": 26011,
+  "mean": 2387436.1
+ },
+ "negative_lag_rows": 0,
+ "sink_window_s": 4204.53,
+ "accepted_per_s_in_sink_window": 15579,
+ "stage_ms_total": {
+  "dedup": 1899482,
+  "lag_hist": 352528,
+  "partials": 0,
+  "validate_stats": 1530356,
+  "write_bronze": 407563,
+  "write_quarantine": 4
+ },
+ "stage_share": {
+  "dedup": 0.453,
+  "lag_hist": 0.084,
+  "partials": 0.0,
+  "validate_stats": 0.365,
+  "write_bronze": 0.097,
+  "write_quarantine": 0.0
+ },
+ "per_batch": [
+  {
+   "batch_id": 1,
+   "accepted": 69632,
+   "deduplicated": 0,
+   "input": 69632,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 13707,
+    "lag_hist": 5059,
+    "partials": 0,
+    "validate_stats": 5506,
+    "write_bronze": 6558,
+    "write_quarantine": 0
+   },
+   "write_s": 25.78,
+   "commit_ms": 1795997341903
+  },
+  {
+   "batch_id": 2,
+   "accepted": 1138688,
+   "deduplicated": 0,
+   "input": 1138688,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 110692,
+    "lag_hist": 47054,
+    "partials": 0,
+    "validate_stats": 27519,
+    "write_bronze": 48545,
+    "write_quarantine": 0
+   },
+   "write_s": 186.771,
+   "commit_ms": 1795997576805
+  },
+  {
+   "batch_id": 3,
+   "accepted": 1999992,
+   "deduplicated": 0,
+   "input": 1999992,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 171444,
+    "lag_hist": 29086,
+    "partials": 0,
+    "validate_stats": 139053,
+    "write_bronze": 32424,
+    "write_quarantine": 0
+   },
+   "write_s": 342.939,
+   "commit_ms": 1795997949921
+  },
+  {
+   "batch_id": 4,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 144682,
+    "lag_hist": 25348,
+    "partials": 0,
+    "validate_stats": 30610,
+    "write_bronze": 27651,
+    "write_quarantine": 0
+   },
+   "write_s": 202.951,
+   "commit_ms": 1795998178907
+  },
+  {
+   "batch_id": 5,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 154555,
+    "lag_hist": 35086,
+    "partials": 0,
+    "validate_stats": 46317,
+    "write_bronze": 28246,
+    "write_quarantine": 0
+   },
+   "write_s": 229.126,
+   "commit_ms": 1795998444398
+  },
+  {
+   "batch_id": 6,
+   "accepted": 1999993,
+   "deduplicated": 0,
+   "input": 1999993,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 132573,
+    "lag_hist": 29638,
+    "partials": 0,
+    "validate_stats": 160931,
+    "write_bronze": 30754,
+    "write_quarantine": 0
+   },
+   "write_s": 324.267,
+   "commit_ms": 1795998799667
+  },
+  {
+   "batch_id": 7,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 186267,
+    "lag_hist": 26157,
+    "partials": 0,
+    "validate_stats": 165549,
+    "write_bronze": 36362,
+    "write_quarantine": 0
+   },
+   "write_s": 388.189,
+   "commit_ms": 1795999214741
+  },
+  {
+   "batch_id": 8,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 145142,
+    "lag_hist": 35939,
+    "partials": 0,
+    "validate_stats": 107008,
+    "write_bronze": 31048,
+    "write_quarantine": 0
+   },
+   "write_s": 283.207,
+   "commit_ms": 1795999534556
+  },
+  {
+   "batch_id": 9,
+   "accepted": 1999993,
+   "deduplicated": 0,
+   "input": 1999993,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 236952,
+    "lag_hist": 39529,
+    "partials": 0,
+    "validate_stats": 178248,
+    "write_bronze": 24988,
+    "write_quarantine": 0
+   },
+   "write_s": 440.2,
+   "commit_ms": 1796000014824
+  },
+  {
+   "batch_id": 10,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 133757,
+    "lag_hist": 28838,
+    "partials": 0,
+    "validate_stats": 92362,
+    "write_bronze": 29530,
+    "write_quarantine": 0
+   },
+   "write_s": 255.671,
+   "commit_ms": 1796000300585
+  },
+  {
+   "batch_id": 11,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 127642,
+    "lag_hist": 22492,
+    "partials": 0,
+    "validate_stats": 64304,
+    "write_bronze": 28845,
+    "write_quarantine": 4
+   },
+   "write_s": 220.813,
+   "commit_ms": 1796000544456
+  },
+  {
+   "batch_id": 12,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 141305,
+    "lag_hist": 23584,
+    "partials": 0,
+    "validate_stats": 98088,
+    "write_bronze": 34424,
+    "write_quarantine": 0
+   },
+   "write_s": 273.825,
+   "commit_ms": 1796000842816
+  },
+  {
+   "batch_id": 13,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 31661,
+    "lag_hist": 230,
+    "partials": 0,
+    "validate_stats": 103120,
+    "write_bronze": 3195,
+    "write_quarantine": 0
+   },
+   "write_s": 137.984,
+   "commit_ms": 1796000982008
+  },
+  {
+   "batch_id": 14,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8104,
+    "lag_hist": 204,
+    "partials": 0,
+    "validate_stats": 17252,
+    "write_bronze": 2346,
+    "write_quarantine": 0
+   },
+   "write_s": 27.707,
+   "commit_ms": 1796001010050
+  },
+  {
+   "batch_id": 15,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 9157,
+    "lag_hist": 249,
+    "partials": 0,
+    "validate_stats": 17636,
+    "write_bronze": 1911,
+    "write_quarantine": 0
+   },
+   "write_s": 28.709,
+   "commit_ms": 1796001039139
+  },
+  {
+   "batch_id": 16,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8768,
+    "lag_hist": 157,
+    "partials": 0,
+    "validate_stats": 14081,
+    "write_bronze": 2086,
+    "write_quarantine": 0
+   },
+   "write_s": 24.941,
+   "commit_ms": 1796001064368
+  },
+  {
+   "batch_id": 17,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 10002,
+    "lag_hist": 254,
+    "partials": 0,
+    "validate_stats": 17171,
+    "write_bronze": 1904,
+    "write_quarantine": 0
+   },
+   "write_s": 29.082,
+   "commit_ms": 1796001093827
+  },
+  {
+   "batch_id": 18,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8011,
+    "lag_hist": 177,
+    "partials": 0,
+    "validate_stats": 13151,
+    "write_bronze": 1770,
+    "write_quarantine": 0
+   },
+   "write_s": 22.937,
+   "commit_ms": 1796001117074
+  },
+  {
+   "batch_id": 19,
+   "accepted": 1999995,
+   "deduplicated": 0,
+   "input": 1999995,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8600,
+    "lag_hist": 318,
+    "partials": 0,
+    "validate_stats": 16663,
+    "write_bronze": 2390,
+    "write_quarantine": 0
+   },
+   "write_s": 27.659,
+   "commit_ms": 1796001145188
+  },
+  {
+   "batch_id": 20,
+   "accepted": 1999996,
+   "deduplicated": 0,
+   "input": 1999996,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7417,
+    "lag_hist": 151,
+    "partials": 0,
+    "validate_stats": 18891,
+    "write_bronze": 2270,
+    "write_quarantine": 0
+   },
+   "write_s": 28.584,
+   "commit_ms": 1796001174080
+  },
+  {
+   "batch_id": 21,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8063,
+    "lag_hist": 277,
+    "partials": 0,
+    "validate_stats": 16545,
+    "write_bronze": 2060,
+    "write_quarantine": 0
+   },
+   "write_s": 26.673,
+   "commit_ms": 1796001201158
+  },
+  {
+   "batch_id": 22,
+   "accepted": 1999995,
+   "deduplicated": 0,
+   "input": 1999995,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 6734,
+    "lag_hist": 140,
+    "partials": 0,
+    "validate_stats": 15269,
+    "write_bronze": 2513,
+    "write_quarantine": 0
+   },
+   "write_s": 24.522,
+   "commit_ms": 1796001225944
+  },
+  {
+   "batch_id": 23,
+   "accepted": 1999995,
+   "deduplicated": 0,
+   "input": 1999995,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8032,
+    "lag_hist": 158,
+    "partials": 0,
+    "validate_stats": 14609,
+    "write_bronze": 2241,
+    "write_quarantine": 0
+   },
+   "write_s": 24.887,
+   "commit_ms": 1796001251101
+  },
+  {
+   "batch_id": 24,
+   "accepted": 1999997,
+   "deduplicated": 0,
+   "input": 1999997,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7378,
+    "lag_hist": 308,
+    "partials": 0,
+    "validate_stats": 11257,
+    "write_bronze": 2430,
+    "write_quarantine": 0
+   },
+   "write_s": 21.07,
+   "commit_ms": 1796001272598
+  },
+  {
+   "batch_id": 25,
+   "accepted": 1999995,
+   "deduplicated": 0,
+   "input": 1999995,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8228,
+    "lag_hist": 161,
+    "partials": 0,
+    "validate_stats": 13039,
+    "write_bronze": 1960,
+    "write_quarantine": 0
+   },
+   "write_s": 23.231,
+   "commit_ms": 1796001296133
+  },
+  {
+   "batch_id": 26,
+   "accepted": 1999995,
+   "deduplicated": 0,
+   "input": 1999995,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7669,
+    "lag_hist": 150,
+    "partials": 0,
+    "validate_stats": 12417,
+    "write_bronze": 1778,
+    "write_quarantine": 0
+   },
+   "write_s": 21.869,
+   "commit_ms": 1796001318275
+  },
+  {
+   "batch_id": 27,
+   "accepted": 1999995,
+   "deduplicated": 0,
+   "input": 1999995,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7245,
+    "lag_hist": 150,
+    "partials": 0,
+    "validate_stats": 13406,
+    "write_bronze": 2190,
+    "write_quarantine": 0
+   },
+   "write_s": 22.846,
+   "commit_ms": 1796001341392
+  },
+  {
+   "batch_id": 28,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7994,
+    "lag_hist": 175,
+    "partials": 0,
+    "validate_stats": 13735,
+    "write_bronze": 1965,
+    "write_quarantine": 0
+   },
+   "write_s": 23.7,
+   "commit_ms": 1796001365407
+  },
+  {
+   "batch_id": 29,
+   "accepted": 1999997,
+   "deduplicated": 0,
+   "input": 1999997,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 8797,
+    "lag_hist": 210,
+    "partials": 0,
+    "validate_stats": 14868,
+    "write_bronze": 2243,
+    "write_quarantine": 0
+   },
+   "write_s": 25.912,
+   "commit_ms": 1796001391657
+  },
+  {
+   "batch_id": 30,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7715,
+    "lag_hist": 328,
+    "partials": 0,
+    "validate_stats": 15388,
+    "write_bronze": 1680,
+    "write_quarantine": 0
+   },
+   "write_s": 24.788,
+   "commit_ms": 1796001416920
+  },
+  {
+   "batch_id": 31,
+   "accepted": 1999995,
+   "deduplicated": 0,
+   "input": 1999995,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7163,
+    "lag_hist": 213,
+    "partials": 0,
+    "validate_stats": 13301,
+    "write_bronze": 1969,
+    "write_quarantine": 0
+   },
+   "write_s": 22.438,
+   "commit_ms": 1796001439789
+  },
+  {
+   "batch_id": 32,
+   "accepted": 1999993,
+   "deduplicated": 0,
+   "input": 1999993,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7895,
+    "lag_hist": 159,
+    "partials": 0,
+    "validate_stats": 12738,
+    "write_bronze": 1764,
+    "write_quarantine": 0
+   },
+   "write_s": 22.401,
+   "commit_ms": 1796001462485
+  },
+  {
+   "batch_id": 33,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 6536,
+    "lag_hist": 291,
+    "partials": 0,
+    "validate_stats": 13560,
+    "write_bronze": 2007,
+    "write_quarantine": 0
+   },
+   "write_s": 22.109,
+   "commit_ms": 1796001485113
+  },
+  {
+   "batch_id": 34,
+   "accepted": 1999994,
+   "deduplicated": 0,
+   "input": 1999994,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 7041,
+    "lag_hist": 151,
+    "partials": 0,
+    "validate_stats": 14111,
+    "write_bronze": 2099,
+    "write_quarantine": 0
+   },
+   "write_s": 23.259,
+   "commit_ms": 1796001508734
+  },
+  {
+   "batch_id": 35,
+   "accepted": 294063,
+   "deduplicated": 0,
+   "input": 294063,
+   "quarantined": 0,
+   "stage_ms": {
+    "dedup": 2554,
+    "lag_hist": 107,
+    "partials": 0,
+    "validate_stats": 2653,
+    "write_bronze": 1417,
+    "write_quarantine": 0
+   },
+   "write_s": 6.628,
+   "commit_ms": 1796001515590
+  }
+ ],
+ "status": "complete",
+ "wall_since_job_start_s": 4219.32
+}

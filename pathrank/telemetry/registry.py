@@ -12,7 +12,10 @@ from __future__ import annotations
 
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, start_http_server
 
-LAG_BUCKETS_MS = (100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 60000, 120000, 300000)
+# up to 1 h: v2.0 stopped at 300 s, so every p95/p99 above 5 min was drawn as exactly "5 min" in
+# Grafana (histogram_quantile can't go past the last finite bucket; seen in the broker-crash chaos run)
+LAG_BUCKETS_MS = (100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 60000, 120000, 300000,
+                  600000, 900000, 1800000, 3600000)
 
 
 def observe_many(h: Histogram, value: float, count: int) -> None:
@@ -49,6 +52,12 @@ class StreamingMetrics:
         self.kafka_lag = Gauge("pathrank_kafka_consumer_lag_records", "latest offset - processed end offset",
                                ["partition"], registry=r)
         self.kafka_lag_total = Gauge("pathrank_kafka_consumer_lag_records_total", "sum over partitions", registry=r)
+        # measured against the BROKER's end offsets (a Kafka consumer on the driver polls endOffsets), not
+        # Spark's progress: the progress-based gauge read 0 for the whole cluster chaos run while the
+        # stream was minutes behind, so Spark's reported latestOffset is not a usable broker view here
+        self.broker_lag = Gauge("pathrank_kafka_broker_lag_records", "broker end offset - committed offset",
+                                ["partition"], registry=r)
+        self.broker_lag_total = Gauge("pathrank_kafka_broker_lag_records_total", "sum over partitions", registry=r)
         self.backlog_growth = Gauge("pathrank_stream_backlog_growth_rows_per_second", "input - processed rate", q, registry=r)
         self.drain_eta = Gauge("pathrank_stream_estimated_drain_seconds",
                                "lag / (processed - input) when draining; -1 when not draining", registry=r)

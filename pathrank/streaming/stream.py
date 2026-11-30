@@ -30,7 +30,7 @@ from pathlib import Path
 
 from ..utils import log
 from . import CONTACT_EVENTS
-from .sink import LakeSink, offsets_complete, percentiles, summarize  # noqa: F401  (percentiles re-exported)
+from .sink import LakeSink, offset_loss, offsets_complete, percentiles, summarize  # noqa: F401  (percentiles re-exported)
 from .spark import lake, session
 from .validation import Rules, parse_envelope
 
@@ -40,6 +40,13 @@ KAFKA_LIKE_DDL = "key BINARY, value BINARY, timestamp TIMESTAMP, partition INT, 
 
 class IncompleteRun(RuntimeError):
     """Benchmark mode ended (timeout) before the expected offsets were committed."""
+
+
+class DataLoss(IncompleteRun):
+    """Offsets the producer acked were deleted (e.g. by retention) before the stream read them."""
+
+
+IDLE_LOSS_GRACE_S = 60    # idle with acked offsets still missing for this long -> data loss
 
 
 def parse(raw):
@@ -117,6 +124,17 @@ def _load_expected(path: str | None) -> dict | None:
     return d.get("last_offsets", d) if isinstance(d, dict) else None
 
 
+def _load_first(path: str | None) -> dict | None:
+    """first_offsets from the producer summary (newer producers only; None otherwise)."""
+    if not path or not Path(path).exists():
+        return None
+    try:
+        d = json.loads(Path(path).read_text())
+    except ValueError:
+        return None
+    return d.get("first_offsets") if isinstance(d, dict) else None
+
+
 def run(cfg, source: str = "kafka", files_dir: str | None = None, reset: bool = False,
         expect_offsets: dict | str | None = None, expect_rows: int | None = None,
         max_wait_s: float = 4 * 3600, settle_s: float = 10, producer_rate: int | None = None) -> dict:
@@ -179,7 +197,8 @@ def run(cfg, source: str = "kafka", files_dir: str | None = None, reset: bool = 
         from ..telemetry.spark_listener import attach
         metrics = StreamingMetrics.serve(s.metrics_port) if s.metrics_port else StreamingMetrics()
         (results / f"progress.{run_id}.jsonl").unlink(missing_ok=True) if reset else None
-        attach(spark, metrics, results / f"progress.{run_id}.jsonl")
+        attach(spark, metrics, results / f"progress.{run_id}.jsonl",
+               kafka=(s.bootstrap, s.topic) if source == "kafka" else None)
 
         meta = {"source": source, "topic": s.topic, "trigger": s.trigger, "window": s.window,
                 "watermark": s.watermark, "max_offsets_per_trigger": s.max_offsets_per_trigger,
@@ -220,6 +239,8 @@ def run(cfg, source: str = "kafka", files_dir: str | None = None, reset: bool = 
 
         t_start = time.time()
         idle_since = None
+        stalled_since = None
+        loss = {}
         while True:
             time.sleep(1)
             for q in queries:
@@ -239,6 +260,14 @@ def run(cfg, source: str = "kafka", files_dir: str | None = None, reset: bool = 
             else:
                 complete = False                         # expected-offsets file not written yet
             busy = any(q.status["isDataAvailable"] or q.status["isTriggerActive"] for q in queries)
+            if exp is not None and isinstance(expect_offsets, str):
+                first = _load_first(expect_offsets)
+                stalled_since = (stalled_since or time.time()) if (not complete and not busy) else None
+                idle = stalled_since is not None and time.time() - stalled_since >= IDLE_LOSS_GRACE_S
+                loss = offset_loss(summ["committed_offsets"], exp, first, idle=idle)
+                if loss:
+                    status = "data_loss"
+                    break
             if complete and not busy:
                 idle_since = idle_since or time.time()
                 if time.time() - idle_since >= settle_s:      # let no-data batches flush closed windows
@@ -260,14 +289,19 @@ def run(cfg, source: str = "kafka", files_dir: str | None = None, reset: bool = 
             if status in ("complete", "stopped") and s.topology == "single_read":
                 from .sink import materialize_windows
                 materialize_windows(spark, lake(cfg), interval_seconds(s.window), feat, run_id)
-            if status in ("complete", "incomplete", "stopped"):
+            if status in ("complete", "incomplete", "stopped", "data_loss"):
                 summary = summarize(spark, lake(cfg), run_id, meta)
                 summary.update(status=status, wall_since_job_start_s=round(time.time() - t_start, 2))
+                if status == "data_loss":
+                    summary["data_loss"] = loss
                 _write(results / "stream.json", summary)
                 _write(results / f"stream.{run_id}.json", summary)
         finally:
             spark.stop()
     log.info("stream %s: %s, %s accepted, lag %s", run_id, status, f"{summary['events']:,}", summary["lag_ms"])
+    if status == "data_loss":
+        raise DataLoss(f"DATA LOSS in run {run_id}: producer-acked offsets cannot be read "
+                       f"(deleted by retention?): {json.dumps(loss)}")
     if status == "incomplete":
         raise IncompleteRun(f"run {run_id} timed out after {max_wait_s}s before expected offsets were committed")
     return summary

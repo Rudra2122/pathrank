@@ -36,10 +36,25 @@ scenario() {   # name, inject-function
        --set "streaming.topic=job-events-$name" "streaming.lake_prefix=chaos/$run" --mode benchmark --expect-offsets "$out/producer.json" \
        --max-wait 1800 > "$out/stream.log" 2>&1 &
   local st=$!
-  sleep 25; $inject; local t_inject=$(date +%s)
+  sleep 25; local t_fault=$(date +%s); $inject; local t_heal=$(date +%s)
   wait $prod; echo "producer rc=$?" >> "$out/result.txt"
   wait $st;   echo "stream rc=$?"   >> "$out/result.txt"
-  echo "recovery_s=$(( $(date +%s) - t_inject ))" >> "$out/result.txt"
+  # v2.0 wrote recovery_s = (stream finished - fault healed): that is mostly "time to drain the rest
+  # of the replay", not recovery. Now, from the committed batches: resume_s = fault healed -> first
+  # commit after it; max_commit_gap_s = longest pause between commits (the stall the fault caused);
+  # finish_after_heal_s = the old number, kept for comparison.
+  $PY - "$run" "$t_fault" "$t_heal" >> "$out/result.txt" <<'PY'
+import json, sys
+run, t_fault, t_heal = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+s = json.load(open(f"results/streaming/stream.{run}.json"))
+c = sorted(b["commit_ms"] / 1000 for b in s["per_batch"])
+after = [x for x in c if x > t_heal]
+gaps = [b - a for a, b in zip(c, c[1:])]
+print(f"fault_s={t_heal - t_fault}")
+print(f"resume_s={round(after[0] - t_heal, 1) if after else 'none'}")
+print(f"max_commit_gap_s={round(max(gaps), 1) if gaps else 'none'}")
+print(f"finish_after_heal_s={round(c[-1] - t_heal, 1) if c else 'none'}")
+PY
   if $PY scripts/streaming.py reconcile --config "$CFG" --run-id "$run" --events "$EVENTS" \
         --set "streaming.lake_prefix=chaos/$run" \
         --expect-offsets "$out/producer.json" > "$out/reconcile.json" 2>"$out/reconcile.log"; then

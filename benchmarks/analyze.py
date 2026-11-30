@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -46,9 +47,31 @@ def compare(a, b, seed=0, n=5000) -> dict:
             "significant": bool(lo > 0 or hi < 0), "n_a": int(len(a)), "n_b": int(len(b))}
 
 
+def _flat(d: dict, pre: str = "") -> dict:
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.update(_flat(v, f"{pre}{k}."))
+        else:
+            out[pre + k] = v
+    return out
+
+
 def load_runs(d: Path) -> list[dict]:
     """Each rep_* dir holds metrics.json written by the run_* scripts."""
-    return [json.loads(p.read_text()) for p in sorted(d.glob("rep_*/metrics.json"))]
+    return [_flat(json.loads(p.read_text())) for p in sorted(d.glob("rep_*/metrics.json"))]
+
+
+REP = re.compile(r"-r\d+(-\d+)?$")
+
+
+def load_groups(d: Path) -> dict[str, list[dict]]:
+    """Run dirs named <config>-r<rep>[-<time>] (benchmarks/power/run_power.py): group by <config>.
+    (The first version only looked for rep_* dirs and reported "0 runs" for the power results.)"""
+    groups: dict[str, list[dict]] = {}
+    for p in sorted(d.glob("*/metrics.json")):
+        groups.setdefault(REP.sub("", p.parent.name), []).append(_flat(json.loads(p.read_text())))
+    return groups
 
 
 def main():
@@ -62,6 +85,9 @@ def main():
         return
     for d in a.dirs:
         runs = load_runs(Path(d))
+        if not runs and (groups := load_groups(Path(d))):
+            report_groups(Path(d), groups, a.metric)
+            continue
         keys = sorted({k for r in runs for k, v in r.items() if isinstance(v, (int, float))})
         out = {k: summarize([r.get(k) for r in runs]) for k in keys}
         (Path(d) / "summary.json").write_text(json.dumps(out, indent=1))
@@ -70,6 +96,33 @@ def main():
             if s.get("n"):
                 print(f"  {k:40s} median {s['median']:.4g}  CI95 [{s['median_ci95'][0]:.4g}, {s['median_ci95'][1]:.4g}]"
                       f"  cv {s['cv']:.2%}  n={s['n']}{'  (low n)' if s['low_n'] else ''}")
+
+
+def report_groups(d: Path, groups: dict[str, list[dict]], metric: str | None) -> None:
+    out = {}
+    for g, runs in groups.items():
+        keys = sorted({k for r in runs for k, v in r.items() if isinstance(v, (int, float)) and not isinstance(v, bool)})
+        out[g] = {k: summarize([r.get(k) for r in runs]) for k in keys}
+    (d / "summary.json").write_text(json.dumps(out, indent=1))
+    show = [metric] if metric else ["energy_per_event_uj", "dynamic_energy_per_event_uj", "events_per_s_per_w",
+                                    "mean_power_w", "events_per_s", "lag_ms.p95", "thermal.relative_change"]
+    print(f"== {d} ({sum(len(r) for r in groups.values())} runs in {len(groups)} groups)")
+    for g, summ in out.items():
+        print(f" -- {g} (n={len(groups[g])})")
+        for k in show:
+            s = summ.get(k)
+            if s and s.get("n"):
+                print(f"  {k:32s} median {s['median']:.4g}  range [{s['min']:.4g}, {s['max']:.4g}]"
+                      f"{'  (low n)' if s['low_n'] else ''}")
+    if len(groups) == 2:
+        (ga, ra), (gb, rb) = groups.items()
+        print(f" -- {gb} vs {ga} (bootstrap CI of the median ratio; low n = wide CI)")
+        for k in show:
+            xa, xb = [r[k] for r in ra if r.get(k) is not None], [r[k] for r in rb if r.get(k) is not None]
+            if xa and xb and np.median(xa):
+                c = compare(xa, xb)
+                print(f"  {k:32s} {c['relative_change_median']:+.1%}  CI95 [{c['ci95'][0]:+.1%}, {c['ci95'][1]:+.1%}]"
+                      f"  {'significant' if c['significant'] else 'not significant'}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,33 @@
+{
+ "run_id": "sustained_30min-rate36000-r0-1795997293",
+ "source_events": 65502201,
+ "canonical_events": 65502201,
+ "missing_event_ids": 0,
+ "unexpected_event_ids": 0,
+ "duplicate_event_ids": 0,
+ "duplicate_rows": 0,
+ "duplicate_source_ids": 0,
+ "payload_mismatches": 0,
+ "batches": 35,
+ "accounting_errors": [],
+ "foreign_manifests": [],
+ "quarantined": 0,
+ "deduplicated": 0,
+ "offsets": {
+  "in_batch_holes": [],
+  "gaps_between_batches": [],
+  "overlaps": [],
+  "uncovered_expected": {},
+  "ok": true
+ },
+ "examples": {
+  "missing": [],
+  "unexpected": []
+ },
+ "pass": true,
+ "windows": {
+  "skipped": "65,502,201 rows > pandas_limit; run on a high-RAM machine",
+  "pass": null
+ },
+ "pass_events": true
+}
