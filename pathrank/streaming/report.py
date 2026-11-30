@@ -31,8 +31,6 @@ def table(d: Path) -> str:
                      f"{_n(prod['acked'])} events, {prod['partitions']} partitions, acks={prod['acks']}, "
                      f"idempotence={str(prod['idempotence']).lower()}, {prod['errors']} send errors"
                      + (f"; Parquet read + serialize alone: {_n(dry['events_per_sec'])} events/s" if dry else "")))
-    else:
-        rows.append(("Producer throughput (Java, max rate)", "not run"))
     if st and st.get("source") != "kafka":
         rows.append(("End-to-end lag, Kafka -> S3 (p50 / p95)",
                      f"n/a: file source, no Kafka ({_n(st['events'])} events in {st['batches']} micro-batches)"))
@@ -42,30 +40,36 @@ def table(d: Path) -> str:
         rows.append(("End-to-end lag, Kafka -> S3 (p50 / p95)",
                      f"**{_n(lag['p50'])} ms / {_n(lag['p95'])} ms** (p99 {_n(lag['p99'])} ms){rate}, "
                      f"trigger {st['trigger']}, {_n(st['events'])} events in {st['batches']} micro-batches"))
-    else:
-        rows.append(("End-to-end lag, Kafka -> S3 (p50 / p95)", "not run"))
     if bp:
         pd_s = bp["pandas_s"]
+        warm = bp.get("spark_s_warm")
         rows.append(("Spark batch vs pandas, same features + data",
-                     f"**Spark {bp['spark_s']:.1f} s vs pandas {pd_s['total_s']:.1f} s** "
-                     f"({bp['speedup']}x; {_n(bp['pairs'])} user-job pairs, "
-                     f"Spark {bp['spark']['master']} on {bp['machine']['cpus']} cores)"))
+                     f"**Spark {warm if warm is not None else bp['spark_s']:.1f} s{' (warm)' if warm is not None else ''} "
+                     f"vs pandas {pd_s['total_s']:.1f} s** "
+                     f"({bp.get('speedup_warm', bp['speedup'])}x; {_n(bp['pairs'])} user-job pairs, "
+                     f"Spark {bp['spark']['master']} on {bp['machine']['cpus']} cores"
+                     f"{', both writing to ' + bp['output_storage'] if bp.get('output_storage') else ''})"))
         rows.append(("Feature parity, Spark vs pandas `AsOf`",
                      f"**max diff {bp['max_abs_diff']:g}** over job_pop_all, job_pop_7d, user_n_apps, "
                      f"user_last ({_n(bp['users'])} users, {_n(bp['jobs'])} jobs, cutoff {bp['cutoff']}); "
                      f"{'PASS' if bp['pass'] else 'FAIL'}"))
-    else:
-        rows += [("Spark batch vs pandas, same features + data", "not run"),
-                 ("Feature parity, Spark vs pandas `AsOf`", "not run")]
     if sp:
         jp, ua, br = sp["job_popularity"], sp["user_activity"], sp.get("bronze", {})
         rows.append(("Stream vs batch windows (1 h)",
                      f"max diff {sp['max_abs_diff']}; {_n(jp['matched'])} job windows + {_n(ua['matched'])} "
                      f"user windows matched; {jp['missing_closed'] + ua['missing_closed']} closed windows missing; "
                      f"{'PASS' if sp['pass'] else 'FAIL'}"))
-        rows.append(("Kafka -> S3 completeness",
-                     f"{_n(br.get('rows'))} rows landed / {_n(sp.get('producer_acked', sp['events_in_parquet']))} "
-                     f"produced, {br.get('duplicates', '?')} duplicates"))
+        if br.get("rows") is not None:          # (v1 format; v2 reports completeness via reconciliation)
+            rows.append(("Kafka -> S3 completeness",
+                         f"{_n(br.get('rows'))} rows landed / {_n(sp.get('producer_acked', sp['events_in_parquet']))} "
+                         f"produced, {br.get('duplicates', '?')} duplicates"))
+    if st and st.get("counts"):
+        c = st["counts"]
+        rows.append(("Accounting, last stream run",
+                     f"{_n(c.get('input'))} in = {_n(c.get('accepted'))} accepted + {_n(c.get('quarantined'))} "
+                     f"quarantined + {_n(c.get('deduplicated'))} deduplicated; status {st.get('status', '?')}"))
+    if not rows:
+        rows.append(("(no streaming results yet)", "run `make stream-bench`"))
     lines = ["| Metric | Result |", "|---|---|"] + [f"| {a} | {b} |" for a, b in rows]
     return "\n".join(lines)
 

@@ -2,7 +2,9 @@
 
 PathRank is an end-to-end, personalized job recommendation and notification system built as a multi-stage ranker: embedding-based retrieval (a two-tower deep learning model with FAISS) and a graph neural network (LightGCN), a LightGBM LambdaRank ranker with SHAP explanations, notification models for the user lifecycle (a classifier for who to notify, a regression for when), an LLM agent that writes the notification behind code-level guardrails, a Feast feature store, ONNX/Triton export, and MLOps (data validation, MLflow experiment tracking and a registry with a statistical promotion gate, drift monitoring).
 
-It runs on **real job-board data: 65.5M events from OLX Jobs Interactions (Kaggle)**, trained on a MacBook Air M3 and a single NVIDIA A100 (Google Colab). All numbers below come from the reports in `results/`.
+It runs on **real job-board data: 65.5M events from OLX Jobs Interactions (Kaggle)**, trained on a MacBook Air M3, an NVIDIA A100 and a Tesla T4 (Google Colab). All numbers below come from the reports in `results/` and `benchmarks/results/`.
+
+**v2 in one paragraph:** I went back over the streaming path asking "how would I know the output is wrong, and what happens when it fails?", rebuilt it around stable event ids, a commit protocol and id-level reconciliation, then ran everything on real hardware. The real runs found 25 problems, from a 50× slowdown to a data-loss case Spark's own safety check misses, and each one is written up with its root cause, fix and evidence ([findings table](docs/engineering_evolution.md#findings-from-the-laptop-cluster-and-gpu-runs-m3--colab-t4-2026-11-27-to-11-29)). Highlights are in [What I measured on real hardware](#what-i-measured-on-real-hardware-macbook-air-m3-3-broker-docker-cluster-colab-t4).
 
 ---
 
@@ -76,12 +78,11 @@ flowchart LR
 <!-- streaming-results:start -->
 | Metric | Result |
 |---|---|
-| Producer throughput (Java, max rate) | not run |
-| End-to-end lag, Kafka -> S3 (p50 / p95) | **5,067 ms / 7,483 ms** (p99 8,585 ms) at a 36,000 events/s replay, trigger 5 seconds, 65,502,201 events in 364 micro-batches |
-| Spark batch vs pandas, same features + data | **Spark 78.3 s vs pandas 47.8 s** (0.61x; 46,441,920 user-job pairs, Spark local[*] on 8 cores) |
+| End-to-end lag, Kafka -> S3 (p50 / p95) | **5,067 ms / 7,483 ms** (p99 8,585 ms) at a 36,000 events/s replay, trigger 5 seconds, 65,502,201 events in 364 micro-batches (v2.1, best of 3 sustained reps; all 3 below) |
+| Spark batch vs pandas, same features + data | **Spark 75.0 s (warm) vs pandas 47.8 s** (0.64x; 46,441,920 user-job pairs, Spark local[*] on 8 cores, both writing to local disk) |
 | Feature parity, Spark vs pandas `AsOf` | **max diff 0** over job_pop_all, job_pop_7d, user_n_apps, user_last (2,570,548 users, 176,644 jobs, cutoff 2020-02-23 00:00:00); PASS |
 | Stream vs batch windows (1 h) | max diff 0; 17,284,050 job windows + 16,874,174 user windows matched; 0 closed windows missing; PASS |
-| Kafka -> S3 completeness | not run rows landed / 65,502,201 produced, ? duplicates |
+| Accounting, same run | 65,502,201 in = 65,502,201 accepted + 0 quarantined + 0 deduplicated; every acked offset committed |
 <!-- streaming-results:end -->
 
 **Lag vs trigger interval and replay rate** (first 5M events, 1 h windows, MacBook Air M3, 8 cores; `results/RESULTS_streaming_sweep.md`):
@@ -95,7 +96,7 @@ flowchart LR
 - **Producer:** 1.49M events/s with idempotence and `acks=all` (1.69M/s on an earlier run). Reading Parquet alone runs at 2.96M/s, so the broker is the limit, not the reader.
 - **Lag:** at a load Spark can handle, lag is set by the trigger interval. Going from 5 s to 1 s cut p50 by 4×. p95 only halved, because the tail is now per-batch work (three queries plus an S3 write), not waiting for the next trigger.
 - **Ceiling:** about 128K events/s on the laptop. At 150K/s, Spark batches grow (8 batches of ~625K rows) and lag climbs.
-- **Spark vs pandas:** Spark is 2.2× slower on one machine. 46M pairs fit in RAM, so pandas has no shuffle cost, while Spark local mode pays for shuffles, the JVM and an S3 write. The point of this check is the parity: Spark produces the same features with max diff 0, so it can take over when the data stops fitting on one box, without changing a single value.
+- **Spark vs pandas:** in v1 I measured Spark 2.2× slower, but Spark was writing to MinIO and pandas to local disk. With both writing locally (v2.1) pandas is still ~1.6× faster (47.8 s vs 75.0 s warm). 46M pairs fit in RAM, so pandas has no shuffle cost, while Spark local mode pays for shuffles and the JVM. The point of this check is the parity: Spark produces the same features with max diff 0, so it can take over when the data stops fitting on one box, without changing a single value.
 - **Correctness (v1 claim, corrected):** stream and batch windows match exactly, and Spark matches the pandas `AsOf` features on 2.57M users. The v1 "every acked event landed in S3 once" check compared row counts and unique `(partition, offset)` pairs. That misses a replayed producer (same events, new offsets), and it can pass with one event missing and another one extra. v2 below replaces it with id-level reconciliation. I re-ran v1 on the same M3 before measuring v2: 1.5–1.84M events/s from the producer, p95 6.5–7.8 s at 50K/s and ~128K/s at 150K/s, in line with the table.
 
 Reproduce with `make stream-bench` (MacBook Air M3, Docker Desktop, Java 17). Both parity checks also run in `make stream-smoke`, `tests/test_streaming.py` and the `streaming` CI workflow on synthetic data.
@@ -112,7 +113,7 @@ After a design review I went back through the streaming path and the API and ask
 - **Commit protocol:** the sink no longer overwrites `batch_id=N`. Data goes to write-once attempt directories, one manifest per micro-batch is created exclusively, and readers only see what a manifest names. A replay after a crash compares Kafka offsets with the manifest. A lost checkpoint or a second writer raises `CommitConflict` instead of silently overwriting. I chose this over Delta/Iceberg for now because I could test every crash point; ADR-003 has the trade-off and when I'd switch.
 - **Reconciliation:** source ids vs committed bronze by joins (missing, unexpected, duplicate, payload mismatch), offset continuity, and hourly windows vs an *independent* pandas implementation. I tested the checker on deliberately corrupted data (deleted, duplicated, modified, replaced, nulled), and it fails on every one.
 - **Run safety:** runs are isolated by `run_id`, and `--reset` is double-guarded. Benchmark mode stops only once every acked offset is committed, and a timeout is a failed run (exit 2). Continuous mode never stops just because the producer is quiet. Late events stay in bronze and a `recompute` job fixes the windows.
-- **Telemetry:** a `StreamingQueryListener`, a JVM sampler and the sink export streaming metrics to Prometheus (bounded labels, latency as histograms), and the listener writes a progress log. With the API metrics that's 35 documented metrics. I added 15 alert rules, a provisioned Grafana dashboard, and a generated [metric catalog](docs/metric_catalog.md).
+- **Telemetry:** a `StreamingQueryListener`, a JVM sampler and the sink export streaming metrics to Prometheus (bounded labels, latency as histograms), and the listener writes a progress log. With the API metrics that's 37 documented metrics. I added 15 alert rules, a provisioned Grafana dashboard, and a generated [metric catalog](docs/metric_catalog.md).
 - **API:** a Redis quota with reserve/commit/release (Lua-atomic). The agent's cap check is a real check now (it was `lambda u: True`). `POST /notify` requires an `Idempotency-Key` (the GET returns 410), it fails closed when Redis is down, and LLM calls get timeouts, retries, a circuit breaker and a fallback. I also added `/health/live` + `/health/ready`, metrics for every status, bounded inputs, bearer auth and a rate limit.
 - **Analytics + investigator:** a read-only analytics API (exact percentiles from merged histograms, bootstrap regression checks, an honest click → bookmark → contact funnel), a React/TypeScript console, and an investigator where Python computes every number and an LLM may only reword. Any number not in the evidence gets the draft rejected.
 - **Benchmarks:** a harness with a manifest per run (commit, dataset sha256, hardware, versions, exact command), ≥5 repetitions, bootstrap CIs, instrumentation on/off, and the backpressure model. Spark-vs-pandas timers now cover the same work (read → compute → write). Also power tooling (`powermetrics`/RAPL, µJ per committed event).
@@ -259,6 +260,22 @@ Every bug the real runs found, with root cause and fix, is in the "Findings" tab
 
 ## Issues found and fixed
 
+**v2, found by running on real hardware** (25 in total, each with root cause and evidence in the
+[findings table](docs/engineering_evolution.md#findings-from-the-laptop-cluster-and-gpu-runs-m3--colab-t4-2026-11-27-to-11-29)). The ones I'd talk about first:
+
+1. **50× slower than v1.** Dedup re-read every committed batch from the last two days, which on a replay is the whole run. Fixed by matching only batches with the same event seconds: dedup cost per event 29 µs → 4–6 µs, p95 50 min → 7.5–12.5 s at 36K/s (109 s in a third rep where another program was using the CPU).
+2. **Data loss Spark didn't catch.** When Kafka deleted records the stream hadn't read, `failOnDataLoss` stayed silent (fresh checkpoint). The stream now compares its committed offsets with what the producer says Kafka acknowledged and exits 3 with the exact missing ranges.
+3. **A wrong validation rule.** It rejected id 0, which OLX really uses (21 events). Reconciliation caught it; a test now covers it.
+4. **A benchmark that measured nothing.** Every repetition replayed the same file into one shared lake, so cross-run dedup removed everything (0 accepted). Benchmarks now get their own lake prefix.
+5. **My dashboard lied twice.** p95 drawn flat at "5 min" was really the histogram's last bucket, and Kafka lag read 0 while the stream was minutes behind. Buckets now reach 1 h; lag is measured against the broker's end offsets.
+6. **My power sampler lost every sample.** It buffered `powermetrics` output and wrote it at exit, but was stopped before exit. It now writes each sample as it arrives.
+7. **A misnamed metric.** `recovery_s` measured "time to finish the replay", not recovery. Split into time-to-first-commit, longest commit gap, and drain time.
+8. **An unfair comparison.** Spark wrote to MinIO, pandas to local disk. Same storage now (pandas still wins on one machine).
+9. **Console bugs.** Cohorts were built from the first 2M rows (the first few hours of a two-week dataset); Kafka runs didn't show at all. Fixed; the console now reads a local lake, MinIO, or the run summary.
+10. **A GPU benchmark crash.** Building the CUDA backend moved the shared model to the GPU in place, so the CPU backend crashed. One model copy per backend.
+
+**v1, found by monitoring and review:**
+
 1. **Label leak.** OLX has no posting dates, so job end dates were estimated from the last interaction, which can fall after the cutoff. This leaked into the open-job filter and the `job_days_left` feature. PSI monitoring flagged it (PSI 9.2). Fixed in `job_window` with a regression test; the leak-free model beat the leaky one (paired +0.0033 NDCG, CI [+0.0019, +0.0047]).
 2. **Misleading merge metric.** Recall@100 after merging candidate sources looked worse than LightGCN alone, but the ranker sees all ~660 candidates. Added `union_candidates_recall_all` to measure the full set.
 3. **Stale feature store.** The full-data config reused the 300K sample's output folder. Each config now has separate output directories.
@@ -309,13 +326,14 @@ A tracing and evaluation SDK in Python and TypeScript with one shared wire proto
 - Interactions-only data: cold-start users score NDCG ~0.001 vs ~0.026 for users with history, and nothing I tried beat popularity for them.
 - Two-week window with a ~3-day test period.
 - Notification results measure targeting, not causal uplift (no randomized sends in the data).
-- v2.1's streaming fixes are tested but not yet re-timed on the M3; the M3 streaming numbers above are v2.0's.
+- v2.1 was re-timed with a 30-min sustained run (3 reps); the 50K/s end-to-end and overload tables are still v2.0's. p95 under 10 s held in 1 of 3 reps (median 12.5 s).
+- No human labels for the investigator yet, and the LLM backends haven't been evaluated with a real model.
 - GPU numbers are from one Colab T4 session; Triton isn't benchmarked (Colab can't run Docker); the Cloud Run deploy script has not been run.
 - Full list: [`docs/remaining_limitations.md`](docs/remaining_limitations.md).
 
 ## Next steps
 
-1. Re-time v2.1 on the M3 (50K/s end-to-end, overload, a sustained run) and check that dedup time per batch stays flat.
+1. Re-time v2.1 at 50K/s and under overload (the sustained run is done: dedup stays flat), and get p95 under 10 s reliably: dedup, the window partials and validation now take similar shares of each batch (26–29% each in the best rep), so there's no single stage left to fix.
 2. Get the 24 hard investigator incidents labeled by two people who didn't build this, and report Cohen's kappa before any accuracy number.
 3. Run the agent and the investigator against a real model (`NVIDIA_API_KEY`), with a judge model different from the writer.
 4. Cold start needs content features: a dataset with job text (or OLX category metadata if I can get it).
